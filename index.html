@@ -273,7 +273,16 @@ header.top{padding-top:env(safe-area-inset-top)}
     return out;
   }
 
-  PL.engine = { Phi, clamp, mean, sd, pearson, keyed, normed, score, quality };
+  // "взяв(-ла)" becomes "взяв" (m), "взяла" (f) or "взяв/взяла" when the person has not said
+  const FEM = { 'згоден': 'згодна', 'міг': 'могла', 'вийшов': 'вийшла' };
+  const sexed = (text, sex) => text.replace(/([А-Яа-яіїєґІЇЄҐ'ʼ’]+)\(-([а-яіїєґ]+)\)/g, (_, w, end) => {
+    if (sex === 'm') return w;
+    const lw = w.toLowerCase(), cut = { 'а': 2, 'ою': 2, 'ла': 1, 'лася': 3 }[end];
+    let f = FEM[lw] || lw.slice(0, -cut) + end;
+    if (sex === 'f') return w[0] === lw[0] ? f : f[0].toUpperCase() + f.slice(1);
+    return w + '/' + f;
+  });
+  PL.engine = { sexed, Phi, clamp, mean, sd, pearson, keyed, normed, score, quality };
   if (typeof module !== 'undefined') module.exports = PL.engine;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -436,7 +445,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     // opposite-keyed items of the same facet (psychometric antonyms)
     pairs: [[4, 94], [36, 96], [15, 105], [32, 62], [41, 101], [42, 102], [18, 78], [23, 83], [44, 104], [10, 70], [20, 110], [26, 116], [29, 119], [55, 115], [21, 111], [7, 67]].map(p => p.map(n => 'b' + n)),
     scale: {
-      uk: ['Дуже неточно', 'Помірно неточно', 'Ні точно, ні неточно', 'Помірно точно', 'Дуже точно'],
+      uk: ['Зовсім не згоден(-на)', 'Не дуже згоден(-на)', 'Важко сказати', 'Згоден(-на)', 'Дуже згоден(-на)'],
       en: ['Very inaccurate', 'Moderately inaccurate', 'Neither accurate nor inaccurate', 'Moderately accurate', 'Very accurate'],
     },
   };
@@ -558,7 +567,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     norms: { all: { ANX: [3.56, 1.12], AVO: [2.92, 1.19] }, m: { ANX: [3.57, 1.10], AVO: [2.94, 1.13] }, f: { ANX: [3.56, 1.13], AVO: [2.92, 1.21] } },
     pairs: [[9, 2], [11, 1], [22, 24], [20, 23], [34, 21], [26, 25]].map(p => p.map(n => 'e' + n)),
     scale: {
-      uk: ['Категорично не згоден(-на)', 'Не згоден(-на)', 'Скоріше не згоден(-на)', 'Важко сказати', 'Скоріше згоден(-на)', 'Згоден(-на)', 'Повністю згоден(-на)'],
+      uk: ['Зовсім не згоден(-на)', 'Не згоден(-на)', 'Не дуже згоден(-на)', 'Важко сказати', 'Трохи згоден(-на)', 'Згоден(-на)', 'Дуже згоден(-на)'],
       en: ['Strongly disagree', 'Disagree', 'Somewhat disagree', 'Neutral', 'Somewhat agree', 'Agree', 'Strongly agree'],
     },
   };
@@ -612,7 +621,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     },
     longstringLimit: 9,
     scale: {
-      uk: ['Категорично не згоден(-на)', 'Не згоден(-на)', 'Ні згоден(-на), ні не згоден(-на)', 'Згоден(-на)', 'Повністю згоден(-на)'],
+      uk: ['Зовсім не згоден(-на)', 'Не згоден(-на)', 'Важко сказати', 'Згоден(-на)', 'Дуже згоден(-на)'],
       en: ['Disagree strongly', 'Disagree', 'Neither agree nor disagree', 'Agree', 'Agree strongly'],
     },
   };
@@ -684,7 +693,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     higher: { OC: ['SD', 'ST'], SEN: ['AC', 'PO'], CON: ['SE', 'CO', 'TR'], STR: ['BE', 'UN'] },
     longstringLimit: 8,
     scale: {
-      uk: ['Дуже схожа на мене', 'Схожа на мене', 'Певною мірою схожа', 'Трохи схожа', 'Не схожа на мене', 'Зовсім не схожа на мене'],
+      uk: ['Дуже схожа на мене', 'Схожа на мене', 'Частково схожа', 'Трохи схожа', 'Не схожа на мене', 'Зовсім не схожа на мене'],
       en: ['Very much like me', 'Like me', 'Somewhat like me', 'A little like me', 'Not like me', 'Not like me at all'],
     },
   };
@@ -892,7 +901,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
       src: T('IPIP-NEO-120 (Johnson, 2014), суспільне надбання', 'IPIP-NEO-120 (Johnson, 2014), public domain'),
       norm: T('320 128 онлайн-добровольців зі США, 19–69 років, середній вік 28 (Kajonius & Johnson, 2018)', '320,128 US online volunteers aged 19–69, mean age 28 (Kajonius & Johnson, 2018)'),
       tr: T('Український текст — неофіційний: переклад спільноти bigfive-test.com, який ми відредагували (110 зі 120 пунктів). На українській вибірці він не перевірений.', 'The Ukrainian wording is unofficial: the bigfive-test.com community translation, edited for this site (110 of 120 items). It has not been validated on a Ukrainian sample.'),
-      prompt: T('Наскільки точно це про вас?', 'How accurately does this describe you?'),
+      prompt: T('Згодні, що це про вас?', 'How accurately does this describe you?'),
     },
     hh: {
       name: T('Чесність і скромність', 'Honesty–Humility'), sub: T('шостий фактор, якого немає у Великій п\'ятірці', 'the sixth factor the Big Five leaves out'), min: 5, evidence: 4,
@@ -900,7 +909,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
       how: T('Відповідайте так, як поводитеся насправді. Відповідей ніхто, крім вас, не побачить.', 'Answer the way you actually behave. Nobody but you will see the answers.'),
       src: T('IPIP-HEXACO, 4 шкали чесності-скромності (Ashton, Lee & Goldberg, 2007), суспільне надбання', 'IPIP-HEXACO, four Honesty–Humility scales (Ashton, Lee & Goldberg, 2007), public domain'),
       norm: T('411 дорослих з Орегону, США; обидві статі разом (Ashton et al., 2007)', '411 adults from Oregon, USA; sexes combined (Ashton et al., 2007)'), tr: TR,
-      prompt: T('Наскільки точно це про вас?', 'How accurately does this describe you?'),
+      prompt: T('Згодні, що це про вас?', 'How accurately does this describe you?'),
     },
     ecr: {
       name: T('Стиль прив\'язаності', 'Attachment style'), sub: T('як ви почуваєтеся в близьких стосунках', 'how you feel in close relationships'), min: 5, evidence: 4,
@@ -908,7 +917,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
       how: T('Думайте про те, як ви зазвичай почуваєтеся в романтичних стосунках загалом, а не лише в теперішніх. «Партнер» тут — людина будь-якої статі. Якщо зараз ви самі, згадайте минулі стосунки або уявіть типові.', 'Think about how you generally experience romantic relationships, not only the current one. If you are single, recall past relationships or imagine typical ones.'),
       src: T('ECR-R (Fraley, Waller & Brennan, 2000); автори дозволяють некомерційне використання', 'ECR-R (Fraley, Waller & Brennan, 2000); free for non-commercial use per the authors'),
       norm: T('понад 17 000 онлайн-учасників, 73% жінок, середній вік 27 (сайт Фрейлі)', 'over 17,000 online participants, 73% women, mean age 27 (Fraley\'s website)'), tr: TR,
-      prompt: T('Наскільки ви згодні?', 'How much do you agree?'),
+      prompt: T('Ви з цим згодні?', 'How much do you agree?'),
     },
     teq: {
       name: T('Емпатія', 'Empathy'), sub: T('наскільки вас зачіпають чужі почуття', 'how much others\' feelings move you'), min: 2, evidence: 3,
@@ -924,7 +933,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
       how: T('Наскільки ви згодні з кожним твердженням? Є одне запитання про секс і кілька неприємних — вони частина оригінальної шкали.', 'How much do you agree with each statement? One item is about sex and several are unpleasant: they are part of the original scale.'),
       src: T('Short Dark Triad, SD3 (Jones & Paulhus, 2014), опублікована в додатку до статті для дослідницького вжитку; тут — некомерційно', 'Short Dark Triad, SD3 (Jones & Paulhus, 2014), printed in the article\'s appendix for research use; used here non-commercially'),
       norm: T('489 онлайн-учасників зі США й Канади (Jones & Paulhus, 2014, дослідження 1)', '489 online participants from the US and Canada (Jones & Paulhus, 2014, Study 1)'), tr: TR,
-      prompt: T('Наскільки ви згодні?', 'How much do you agree?'),
+      prompt: T('Ви з цим згодні?', 'How much do you agree?'),
     },
     pvq: {
       name: T('Цінності', 'Values'), sub: T('що для вас справді важливіше', 'what matters more to you'), min: 4, evidence: 4,
@@ -1341,7 +1350,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     items: PL.catpd.map(([n, s, k, en, uk]) => ({ id: 'p' + n, s, k, en, uk })),
     scales: Object.fromEntries(Object.entries(PL.catpdAlpha).map(([c, alpha]) => [c, { agg: 'mean', alpha }])),
     pairs: [[14, 147], [24, 124], [85, 52], [184, 119], [3, 169], [99, 166], [5, 172], [131, 209], [160, 27], [165, 98], [15, 148], [76, 201]].map(p => p.map(n => 'p' + n)),
-    scale: { uk: ['Зовсім не про мене', 'Радше не про мене', 'Ні так, ні ні', 'Радше про мене', 'Точно про мене'], en: ['Very untrue of me', 'Moderately untrue of me', 'Neither true nor untrue of me', 'Moderately true of me', 'Very true of me'] },
+    scale: { uk: ['Зовсім не згоден(-на)', 'Не дуже згоден(-на)', 'Важко сказати', 'Згоден(-на)', 'Дуже згоден(-на)'], en: ['Very untrue of me', 'Moderately untrue of me', 'Neither true nor untrue of me', 'Moderately true of me', 'Very true of me'] },
   };
   PL.testOrder.push('pd');
   PL.meta.pd = {
@@ -1351,7 +1360,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     src: T('CAT-PD-SF v1.1 (Simms та ін., 2011), пункти з відкритої бібліотеки IPIP; 23 із 33 шкал', 'CAT-PD-SF v1.1 (Simms et al., 2011), items from the public-domain IPIP library; 23 of 33 scales'),
     norm: T('ні з ким: середніх значень для загального населення автори не публікують, тому показуємо бал від 1 до 5, а не відсотки', 'nobody: the authors publish no averages for the general public, so we show a 1–5 score and no percentages'),
     tr: T('Український текст пунктів — неофіційний переклад, зроблений для цього сайту; на українській вибірці він не перевірений.', 'The Ukrainian item wording is an unofficial translation made for this site; it has not been validated on a Ukrainian sample.'),
-    prompt: T('Наскільки це про вас?', 'How true is this of you?'),
+    prompt: T('Згодні, що це про вас?', 'How true is this of you?'),
   };
   // [name, what a high score looks like]
   const S = {
@@ -1442,8 +1451,8 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
     'Не любить себе', 'Намагається вести за собою інших', 'Відчуває емоції інших людей', 'Турбується про інших', 'Каже правду', 'Боїться привертати до себе увагу', 'Завжди в русі', 'Воліє триматися того, що вже знає', 'Кричить на людей', 'Робить більше, ніж очікують',
     'Рідко переходить міру (в їжі, розвагах тощо)', 'Шукає пригод', 'Уникає філософських дискусій', 'Високо себе цінує', 'Виконує свої плани', 'Події легко вибивають цю людину з колії', 'Багато веселиться', 'Вірить, що немає абсолютного «правильно» і «неправильно»', 'Співчуває тим, кому гірше', 'Ухвалює поспішні рішення'];
   const items = bf.items.slice(0, 60).map((it, i) => ({ ...it, uk: UK3[i] }));
-  PL.tests.rate = { id: 'rate', min: 1, max: 5, items, scales: {}, scale: bf.scale };
-  PL.meta.rate = { name: T('Погляд збоку', 'An outside view'), prompt: T('Наскільки точно це про', 'How accurately does this describe') };
+  PL.tests.rate = { id: 'rate', min: 1, max: 5, items, scales: {}, scale: { uk: ['Зовсім не згоден(-на)', 'Не дуже згоден(-на)', 'Важко сказати', 'Згоден(-на)', 'Дуже згоден(-на)'], en: bf.scale.en } };
+  PL.meta.rate = { name: T('Погляд збоку', 'An outside view'), prompt: T('Згодні, що це про цю людину?', 'How accurately does this describe') };
 
   // ---------- links ----------
   const enc = o => { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ''; b.forEach(x => (s += String.fromCharCode(x))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -1546,7 +1555,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
   PL.bondText = {
     calm: T('Вам обом загалом спокійно в близькості. Це добра опора: після сварки зазвичай легше повернутися одне до одного.', 'You are both mostly at ease with closeness. That is a good base: after a quarrel it is usually easier to come back to each other.'),
     chase: T('Знайома багатьом пастка: одна людина в напрузі шукає близькості, друга відступає, і кожен крок підсилює інший. Допомагає домовитися заздалегідь: пауза можлива, але з точним часом повернення до розмови.', 'A trap many couples know: under strain one seeks closeness and the other steps back, and each move feeds the other. It helps to agree in advance: a pause is fine, with an exact time to return to the talk.'),
-    anx: T('Обоє можете боятися втратити одне одного й шукати підтвердження одночасно. Допомагають прості ритуали: повідомлення «я доїхав(-ла)», обійми перед сном, слова вдячності вголос.', 'You may both fear losing each other and need reassurance at once. Simple rituals help: an "I got home" message, a hug before sleep, thanks said aloud.'),
+    anx: T('Обоє можете боятися втратити одне одного й шукати підтвердження одночасно. Допомагають прості ритуали: повідомлення «я вже вдома», обійми перед сном, слова вдячності вголос.', 'You may both fear losing each other and need reassurance at once. Simple rituals help: an "I got home" message, a hug before sleep, thanks said aloud.'),
     avo: T('Обоє цінуєте простір. Спокійно, але важливі теми можуть роками лишатися незачепленими. Допомагає короткий регулярний час на розмову про вас двох.', 'You both value space. It is calm, but important topics may stay untouched for years. A short regular time to talk about the two of you helps.'),
     one: T('Одній людині в близькості спокійніше, ніж іншій. Передбачуваність і терпіння спокійнішої сторони з часом справді допомагають, але тягти все самотужки їй не варто.', 'One of you is more at ease with closeness than the other. Predictability and patience help over time, but the calmer one should not carry it all alone.'),
   };
@@ -1671,6 +1680,9 @@ const twoBar = (name, a, b, la, lb, na, nb, d) => { const t = `${name}. ${na}: $
 const twoLegend = (na, nb) => `<div class="legend duo"><span><i class="p1"></i>${esc(na)}</span><span><i class="p2"></i>${esc(nb)}</span></div>`;
 const legend = old => `<div class="legend"><span><i style="width:16px;height:16px;border-radius:50%"></i>${u('ваш результат', 'your score')}</span><span><i style="width:34px;height:6px;border-radius:3px;opacity:.5"></i>${u('діапазон похибки (90%)', 'error range (90%)')}</span><span><i style="width:2px;height:18px"></i>${u('половина людей нижче, половина вище', 'half of people below, half above')}</span>${old ? `<span><i style="width:14px;height:14px;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--mut)"></i>${u('минулого разу', 'last time')}</span>` : ''}</div>`;
 const groupPicker = () => `<fieldset><legend>${u('З ким порівнювати ваші бали', 'Whom to compare your scores with')}</legend><div class="seg">${[['all', u('З усіма', 'Everyone')], ['f', u('З жінками', 'Women')], ['m', u('З чоловіками', 'Men')]].map(([v, t]) => `<label><input type="radio" name="grp" id="grp-${v}" value="${v}" ${S.group === v ? 'checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
+// Ukrainian answers and statements change with the speaker's gender; English ones do not
+const sexPicker = () => S.lang === 'en' ? '' : `<fieldset><legend>Ваша стать</legend><div class="seg">${[['m', 'Чоловік'], ['f', 'Жінка'], ['x', 'Не вказувати']].map(([v, t]) => `<label><input type="radio" name="sex" id="sex-${v}" value="${v}" ${(S.sex || 'x') === v ? 'checked' : ''}>${t}</label>`).join('')}</div><p class="small mut" style="margin-top:8px">Лише щоб запитання звучали природно: ${EN.sexed('«дуже згоден(-на)»', S.sex)}. На бали не впливає й нікуди не надсилається.</p></fieldset>`;
+const sx = t => (S.lang === 'en' ? t : EN.sexed(t, S.sex));
 const hasGroups = id => !!(T[id].norms && T[id].norms.m);
 const stars = n => u(['', '', '', 'помірна', 'добра', 'дуже добра'][n], ['', '', '', 'fair', 'good', 'very good'][n]);
 
@@ -1703,17 +1715,17 @@ let shownAt = 0, started = null, lock = false;
 function intro(id) {
   const m = M[id], t = T[id], c = S.cur[id], k = c ? Object.keys(c.a).length : 0;
   return `<section class="band deep stackv"><h1>${L(m.name)}</h1><p>${L(m.sub)}</p></section><section class="band"><div class="two"><div class="stackv big"><p>${L(m.about)}</p><div class="stackv"><h3>${u('Як відповідати', 'How to answer')}</h3><p>${L(m.how)}</p></div>
-  ${hasGroups(id) ? groupPicker() : ''}
+  ${sexPicker()}${hasGroups(id) ? groupPicker() : ''}
   <div class="row"><button class="btn" id="go" type="button">${k ? u(`Продовжити: ${k} з ${t.items.length}`, `Continue: ${k} of ${t.items.length}`) : u('Почати', 'Start')}</button>${k ? `<button class="btn txt" id="fresh" type="button">${u('Почати спочатку', 'Start over')}</button>` : ''}</div></div>
   <div class="note stackv"><p><b>${nQ(t.items.length)}, ${nMin(m.min)}.</b> ${u('Можна зупинитися будь-коли: відповіді збережуться в цьому браузері.', 'You can stop at any time: your answers stay in this browser.')}</p><p><b>${u('Джерело', 'Source')}.</b> ${L(m.src)}.</p><p><b>${u('З ким порівнюємо', 'Comparison sample')}.</b> ${L(m.norm)}.</p><p><b>${u('Переклад', 'Translation')}.</b> ${L(m.tr)}</p></div></div></section>`;
 }
 function runner(id) {
-  const t = T[id], c = S.cur[id], i = c.i, it = t.items[i], n = t.items.length, val = c.a[it.id], q = L(it), k = Object.keys(c.a).length;
+  const t = T[id], c = S.cur[id], i = c.i, it = t.items[i], n = t.items.length, val = c.a[it.id], q = sx(L(it)), k = Object.keys(c.a).length;
   shownAt = Date.now(); lock = false;
   return `<section class="run"><div class="row small mut" style="justify-content:space-between"><span>${L(M[id].name)}</span><span aria-live="polite">${i + 1} ${u('з', 'of')} ${n}</span></div>
   <div class="prog" role="progressbar" aria-valuenow="${k}" aria-valuemax="${n}" aria-label="${u('Пройдено', 'Done')}"><i style="width:${100 * k / n}%"></i></div>
-  <p class="mut">${L(M[id].prompt)}${id === 'rate' ? ' ' + esc(S.rateFor.t) + '?' : ''}</p><h2 class="q ${q.length > 95 ? 'long' : ''}" id="q" tabindex="-1" style="outline:none">${esc(q)}${/[.!?»]$/.test(q) ? '' : '.'}</h2>
-  <div class="opts" role="group" aria-labelledby="q">${t.scale[S.lang].map((o, j) => `<button type="button" data-v="${t.min + j}" aria-pressed="${val === t.min + j}"><kbd>${j + 1}</kbd>${o}</button>`).join('')}</div>
+  <p class="mut">${id === 'rate' ? u(`${esc(S.rateFor.t)}. ${M.rate.prompt.uk}`, `${M.rate.prompt.en} ${esc(S.rateFor.t)}?`) : L(M[id].prompt)}</p><h2 class="q ${q.length > 95 ? 'long' : ''}" id="q" tabindex="-1" style="outline:none">${esc(q)}${/[.!?»]$/.test(q) ? '' : '.'}</h2>
+  <div class="opts" role="group" aria-labelledby="q">${t.scale[S.lang].map((o, j) => `<button type="button" data-v="${t.min + j}" aria-pressed="${val === t.min + j}"><kbd>${j + 1}</kbd>${sx(o)}</button>`).join('')}</div>
   <div class="row" style="justify-content:space-between"><button class="btn txt" id="back" type="button" ${i ? '' : 'disabled'}>${u('Назад', 'Back')}</button>${val != null && i < n - 1 ? `<button class="btn txt" id="next" type="button">${u('Далі', 'Next')}</button>` : ''}<a class="btn txt" href="#tests">${u('Зберегти й вийти', 'Save and exit')}</a></div></section>`;
 }
 function answer(id, v) {
@@ -1857,7 +1869,7 @@ function together() {
 const badLink = () => `<section class="band deep stackv"><h1>${u('Посилання пошкоджене', 'The link is broken')}</h1><p>${u('Мабуть, воно скопіювалося не повністю. Попросіть надіслати його ще раз.', 'It was probably not copied in full. Ask to have it sent again.')}</p><div>${btn('together', u('До розділу «Разом»', 'Go to Together'))}</div></section>`;
 function incoming(kind, code) {
   const d = SO.read(kind, code); if (!d) return badLink();
-  if (kind === 'rate') { const cont = S.cur.rate && S.rateFor && S.rateFor.t === d.t ? Object.keys(S.cur.rate.a).length : 0; return `<section class="band deep stackv"><h1>${u(`${esc(d.t)}: опишіть цю людину`, `Describe ${esc(d.t)}`)}</h1><p>${u('Вас просять чесно відповісти, яким ви бачите цей характер. Правильних відповідей немає.', 'You are asked to say honestly how you see this character. There are no right answers.')}</p></section><section class="band"><div class="two"><div class="stackv big"><div class="stackv"><p>${u('60 коротких тверджень, близько 7 хвилин. Описуйте людину такою, якою вона є зазвичай, а не в найкращий чи найгірший день. Якщо не знаєте, обирайте середній варіант.', '60 short statements, about 7 minutes. Describe the person as they usually are, not on their best or worst day. If you do not know, choose the middle option.')}</p></div>${nameField('rname', u('Ваше ім\'я', 'Your name'))}<div class="row"><button class="btn" id="gorate" type="button">${cont ? u(`Продовжити: ${cont} з 60`, `Continue: ${cont} of 60`) : u('Почати', 'Start')}</button></div><p class="small mut" id="msg" role="status"></p></div><div class="note"><p><b>${u('Хто це побачить', 'Who will see this')}.</b> ${u(`Відповіді залишаться у вашому браузері, доки ви самі не надішлете їх. Отримувач побачить і загальну картину, і окремі відповіді, де ваші погляди розійшлися. Тож пишіть чесно, але по-доброму.`, 'Answers stay in your browser until you send them yourself. The recipient will see the overall picture and the single answers where your views differ. So be honest, and kind.')}</p></div></div></section>`; }
+  if (kind === 'rate') { const cont = S.cur.rate && S.rateFor && S.rateFor.t === d.t ? Object.keys(S.cur.rate.a).length : 0; return `<section class="band deep stackv"><h1>${u(`${esc(d.t)}: опишіть цю людину`, `Describe ${esc(d.t)}`)}</h1><p>${u('Вас просять чесно відповісти, яким ви бачите цей характер. Правильних відповідей немає.', 'You are asked to say honestly how you see this character. There are no right answers.')}</p></section><section class="band"><div class="two"><div class="stackv big"><div class="stackv"><p>${u('60 коротких тверджень, близько 7 хвилин. Описуйте людину такою, якою вона є зазвичай, а не в найкращий чи найгірший день. Якщо не знаєте, обирайте середній варіант.', '60 short statements, about 7 minutes. Describe the person as they usually are, not on their best or worst day. If you do not know, choose the middle option.')}</p></div>${nameField('rname', u('Ваше ім\'я', 'Your name'))}${sexPicker()}<div class="row"><button class="btn" id="gorate" type="button">${cont ? u(`Продовжити: ${cont} з 60`, `Continue: ${cont} of 60`) : u('Почати', 'Start')}</button></div><p class="small mut" id="msg" role="status"></p></div><div class="note"><p><b>${u('Хто це побачить', 'Who will see this')}.</b> ${u(`Відповіді залишаться у вашому браузері, доки ви самі не надішлете їх. Отримувач побачить і загальну картину, і окремі відповіді, де ваші погляди розійшлися. Тож пишіть чесно, але по-доброму.`, 'Answers stay in your browser until you send them yourself. The recipient will see the overall picture and the single answers where your views differ. So be honest, and kind.')}</p></div></div></section>`; }
   if (kind === 'seen') return `<section class="band deep stackv big"><div class="stackv"><h1>${u(`${esc(d.n)} описує: ${esc(d.t)}`, `${esc(d.n)} describes ${esc(d.t)}`)}</h1><p>${u(`Якщо ${esc(d.t)} — це ви, додайте цей погляд до своїх результатів.`, `If ${esc(d.t)} is you, add this view to your results.`)}</p></div><div class="row"><button class="btn" id="addseen" type="button">${last('bigfive') ? u('Це я, порівняти', 'That is me, compare') : u('Це я, зберегти', 'That is me, save')}</button></div>${last('bigfive') ? '' : elsewhere()}</section>`;
   return `<section class="band deep stackv big"><div class="stackv"><h1>${u(`${esc(d.n)}: порівняння з вами`, `${esc(d.n)} wants to compare`)}</h1><p>${last('bigfive') ? u('Вам надіслали свій портрет характеру. Порівняння побачите тільки ви.', 'Someone sent you their character portrait. Only you will see the comparison.') : u('Вам надіслали свій портрет характеру. Щоб порівняти, пройдіть Велику п\'ятірку: 120 коротких запитань, близько 15 хвилин. Портрет чекатиме на вас у розділі «Разом».', 'Someone sent you their character portrait. To compare, take the Big Five: 120 short questions, about 15 minutes. The portrait will wait for you under Together.')}</p></div><div style="max-width:420px">${nameField('me', u('Ваше ім\'я', 'Your name'))}</div><div class="row"><button class="btn" id="addpair" type="button">${last('bigfive') ? u('Порівняти', 'Compare') : u('Зберегти й почати тест', 'Save and start the test')}</button></div>${last('bigfive') ? '' : elsewhere()}</section>`;
 }
@@ -1867,12 +1879,12 @@ function look(ix) {
   const all = S.seen || [], rs = ix === 'all' ? all : all[+ix] ? [all[+ix]] : [], run = last('bigfive'); if (!rs.length) return badLink();
   const nm = ix === 'all' ? u('Інші', 'Others') : rs[0].n, me = u('Ви', 'You');
   if (!run) return `<section class="band deep stackv big"><div class="stackv"><h1>${u(`${esc(nm)}: погляд збережено`, `${esc(nm)}: view saved`)}</h1><p>${u('Щоб порівняти його з вашим, пройдіть Велику п\'ятірку.', 'To compare it with yours, take the Big Five.')}</p></div><div>${btn('test-bigfive', u('Пройти Велику п\'ятірку', 'Take the Big Five'))}</div></section>`;
-  const x = SO.look(SO.digits(run.a), rs.map(r => r.a)), big = DOM.filter(d => Math.abs(x.dom[d].diff) >= .5).sort((a, b) => Math.abs(x.dom[b].diff) - Math.abs(x.dom[a].diff)), word = v => T.bigfive.scale[S.lang][Math.round(v) - 1].toLowerCase(), pc = v => (v - 1) * 25;
+  const x = SO.look(SO.digits(run.a), rs.map(r => r.a)), big = DOM.filter(d => Math.abs(x.dom[d].diff) >= .5).sort((a, b) => Math.abs(x.dom[b].diff) - Math.abs(x.dom[a].diff)), word = v => T.rate.scale[S.lang][Math.round(v) - 1].toLowerCase(), pc = v => (v - 1) * 25;
   return `<section class="band deep"><div class="two"><div class="stackv"><p class="mut">${u('Погляд збоку', 'An outside view')}</p><h1>${ix === 'all' ? u('Як вас бачать близькі', 'How people close to you see you') : u(`${esc(nm)}: ось як вас бачать`, `How ${esc(nm)} sees you`)}</h1><p>${u(`У ${x.near} із 60 тверджень ви майже згодні: різниця не більша за один крок.`, `On ${x.near} of 60 statements you nearly agree: no more than one step apart.`)}</p></div><div>${DOM.map(d => twoBar(dn(d).name, pc(x.dom[d].me), pc(x.dom[d].ot), num(x.dom[d].me), num(x.dom[d].ot), me, nm)).join('')}${twoLegend(me, nm)}</div></div></section>
   <section class="band"><div class="two"><div class="stackv"><h2>${big.length ? u('Де погляди розходяться', 'Where the views differ') : u('Вас бачать майже так само, як ви себе', 'You are seen much as you see yourself')}</h2>${big.length ? `<ul>${big.map(d => `<li><b>${dn(d).name}.</b> ${L(PL.lookText[d][x.dom[d].diff > 0 ? 0 : 1])}</li>`).join('')}</ul>` : `<p>${u('За всіма п\'ятьма рисами різниця невелика. Отже, ви показуєте людям те, що є.', 'The gap is small on all five traits, so you show people what is there.')}</p>`}</div>
   <div class="stackv"><h3>${u('Кому вірити', 'Whom to believe')}</h3><p>${u('Обом. Власні переживання, як-от тривогу, зазвичай краще знаєте ви самі. А те, що видно в поведінці й важко визнати за собою, часто точніше бачать близькі (Vazire, 2010; Connelly & Ones, 2010). Кілька поглядів збоку надійніші за один.', 'Both. You usually know your inner experience, such as worry, better. What shows in behaviour and is hard to admit is often seen more accurately by people close to you (Vazire, 2010; Connelly & Ones, 2010). Several outside views are more reliable than one.')}</p></div></div></section>
-  ${x.gaps.length ? `<section class="band soft"><div class="stackv"><h2>${u('Про що варто поговорити', 'Worth talking about')}</h2><p>${u('Твердження, де відповіді розійшлися найбільше. Гарне запитання: «Наведи приклад, коли ти це помічаєш».', 'The statements with the largest gaps. A good question: "Give me an example of when you notice this."')}</p><div>${x.gaps.map(g => `<div class="link"><h3>${esc(L(g.it))}</h3><p>${me}: ${word(g.me)}. ${esc(nm)}: ${word(g.ot)}.</p></div>`).join('')}</div></div></section>` : ''}
-  ${x.same.length ? `<section class="band"><div class="stackv"><h2>${u('У чому ви точно згодні', 'Where you fully agree')}</h2><ul>${x.same.map(g => `<li>${esc(L(g.it))}: ${word(g.me)}</li>`).join('')}</ul></div></section>` : ''}
+  ${x.gaps.length ? `<section class="band soft"><div class="stackv"><h2>${u('Про що варто поговорити', 'Worth talking about')}</h2><p>${u('Твердження, де відповіді розійшлися найбільше. Гарне запитання: «Наведи приклад, коли ти це помічаєш».', 'The statements with the largest gaps. A good question: "Give me an example of when you notice this."')}</p><div>${x.gaps.map(g => `<div class="link"><h3>${esc(L(g.it))}</h3><p>${me}: ${sx(word(g.me))}. ${esc(nm)}: ${S.lang === 'en' ? word(g.ot) : EN.sexed(word(g.ot))}.</p></div>`).join('')}</div></div></section>` : ''}
+  ${x.same.length ? `<section class="band"><div class="stackv"><h2>${u('У чому ви точно згодні', 'Where you fully agree')}</h2><ul>${x.same.map(g => `<li>${esc(L(g.it))}: ${sx(word(g.me))}</li>`).join('')}</ul></div></section>` : ''}
   <section class="band soft stackv noprint"><div class="row">${btn('together', u('До розділу «Разом»', 'Back to Together'))}${ix === 'all' ? '' : `<button class="btn txt" id="delseen" type="button">${u('Видалити цей погляд', 'Delete this view')}</button>`}</div><p class="small mut">${u('Порівнюємо лише ті 60 тверджень, на які відповіли ви обоє; бал — середня відповідь від 1 до 5.', 'Only the 60 statements both of you answered are compared; the score is the average answer from 1 to 5.')}</p></section>`;
 }
 function valuesBand(x, na, nb, mineOk) {
@@ -1935,7 +1947,7 @@ function science() {
   ];
   const al = { bigfive: '.82–.90; ' + u('грані', 'facets') + ' .66–.88', hh: '.88; ' + u('грані', 'facets') + ' .69–.80', ecr: u('близько .90 і вище', 'about .90 or higher'), teq: '.85', sd3: '.73–.75', pd: '.77–.88', pvq: u('низька для окремих цінностей (2–3 пункти)', 'low for single values (2–3 items)') };
   return `<section class="band deep stackv"><h1>${u('Звідки ці тести і де їхні межі', 'Where these tests come from and where they stop')}</h1><p>${u('Ми брали лише шкали, які опубліковані в наукових журналах, перевірені на людях і дозволені для вільного некомерційного вжитку.', 'We used only scales published in scientific journals, tested on people and free for non-commercial use.')}</p></section>
-  <section class="band stackv"><h2>${u('Що всередині', 'What is inside')}</h2><div class="scroll"><table class="stk"><thead><tr><th>${u('Тест', 'Test')}</th><th>${u('Інструмент і ліцензія', 'Instrument and licence')}</th><th>${u('Надійність', 'Reliability')}</th><th>${u('З ким порівнюємо', 'Comparison sample')}</th></tr></thead><tbody>${ORDER.map(id => `<tr><td>${L(M[id].name)}</td><td>${L(M[id].src)}</td><td><span class="onlyphone">${u('Надійність', 'Reliability')}: </span>${al[id]}</td><td>${L(M[id].norm)}</td></tr>`).join('')}</tbody></table></div><p class="small mut">${u('Надійність — альфа Кронбаха від 0 до 1. Українські тексти пунктів неофіційні; англійські — оригінальні (у «Цінностях» — у гендерно-нейтральній формі). «Наукова база» на картках тестів — наша власна оцінка.', 'Reliability is Cronbach\'s alpha, 0 to 1. The Ukrainian item texts are unofficial; the English ones are the originals (gender-neutral in Values). The "evidence" label on test cards is our own judgement.')}</p></section>
+  <section class="band stackv"><h2>${u('Що всередині', 'What is inside')}</h2><div class="scroll"><table class="stk"><thead><tr><th>${u('Тест', 'Test')}</th><th>${u('Інструмент і ліцензія', 'Instrument and licence')}</th><th>${u('Надійність', 'Reliability')}</th><th>${u('З ким порівнюємо', 'Comparison sample')}</th></tr></thead><tbody>${ORDER.map(id => `<tr><td>${L(M[id].name)}</td><td>${L(M[id].src)}</td><td><span class="onlyphone">${u('Надійність', 'Reliability')}: </span>${al[id]}</td><td>${L(M[id].norm)}</td></tr>`).join('')}</tbody></table></div><p class="small mut">${u('Надійність — альфа Кронбаха від 0 до 1. Українські тексти пунктів і варіантів відповідей неофіційні; англійські — оригінальні (у «Цінностях» — у гендерно-нейтральній формі). «Наукова база» на картках тестів — наша власна оцінка.', 'Reliability is Cronbach\'s alpha, 0 to 1. The Ukrainian item and answer texts are unofficial; the English ones are the originals (gender-neutral in Values). The "evidence" label on test cards is our own judgement.')}</p></section>
   <section class="band soft"><div class="two"><h2>${u('Чого тут немає і чому', 'What is missing and why')}</h2><div>${Q.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}</div></div></section>
   <section class="band"><div class="two"><h2>${u('Як читати результати', 'How to read results')}</h2><div>${F.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}</div></div></section>
   <section class="band soft stackv"><h2>${u('Джерела', 'Sources')}</h2><ul class="small">${PL.sources.map(([t, h]) => `<li style="max-width:90ch">${h ? `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul><p class="small mut">${u('Якщо вам зараз важко, тест не допоможе так, як жива людина. Зверніться до сімейного лікаря чи психолога; список безоплатних гарячих ліній є на сайті державної програми', 'If you are struggling, a test cannot help the way a person can. Contact your doctor or a psychologist; a list of free Ukrainian helplines is on the national programme site')} <a href="https://howareu.com/hot-lines" target="_blank" rel="noopener">${u('«Ти як?»', 'How are u?')}</a>. ${u('Якщо є загроза життю, телефонуйте 103 або 112.', 'If a life is at risk in Ukraine, call 103 or 112.')}</p></section>`;
@@ -1993,7 +2005,7 @@ app.addEventListener('click', e => {
     case 'del': twice(b, u('Точно видалити?', 'Really delete?'), () => { S.done[id].pop(); if (!S.done[id].length) delete S.done[id]; save(); location.hash = 'tests'; }); break;
     case 'bkcopy': copy(JSON.stringify(S), u('Резервну копію скопійовано.', 'Backup copied.')); break;
     case 'bkload': try { const d = JSON.parse($('#bk').value); if (!valid(d)) throw 0; merge(d); save(); draw(); } catch (x) { say(u('Це не схоже на резервну копію з цього сайту.', 'This does not look like a backup from this site.')); } break;
-    case 'wipe': twice(b, u('Точно стерти все?', 'Really erase everything?'), () => { S.cur = {}; S.done = {}; ['seen', 'pairs', 'rated', 'rateFor', 'me'].forEach(k => delete S[k]); save(); draw(); }); break;
+    case 'wipe': twice(b, u('Точно стерти все?', 'Really erase everything?'), () => { S.cur = {}; S.done = {}; ['seen', 'pairs', 'rated', 'rateFor', 'me', 'sex'].forEach(k => delete S[k]); save(); draw(); }); break;
     case 'sharepair': { const n = takeName('me'), p = myPack(); if (n && p) share('pair', { n, ...p }, u(`${n} пропонує порівняти характери`, `${n} wants to compare characters`)); break; }
     case 'aicopy': { const t = $('#aitext'); t.value = aiPrompt(id); t.hidden = false; navigator.clipboard.writeText(t.value).then(() => ($('#aimsg').textContent = u('Запит скопійовано. Вставте його в чат із ШІ.', 'Copied. Paste it into an AI chat.')), () => { t.select(); $('#aimsg').textContent = u('Скопіюйте текст із поля вручну.', 'Copy the text from the box by hand.'); }); break; }
     case 'sharerate': { const n = takeName('me'); if (n) share('rate', { t: n }, u(`${n} просить описати свій характер, це 7 хвилин`, `${n} asks you to describe their character, 7 minutes`)); break; }
@@ -2007,13 +2019,13 @@ app.addEventListener('click', e => {
 });
 // A backup is accepted only if every answer is a number inside that test's range
 function valid(d) {
-  if (!d || d.v !== 1 || typeof d.cur !== 'object' || typeof d.done !== 'object' || !d.cur || !d.done || !['uk', 'en'].includes(d.lang) || !['all', 'm', 'f'].includes(d.group)) return false;
+  if (!d || d.v !== 1 || typeof d.cur !== 'object' || typeof d.done !== 'object' || !d.cur || !d.done || !['uk', 'en'].includes(d.lang) || !['all', 'm', 'f'].includes(d.group) || (d.sex != null && !['m', 'f', 'x'].includes(d.sex))) return false;
   const listOk = (l, kind) => l == null || (Array.isArray(l) && l.length <= 8 && l.every(x => SO.clean[kind](x))), nm = x => x == null || SO.name(x) === x;
   if (!listOk(d.seen, 'seen') || !listOk(d.pairs, 'pair') || !nm(d.me) || (d.rated && !SO.clean.seen(d.rated)) || (d.rateFor && !(SO.name(d.rateFor.t) && SO.name(d.rateFor.n))) || (d.cur.rate && !d.rateFor)) return false;
   const okA = (id, a, full) => T[id] && a && Object.values(a).every(v => Number.isInteger(v) && v >= T[id].min && v <= T[id].max) && (!full || T[id].items.every(i => a[i.id] != null));
   return Object.entries(d.done).every(([id, l]) => Array.isArray(l) && l.length && l.every(x => okA(id, x.a, true) && Number.isFinite(x.at) && Array.isArray(x.ms))) && Object.entries(d.cur).every(([id, c]) => c && okA(id, c.a) && c.t && Number.isInteger(c.i) && c.i >= 0 && c.i < T[id].items.length);
 }
-app.addEventListener('change', e => { if (e.target.name === 'grp') { S.group = e.target.value; save(); draw(false); const g = $('#grp-' + S.group); g && g.focus({ preventScroll: true }); } });
+app.addEventListener('change', e => { if (e.target.name === 'sex') { const n = $('#rname'), v = n && n.value; S.sex = e.target.value; save(); draw(false); if (n) $('#rname').value = v; const g = $('#sex-' + S.sex); g && g.focus({ preventScroll: true }); } if (e.target.name === 'grp') { S.group = e.target.value; save(); draw(false); const g = $('#grp-' + S.group); g && g.focus({ preventScroll: true }); } });
 addEventListener('keydown', e => { if (route().v !== 'test' || !started || e.ctrlKey || e.metaKey || e.altKey) return; const t = T[started], n = +e.key; if (n >= 1 && n <= t.max - t.min + 1) answer(started, t.min + n - 1); else if (e.key === 'ArrowLeft') { const b = $('#back'); b && !b.disabled && b.click(); } });
 const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px'; };
 app.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); el ? showTip(el, e.clientX, e.clientY) : (tip.style.display = 'none'); });
