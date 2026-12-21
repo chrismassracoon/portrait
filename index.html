@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Портрет характеру</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071f22);--ink:light-dark(#0d2426,#eaf4f2);--mut:light-dark(#4d6466,#a3bdbb);--line:light-dark(#d3dedd,#23474a);
+--soft:light-dark(#eaf3f1,#0f3337);--track:light-dark(#d9e6e4,#1c4347);--deep:#0b2f33;--deep2:#134349;--on:#f3faf8;--acc:#ff8163;--accink:#2a0c04;
+--N:light-dark(#5a62e0,#7d86f5);--E:#e8601c;--O:light-dark(#007d62,#159070);--A:light-dark(#e9639f,#e86fa8);--C:light-dark(#9a7200,#b08a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,"Segoe UI",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(23px,3.2vw,34px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+ul{margin:0;padding-left:1.15em}li{margin:5px 0;max-width:62ch}
+.band{padding-block:clamp(30px,5vw,64px)}
+.band,header.top{padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:max(16px,calc((100vw - 1180px)/2))}
+.deep{background:var(--deep);color:var(--on);--mut:#a9c8c5;--line:#2a5a5f;--track:#245156;--soft:#134349;--ink:#f3faf8;--bg:#0b2f33;--N:#7d86f5;--O:#159070;--A:#e86fa8;--C:#b08a14}
+.soft{background:var(--soft)}
+.mut{color:var(--mut)}.small{font-size:14.5px}.stackv{align-content:start;display:grid;gap:14px}.stackv.big{gap:28px}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--on);display:flex;align-items:center;gap:4px;min-height:58px}
+header.top .logo{font:600 16px/1.1 Unbounded,Onest,sans-serif;text-decoration:none;margin-right:auto;padding:12px 0}
+header.top nav{display:flex}
+header.top nav a,header.top button{color:var(--on);text-decoration:none;font:500 15px/1 Onest,sans-serif;padding:0 11px;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;cursor:pointer;border-radius:8px}
+header.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;text-decoration-color:var(--acc)}
+
+.btn{font:600 16px/1.2 Onest,sans-serif;min-height:48px;padding:12px 22px;border-radius:12px;border:0;background:var(--acc);color:var(--accink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mut)}
+.btn.txt{background:none;color:var(--ink);padding:12px 6px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,40px)}
+.hero p.lead{font-size:clamp(17px,1.9vw,20px);color:#d5e8e5;max-width:44ch}
+.portrait{width:100%;max-width:560px;margin:auto;display:block}
+.portrait text{font:600 25px Onest,sans-serif;fill:var(--on)}
+.portrait .ring{fill:none;stroke:#3c7177;stroke-width:1.5}
+.cap{font-size:14px;color:var(--mut);text-align:center;margin:0 auto}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:9px;font-size:14px;line-height:1.35;max-width:250px;display:none}
+
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.tests article{display:grid;gap:10px;align-content:start;padding:26px 0;border-top:1px solid var(--line)}
+.tests article h3{font-size:22px}.tests .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mut)}
+.tests .row{margin-top:6px}
+.prog{height:8px;border-radius:4px;background:var(--track);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .2s}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.facts b{display:block;font:600 clamp(28px,4vw,44px)/1.1 Unbounded,sans-serif;margin-bottom:8px}
+
+.run{min-height:calc(100dvh - 58px);display:grid;align-content:start;gap:22px;max-width:760px;margin:auto;padding:22px 16px 40px}
+.run .q{font:500 clamp(22px,3.6vw,31px)/1.3 Onest,sans-serif;min-height:4.1em;display:flex;align-items:center;max-width:none;text-wrap:balance}
+.run .q.long{font-size:clamp(19px,2.8vw,24px);min-height:6.6em}
+.opts{display:grid;gap:9px}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:52px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px/1.25 Onest,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}
+:root[data-theme=dark] .opts button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.opts kbd{font:600 14px/1 Onest,sans-serif;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:var(--soft);color:var(--ink);flex:none}
+
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:11px;box-shadow:inset 0 0 0 1.5px var(--mut);cursor:pointer}
+.seg input{position:absolute;opacity:0}.seg label:has(:checked){background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+
+.scale{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0}
+.scale .nm{font-weight:600}.scale .v{font-weight:700;font-variant-numeric:tabular-nums}
+.scale .d{grid-column:1/-1;font-size:15px;color:var(--mut);max-width:none}
+.trk{grid-column:1/-1;position:relative;height:22px;margin:0 8px}
+.trk::before{content:"";position:absolute;inset:8px -8px;background:var(--track);border-radius:3px}
+.trk .mid{position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--mut)}
+.trk .ci{position:absolute;top:8px;height:6px;background:var(--c);opacity:.5;border-radius:3px}
+.trk .dot{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg)}
+.trk .old{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--mut)}
+.soft .trk .dot{box-shadow:0 0 0 2px var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--mut);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend i{display:inline-block;background:var(--mut)}
+
+.dom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--line)}
+.dom .num{display:flex;align-items:baseline;gap:12px}.dom .num b{font:600 58px/1 Unbounded,sans-serif}
+.dom .bar{height:10px;border-radius:5px;background:var(--c);width:72px}
+.pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:16px}.pm h4{margin:0 0 4px;font-size:16px}
+.dom .pm{grid-column:1/-1}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);align-items:start}
+.code{font:600 clamp(48px,9vw,92px)/1 Unbounded,sans-serif;letter-spacing:.02em}
+.axis{padding:12px 0;border-top:1px solid var(--line)}.axis .ends{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}.axis .ends .on{font-weight:700}.axis .ends span:not(.on){color:var(--mut)}
+.note{background:var(--soft);border-radius:14px;padding:16px 20px;font-size:16px}.note p+p{margin-top:8px}.deep .note{background:var(--deep2)}
+.note.warn{background:light-dark(#ffe3da,#4a2418)}
+.map{width:100%;max-width:470px;display:block}.map text{font:600 15px Onest,sans-serif;fill:var(--ink)}.map .ax{font-weight:500;fill:var(--mut);font-size:14px}
+.vbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 16px;padding:10px 0;align-items:center}
+.vbar .plot{position:relative;height:18px;background:linear-gradient(var(--mut),var(--mut)) center/2px 100% no-repeat}
+.vbar .plot i{position:absolute;top:1px;height:16px}.vbar .plot i.p{left:calc(50% + 1px);background:var(--O);border-radius:0 4px 4px 0}.vbar .plot i.n{right:calc(50% + 1px);background:var(--E);border-radius:4px 0 0 4px}
+.link{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400;padding-left:12px}details[open] summary::after{content:"–"}summary::-webkit-details-marker{display:none}details>div{padding:2px 0 16px;display:grid;gap:10px}
+textarea{width:100%;min-height:96px;font:16px/1.4 ui-monospace,Consolas,monospace;border-radius:10px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);padding:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;border:0}
+footer{font-size:14.5px;color:var(--mut)}
+@media(max-width:820px){.hero,.two,.dom,.tests{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr);gap:22px}.hero .portrait{max-width:430px}}
+@media(max-width:600px){body{font-size:16.5px}header.top nav a,header.top button{padding:0 7px;font-size:14px}header.top .logo{font-size:13px;max-width:92px}.pm{grid-template-columns:minmax(0,1fr)}.run{gap:14px;padding-top:14px}.run .q{min-height:5.2em}.run .q.long{min-height:9em}.run .kbd,.opts kbd{display:none}
+table{font-size:14.5px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stk td{border:0;padding:3px 0}.stk td:first-child{font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header.top,.noprint{display:none!important}.band{padding-block:14px}.deep{background:#fff;color:#000;--ink:#000;--bg:#fff;--on:#000;--mut:#444;--track:#ddd;--soft:#eee}.dom,.scale,.axis,.link{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.life ul{display:grid;gap:16px}.tag{display:inline-flex;align-items:center;gap:7px;color:var(--mut);font-size:14.5px;white-space:nowrap}.tag i{width:10px;height:10px;border-radius:50%;flex:none}
+.soft .note:not(.warn){background:var(--bg)}
+@media(min-width:821px){.onlyphone{display:none}}
+.nopdf #pdf,.nopdf #pdfall{display:none}
+@media(hover:hover){header.top button:hover,header.top nav a:hover{background:var(--deep2)}.btn:hover{filter:brightness(1.06)}.btn.sec:hover{background:var(--soft)}.portrait .pet{cursor:default}.portrait .pet:hover,.portrait .pet:focus{filter:brightness(1.25);outline:none}.opts button:hover{border-color:var(--ink)}}
+button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fac{border:0;padding:0}.fac>.facl{display:block;padding:0}
+@media(min-width:821px){.fac>summary{display:none}}
+@media(max-width:820px){.fac>summary{background:var(--soft);border-radius:12px;padding:4px 16px;min-height:48px}.fac[open]>summary{margin-bottom:8px}}
+.band,header.top{padding-left:max(16px,env(safe-area-inset-left),calc((100vw - 1180px)/2));padding-right:max(16px,env(safe-area-inset-right),calc((100vw - 1180px)/2))}
+header.top{padding-top:env(safe-area-inset-top)}
+@media(max-width:600px){.running header.top{display:none}
+.run{display:flex;flex-direction:column;gap:10px;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom))}
+.run .q,.run .q.long{flex:1;min-height:0;padding:10px 0}.opts{gap:7px}.opts button{min-height:46px;padding:8px 16px;font-size:16.5px}
+.row .btn:not(.txt){flex:1 1 auto}.life ul{padding-left:1em}.legend{font-size:14px}}
+@media(max-width:600px) and (max-height:700px){.opts button{min-height:44px;padding:6px 14px;font-size:16px}.opts{gap:6px}.run{gap:7px}}
+@media(max-width:600px){.tag{display:flex;white-space:normal;margin-top:4px}.seg{display:flex}.seg label{flex:1;justify-content:center;text-align:center;padding-inline:8px}}
+.jump{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:10;background:#134349;display:flex;gap:4px;padding:4px max(8px,calc((100vw - 1204px)/2))}
+.jump button{flex:0 1 auto;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:#f3faf8;font:600 15.5px/1.1 Onest,sans-serif;cursor:pointer}
+#traits,#work,#love,#types{scroll-margin-top:calc(110px + env(safe-area-inset-top))}
+@media(hover:hover){.jump button:hover{background:#0b2f33}}
+@media(max-width:600px){.jump button{flex:1 1 auto;padding:0 6px;font-size:15px}}
+</style>
+<meta name="description" content="Шість наукових тестів особистості українською: Велика п'ятірка, прив'язаність, емпатія, цінності та інші. Безкоштовно, без реєстрації, відповіді лишаються у вашому браузері."><meta name="theme-color" content="#0b2f33"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta property="og:type" content="website"><meta property="og:title" content="Портрет характеру"><meta property="og:description" content="Шість наукових тестів особистості українською: Велика п'ятірка, прив'язаність, емпатія, цінності та інші. Безкоштовно, без реєстрації, відповіді лишаються у вашому браузері."><meta property="og:url" content="https://chrismassracoon.github.io/portrait/"><meta property="og:image" content="https://chrismassracoon.github.io/portrait/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://chrismassracoon.github.io/portrait/">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#tests" id="logo">Портрет характеру</a>
+  <nav id="nav"></nav>
+  <button id="lang" type="button">EN</button>
+</header>
+<main id="app"><div class="band deep"><h1>Портрет характеру</h1></div></main>
+<div id="tip" role="status"></div>
+<script>
+// PersonalityLab scoring engine. Works in the browser and in Node (tests/).
+// Pure functions only: no DOM, no storage.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+
+  // Standard normal CDF (Abramowitz & Stegun 26.2.17, abs. error < 7.5e-8)
+  function Phi(z) {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989422804014327 * Math.exp(-(z * z) / 2);
+    const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - p : p;
+  }
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  function sd(a) { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); }
+  function pearson(a, b) {
+    const ma = mean(a), mb = mean(b);
+    let n = 0, da = 0, db = 0;
+    for (let i = 0; i < a.length; i++) { n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+    return da && db ? n / Math.sqrt(da * db) : NaN;
+  }
+
+  // Reverse-key an answer: k = +1 keeps it, k = -1 flips it on [min,max]
+  const keyed = (v, k, min, max) => (k > 0 ? v : min + max - v);
+
+  // Converts a raw score to z / percentile / 90% confidence band using norms {m, sd} and reliability alpha.
+  function normed(raw, norm, alpha) {
+    if (!norm) return { raw };
+    const z = (raw - norm.m) / norm.sd;
+    const out = { raw, z, sd: norm.sd, mean: norm.m, pct: Phi(z) * 100 };
+    if (alpha) {
+      const sem = norm.sd * Math.sqrt(1 - alpha);
+      out.sem = sem;
+      out.lo = Phi((raw - 1.645 * sem - norm.m) / norm.sd) * 100;
+      out.hi = Phi((raw + 1.645 * sem - norm.m) / norm.sd) * 100;
+    }
+    out.band = out.pct < 30 ? 'low' : out.pct > 70 ? 'high' : 'mid';
+    return out;
+  }
+
+  // Generic scorer.
+  // test = { min, max, items:[{id, s, k}], scales:{code:{agg:'sum'|'mean', alpha}}, composites:{code:{of:[codes], agg, alpha}},
+  //          norms:{all|m|f: {code:[mean, sd]}} }
+  // answers = {itemId: value}
+  function score(test, answers, sex) {
+    const norms = test.norms ? test.norms[sex] || test.norms.all : null;
+    const N = code => (norms && norms[code] ? { m: norms[code][0], sd: norms[code][1] } : null);
+    const by = {};
+    for (const it of test.items) {
+      const v = answers[it.id];
+      if (v == null) continue;
+      (by[it.s] = by[it.s] || []).push(keyed(v, it.k, test.min, test.max));
+    }
+    const scales = {};
+    for (const [code, def] of Object.entries(test.scales || {})) {
+      const arr = by[code] || [];
+      const nItems = test.items.filter(i => i.s === code).length;
+      if (arr.length < nItems) { scales[code] = { incomplete: true }; continue; }
+      const sum = arr.reduce((s, x) => s + x, 0);
+      const raw = def.agg === 'mean' ? sum / arr.length : sum;
+      scales[code] = Object.assign({ itemMean: sum / arr.length }, normed(raw, N(code), def.alpha));
+    }
+    for (const [code, def] of Object.entries(test.composites || {})) {
+      const parts = def.of.map(c => scales[c]);
+      if (parts.some(p => !p || p.incomplete)) { scales[code] = { incomplete: true }; continue; }
+      const sum = parts.reduce((s, p) => s + p.raw, 0);
+      const raw = def.agg === 'mean' ? sum / parts.length : sum;
+      scales[code] = Object.assign({ itemMean: mean(parts.map(p => p.itemMean)) }, normed(raw, N(code), def.alpha));
+    }
+    return scales;
+  }
+
+  // Response-quality checks. Returns {flags:[...], longstring, inconsistent, pairs, evenOdd, msPerItem}
+  function quality(test, answers, times) {
+    const order = test.items.map(i => answers[i.id]).filter(v => v != null);
+    let longest = 1, run = 1;
+    for (let i = 1; i < order.length; i++) { run = order[i] === order[i - 1] ? run + 1 : 1; if (run > longest) longest = run; }
+    const out = { flags: [], longstring: longest };
+    const n = test.items.length;
+    const lsLimit = test.longstringLimit || Math.max(8, Math.round(n * 0.12));
+    if (longest >= lsLimit) out.flags.push('longstring');
+    // Most frequent single answer
+    const counts = {};
+    order.forEach(v => (counts[v] = (counts[v] || 0) + 1));
+    out.modeShare = Math.max(...Object.values(counts)) / order.length;
+    if (out.modeShare > 0.7) out.flags.push('monotone');
+    // Opposite-keyed pairs measuring the same thing: after reverse keying they should agree
+    if (test.pairs && test.pairs.length) {
+      const map = Object.fromEntries(test.items.map(i => [i.id, i]));
+      const range = test.max - test.min;
+      let bad = 0;
+      for (const [a, b] of test.pairs) {
+        const A = map[a], B = map[b];
+        const d = Math.abs(keyed(answers[a], A.k, test.min, test.max) - keyed(answers[b], B.k, test.min, test.max));
+        if (d >= Math.ceil(range * 0.6)) bad++;
+      }
+      out.pairs = test.pairs.length;
+      out.inconsistent = bad;
+      if (bad / test.pairs.length >= 0.3) out.flags.push('inconsistent');
+    }
+    // Even-odd individual reliability (Johnson, 2005): split each facet's items in two halves,
+    // correlate half-scores across facets, Spearman-Brown corrected.
+    if (test.evenOdd) {
+      const groups = {};
+      test.items.forEach(i => (groups[i.s] = groups[i.s] || []).push(i));
+      const h1 = [], h2 = [];
+      for (const items of Object.values(groups)) {
+        const k = items.map(i => keyed(answers[i.id], i.k, test.min, test.max));
+        h1.push(mean(k.filter((_, j) => j % 2 === 0)));
+        h2.push(mean(k.filter((_, j) => j % 2 === 1)));
+      }
+      const r = pearson(h1, h2);
+      out.evenOdd = isNaN(r) ? null : (2 * r) / (1 + Math.abs(r));
+      if (out.evenOdd == null || out.evenOdd < 0.3) out.flags.push('evenodd');
+    }
+    if (times && times.length >= 5) {
+      const s = times.slice().sort((a, b) => a - b);
+      out.msPerItem = s[Math.floor(s.length / 2)];
+      if (out.msPerItem < 1000) out.flags.push('fast');
+    }
+    return out;
+  }
+
+  PL.engine = { Phi, clamp, mean, sd, pearson, keyed, normed, score, quality };
+  if (typeof module !== 'undefined') module.exports = PL.engine;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// IPIP-NEO-120 norms: Kajonius & Johnson (2018) Personality and Individual Differences 129:126-130, Table 1
+// (identical totals in Kajonius & Johnson 2019, Europe's J Psychol 15(2), Table A1, CC BY).
+// N = 320,128 US online volunteers, age 19-69 (mean 28). Facets: sum of 4 items (4-20).
+// Domains converted to the 24-item sum scale (24-120): published domain M and SD (mean of 6 facet sums) x 6.
+// [mean, sd]; alpha = Cronbach's alpha from the same table.
+(globalThis.PL=globalThis.PL||{}).normsIPIP120={"norms": {"all": {"N": [66.6, 15.96], "N1": [12.07, 3.77], "N2": [11.51, 4.11], "N3": [9.35, 3.87], "N4": [11.69, 3.64], "N5": [11.94, 3.44], "N6": [10.07, 3.63], "E": [82.14, 14.16], "E1": [14.48, 3.6], "E2": [12.36, 4.02], "E3": [14.56, 3.43], "E4": [12.84, 3.15], "E5": [12.52, 3.32], "E6": [15.35, 3.2], "O": [82.26, 12.36], "O1": [14.6, 3.41], "O2": [14.67, 3.58], "O3": [15.2, 3.01], "O4": [12.28, 3.26], "O5": [14.5, 3.55], "O6": [11.03, 3.67], "A": [89.22, 12.06], "A1": [13.43, 3.54], "A2": [16.63, 2.88], "A3": [16.72, 2.56], "A4": [15.1, 3.49], "A5": [12.34, 3.35], "A6": [15.03, 3.1], "C": [89.7, 14.04], "C1": [16.32, 2.4], "C2": [13.23, 4.31], "C3": [16.32, 2.57], "C4": [16.06, 3.09], "C5": [14.07, 3.16], "C6": [13.68, 4.09]}, "m": {"N": [62.88, 15.54], "N1": [10.85, 3.63], "N2": [11.11, 4.15], "N3": [8.9, 3.8], "N4": [11.44, 3.64], "N5": [11.64, 3.42], "N6": [8.93, 3.37], "E": [82.08, 14.52], "E1": [14.32, 3.66], "E2": [12.24, 4.04], "E3": [14.89, 3.31], "E4": [12.38, 3.16], "E5": [13.08, 3.28], "E6": [15.14, 3.3], "O": [80.88, 12.72], "O1": [14.81, 3.34], "O2": [13.95, 3.73], "O3": [14.07, 3.07], "O4": [12.47, 3.24], "O5": [14.97, 3.5], "O6": [10.61, 3.8], "A": [85.14, 12.48], "A1": [13.39, 3.5], "A2": [15.94, 3.08], "A3": [15.95, 2.7], "A4": [14.42, 3.52], "A5": [11.45, 3.28], "A6": [13.99, 3.24], "C": [88.62, 14.16], "C1": [16.38, 2.4], "C2": [12.96, 4.19], "C3": [16.02, 2.66], "C4": [15.62, 3.25], "C5": [13.86, 3.19], "C6": [13.79, 4.02]}, "f": {"N": [69.12, 15.72], "N1": [12.88, 3.65], "N2": [11.77, 4.06], "N3": [9.64, 3.88], "N4": [11.85, 3.63], "N5": [12.14, 3.43], "N6": [10.82, 3.61], "E": [82.14, 13.92], "E1": [14.58, 3.55], "E2": [12.44, 4.0], "E3": [14.34, 3.49], "E4": [13.15, 3.11], "E5": [12.15, 3.29], "E6": [15.49, 3.13], "O": [83.16, 12.06], "O1": [14.46, 3.44], "O2": [15.14, 3.4], "O3": [15.94, 2.72], "O4": [12.15, 3.26], "O5": [14.18, 3.55], "O6": [11.3, 3.56], "A": [91.98, 10.98], "A1": [13.46, 3.56], "A2": [17.09, 2.65], "A3": [17.23, 2.31], "A4": [15.55, 3.4], "A5": [12.93, 3.26], "A6": [15.72, 2.8], "C": [90.36, 13.92], "C1": [16.29, 2.4], "C2": [13.4, 4.38], "C3": [16.51, 2.5], "C4": [16.36, 2.95], "C5": [14.2, 3.13], "C6": [13.61, 4.13]}}, "alpha": {"N": 0.9, "N1": 0.79, "N2": 0.87, "N3": 0.85, "N4": 0.72, "N5": 0.72, "N6": 0.78, "E": 0.89, "E1": 0.81, "E2": 0.8, "E3": 0.86, "E4": 0.71, "E5": 0.74, "E6": 0.8, "O": 0.82, "O1": 0.75, "O2": 0.75, "O3": 0.66, "O4": 0.71, "O5": 0.74, "O6": 0.69, "A": 0.85, "A1": 0.86, "A2": 0.74, "A3": 0.73, "A4": 0.69, "A5": 0.72, "A6": 0.73, "C": 0.9, "C1": 0.77, "C2": 0.85, "C3": 0.67, "C4": 0.78, "C5": 0.72, "C6": 0.88}};
+
+;
+// IPIP-NEO-120 (Johnson, 2014). Items: public domain (ipip.ori.org).
+// Item order, facet keys and +/- keying from github.com/Alheimsins/b5-johnson-120-ipip-neo-pi-r (MIT), verified against Johnson (2014).
+// Ukrainian wording: community translation from that repo, edited (110 of 120 items reworded). Unofficial translation.
+// Row: [number, facet, key(+1/-1), English, Ukrainian]
+(globalThis.PL=globalThis.PL||{}).ipip120=[
+[1, "N1", 1, "Worry about things", "Переживаю через різні речі"],
+[2, "E1", 1, "Make friends easily", "З легкістю заводжу друзів"],
+[3, "O1", 1, "Have a vivid imagination", "Маю яскраву уяву"],
+[4, "A1", 1, "Trust others", "Довіряю іншим"],
+[5, "C1", 1, "Complete tasks successfully", "Завершую завдання успішно"],
+[6, "N2", 1, "Get angry easily", "Легко злюся"],
+[7, "E2", 1, "Love large parties", "Люблю великі вечірки"],
+[8, "O2", 1, "Believe in the importance of art", "Вірю у важливість мистецтва"],
+[9, "A2", -1, "Use others for my own ends", "Використовую інших заради власних цілей"],
+[10, "C2", 1, "Like to tidy up", "Люблю прибиратися"],
+[11, "N3", 1, "Often feel blue", "Часто відчуваю смуток"],
+[12, "E3", 1, "Take charge", "Беру на себе керівництво"],
+[13, "O3", 1, "Experience my emotions intensely", "Відчуваю свої емоції дуже сильно"],
+[14, "A3", 1, "Love to help others", "Люблю допомагати іншим"],
+[15, "C3", 1, "Keep my promises", "Дотримую обіцянок"],
+[16, "N4", 1, "Find it difficult to approach others", "Мені важко заговорювати з людьми першим(-ою)"],
+[17, "E4", 1, "Am always busy", "Завжди чимось зайнятий(-а)"],
+[18, "O4", 1, "Prefer variety to routine", "Віддаю перевагу різноманіттю, а не рутині"],
+[19, "A4", -1, "Love a good fight", "Люблю добру сварку"],
+[20, "C4", 1, "Work hard", "Наполегливо працюю"],
+[21, "N5", 1, "Go on binges", "Буває, що не можу зупинитися (переїдаю, накуповую тощо)"],
+[22, "E5", 1, "Love excitement", "Люблю гострі відчуття"],
+[23, "O5", 1, "Love to read challenging material", "Люблю читати складні тексти"],
+[24, "A5", -1, "Believe that I am better than others", "Вважаю, що я кращий(-а) за інших"],
+[25, "C5", 1, "Am always prepared", "Завжди підготовлений(-а)"],
+[26, "N6", 1, "Panic easily", "Легко панікую"],
+[27, "E6", 1, "Radiate joy", "Випромінюю радість"],
+[28, "O6", 1, "Tend to vote for liberal political candidates", "Схиляюся голосувати за ліберальних (прогресивних) політиків"],
+[29, "A6", 1, "Sympathize with the homeless", "Співчуваю безхатькам"],
+[30, "C6", -1, "Jump into things without thinking", "Беруся за справи, не подумавши"],
+[31, "N1", 1, "Fear for the worst", "Боюся найгіршого"],
+[32, "E1", 1, "Feel comfortable around people", "Відчуваю себе комфортно в оточенні людей"],
+[33, "O1", 1, "Enjoy wild flights of fantasy", "Насолоджуюся неприборканими польотами фантазії"],
+[34, "A1", 1, "Believe that others have good intentions", "Вірю, що в людей добрі наміри"],
+[35, "C1", 1, "Excel in what I do", "Досягаю успіху в тому, що роблю"],
+[36, "N2", 1, "Get irritated easily", "Легко дратуюся"],
+[37, "E2", 1, "Talk to a lot of different people at parties", "На вечірках розмовляю з багатьма різними людьми"],
+[38, "O2", 1, "See beauty in things that others might not notice", "Бачу красу там, де інші можуть її не помітити"],
+[39, "A2", -1, "Cheat to get ahead", "Можу схитрувати, щоб вирватися вперед"],
+[40, "C2", -1, "Often forget to put things back in their proper place", "Часто забуваю класти речі на місце"],
+[41, "N3", 1, "Dislike myself", "Не люблю себе"],
+[42, "E3", 1, "Try to lead others", "Намагаюся вести за собою інших"],
+[43, "O3", 1, "Feel others' emotions", "Відчуваю емоції інших людей"],
+[44, "A3", 1, "Am concerned about others", "Турбуюся про інших"],
+[45, "C3", 1, "Tell the truth", "Кажу правду"],
+[46, "N4", 1, "Am afraid to draw attention to myself", "Боюся привертати до себе увагу"],
+[47, "E4", 1, "Am always on the go", "Завжди в русі"],
+[48, "O4", -1, "Prefer to stick with things that I know", "Волію триматися того, що вже знаю"],
+[49, "A4", -1, "Yell at people", "Кричу на людей"],
+[50, "C4", 1, "Do more than what's expected of me", "Роблю більше, ніж від мене очікують"],
+[51, "N5", -1, "Rarely overindulge", "Рідко переходжу міру (в їжі, розвагах тощо)"],
+[52, "E5", 1, "Seek adventure", "Шукаю пригод"],
+[53, "O5", -1, "Avoid philosophical discussions", "Уникаю філософських дискусій"],
+[54, "A5", -1, "Think highly of myself", "Високо себе ціную"],
+[55, "C5", 1, "Carry out my plans", "Виконую свої плани"],
+[56, "N6", 1, "Become overwhelmed by events", "Мене легко вибивають з колії події"],
+[57, "E6", 1, "Have a lot of fun", "Багато веселюся"],
+[58, "O6", 1, "Believe that there is no absolute right or wrong", "Вірю, що немає абсолютного «правильно» і «неправильно»"],
+[59, "A6", 1, "Feel sympathy for those who are worse off than myself", "Співчуваю тим, кому гірше, ніж мені"],
+[60, "C6", -1, "Make rash decisions", "Ухвалюю поспішні рішення"],
+[61, "N1", 1, "Am afraid of many things", "Багато чого боюся"],
+[62, "E1", -1, "Avoid contacts with others", "Уникаю контактів з іншими"],
+[63, "O1", 1, "Love to daydream", "Люблю помріяти"],
+[64, "A1", 1, "Trust what people say", "Довіряю тому, що кажуть люди"],
+[65, "C1", 1, "Handle tasks smoothly", "Справляюся із завданнями без проблем"],
+[66, "N2", 1, "Lose my temper", "Втрачаю самовладання"],
+[67, "E2", -1, "Prefer to be alone", "Волію бути на самоті"],
+[68, "O2", -1, "Do not like poetry", "Не люблю поезію"],
+[69, "A2", -1, "Take advantage of others", "Користуюся іншими у своїх інтересах"],
+[70, "C2", -1, "Leave a mess in my room", "Залишаю безлад у своїй кімнаті"],
+[71, "N3", 1, "Am often down in the dumps", "Часто буваю в пригніченому настрої"],
+[72, "E3", 1, "Take control of things", "Беру ситуацію під контроль"],
+[73, "O3", -1, "Rarely notice my emotional reactions", "Рідко помічаю свої емоційні реакції"],
+[74, "A3", -1, "Am indifferent to the feelings of others", "Байдужий(-а) до почуттів інших"],
+[75, "C3", -1, "Break rules", "Порушую правила"],
+[76, "N4", 1, "Only feel comfortable with friends", "Почуваюся комфортно лише з друзями"],
+[77, "E4", 1, "Do a lot in my spare time", "У вільний час багато чим займаюся"],
+[78, "O4", -1, "Dislike changes", "Не люблю змін"],
+[79, "A4", -1, "Insult people", "Ображаю людей"],
+[80, "C4", -1, "Do just enough work to get by", "Працюю рівно стільки, скільки треба, щоб якось упоратися"],
+[81, "N5", -1, "Easily resist temptations", "Легко протистою спокусам"],
+[82, "E5", 1, "Enjoy being reckless", "Люблю бути безрозсудним(-ою)"],
+[83, "O5", -1, "Have difficulty understanding abstract ideas", "Мені важко розуміти абстрактні ідеї"],
+[84, "A5", -1, "Have a high opinion of myself", "Маю високу думку про себе"],
+[85, "C5", -1, "Waste my time", "Марную свій час"],
+[86, "N6", 1, "Feel that I'm unable to deal with things", "Відчуваю, що не можу впоратися з обставинами"],
+[87, "E6", 1, "Love life", "Люблю життя"],
+[88, "O6", -1, "Tend to vote for conservative political candidates", "Схиляюся голосувати за консервативних політиків"],
+[89, "A6", -1, "Am not interested in other people's problems", "Мене не цікавлять проблеми інших людей"],
+[90, "C6", -1, "Rush into things", "Кидаюся у справи, не обміркувавши"],
+[91, "N1", 1, "Get stressed out easily", "Легко впадаю в стрес"],
+[92, "E1", -1, "Keep others at a distance", "Тримаю інших на відстані"],
+[93, "O1", 1, "Like to get lost in thought", "Люблю поринати в роздуми"],
+[94, "A1", -1, "Distrust people", "Не довіряю людям"],
+[95, "C1", 1, "Know how to get things done", "Знаю, як доводити справи до кінця"],
+[96, "N2", -1, "Am not easily annoyed", "Мене нелегко роздратувати"],
+[97, "E2", -1, "Avoid crowds", "Уникаю натовпу"],
+[98, "O2", -1, "Do not enjoy going to art museums", "Не люблю ходити в художні музеї"],
+[99, "A2", -1, "Obstruct others' plans", "Заважаю планам інших"],
+[100, "C2", -1, "Leave my belongings around", "Розкидаю свої речі де попало"],
+[101, "N3", -1, "Feel comfortable with myself", "Почуваюся комфортно з самим(-ою) собою"],
+[102, "E3", -1, "Wait for others to lead the way", "Чекаю, поки інші візьмуть ініціативу"],
+[103, "O3", -1, "Don't understand people who get emotional", "Не розумію людей, які дуже емоційні"],
+[104, "A3", -1, "Take no time for others", "Не знаходжу часу для інших"],
+[105, "C3", -1, "Break my promises", "Порушую свої обіцянки"],
+[106, "N4", -1, "Am not bothered by difficult social situations", "Складні соціальні ситуації мене не бентежать"],
+[107, "E4", -1, "Like to take it easy", "Люблю нікуди не поспішати"],
+[108, "O4", -1, "Am attached to conventional ways", "Прив'язаний(-а) до звичних, традиційних способів"],
+[109, "A4", -1, "Get back at others", "Відплачую іншим (мщуся)"],
+[110, "C4", -1, "Put little time and effort into my work", "Вкладаю мало часу й зусиль у свою роботу"],
+[111, "N5", -1, "Am able to control my cravings", "Можу контролювати свої потяги"],
+[112, "E5", 1, "Act wild and crazy", "Поводжуся дико й шалено"],
+[113, "O5", -1, "Am not interested in theoretical discussions", "Мене не цікавлять теоретичні дискусії"],
+[114, "A5", -1, "Boast about my virtues", "Хизуюся своїми чеснотами"],
+[115, "C5", -1, "Have difficulty starting tasks", "Мені важко братися за завдання"],
+[116, "N6", -1, "Remain calm under pressure", "Зберігаю спокій під тиском"],
+[117, "E6", 1, "Look at the bright side of life", "Дивлюся на світлий бік життя"],
+[118, "O6", -1, "Believe that we should be tough on crime", "Вважаю, що зі злочинністю треба боротися жорстко"],
+[119, "A6", -1, "Try not to think about the needy", "Намагаюся не думати про нужденних"],
+[120, "C6", -1, "Act without thinking", "Дію, не подумавши"]
+];
+if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
+
+;
+// Test definitions: items, keys, scales, norms, sources.
+// Item texts in English are verbatim from the cited sources. Ukrainian texts are unofficial translations made for this app
+// (except the Big Five, which starts from a community translation — see ipip120.js), marked as such in the interface.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+  const NB = PL.normsIPIP120;
+
+  // ---------- 1. Big Five: IPIP-NEO-120 ----------
+  const facetCodes = ['N', 'E', 'O', 'A', 'C'].flatMap(d => [1, 2, 3, 4, 5, 6].map(i => d + i));
+  const bigfive = {
+    id: 'bigfive',
+    min: 1, max: 5,
+    items: PL.ipip120.map(([n, f, k, en, uk]) => ({ id: 'b' + n, s: f, k, en, uk })),
+    scales: Object.fromEntries(facetCodes.map(c => [c, { agg: 'sum', alpha: NB.alpha[c] }])),
+    composites: Object.fromEntries(['N', 'E', 'O', 'A', 'C'].map(d => [d, { of: facetCodes.filter(c => c[0] === d), agg: 'sum', alpha: NB.alpha[d] }])),
+    norms: NB.norms, // by sex: all / m / f, [mean, sd]
+    evenOdd: true,
+    longstringLimit: 12,
+    // opposite-keyed items of the same facet (psychometric antonyms)
+    pairs: [[4, 94], [36, 96], [15, 105], [32, 62], [41, 101], [42, 102], [18, 78], [23, 83], [44, 104], [10, 70], [20, 110], [26, 116], [29, 119], [55, 115], [21, 111], [7, 67]].map(p => p.map(n => 'b' + n)),
+    scale: {
+      uk: ['Дуже неточно', 'Помірно неточно', 'Ні точно, ні неточно', 'Помірно точно', 'Дуже точно'],
+      en: ['Very inaccurate', 'Moderately inaccurate', 'Neither accurate nor inaccurate', 'Moderately accurate', 'Very accurate'],
+    },
+  };
+
+  // ---------- 2. Honesty-Humility: IPIP-HEXACO (Ashton, Lee & Goldberg, 2007), public domain ----------
+  const HH = {
+    Sinc: [
+      [1, "Don't pretend to be more than I am.", 'Не вдаю із себе більше, ніж є насправді.'],
+      [-1, 'Use flattery to get ahead.', 'Використовую лестощі, щоб просунутися.'],
+      [-1, 'Tell other people what they want to hear so that they will do what I want them to do.', 'Кажу людям те, що вони хочуть почути, щоб вони зробили те, чого хочу я.'],
+      [-1, 'Put on a show to impress people.', 'Влаштовую показуху, щоб справити враження на людей.'],
+      [-1, 'Switch my loyalties when I feel like it.', 'Змінюю, на чиєму я боці, коли мені заманеться.'],
+      [-1, 'Play a role in order to impress people.', 'Граю роль, щоб справити враження на людей.'],
+      [-1, 'Pretend to be concerned for others.', 'Вдаю, що переймаюся іншими.'],
+      [-1, 'Act like different people in different situations.', 'Поводжуся як різні люди в різних ситуаціях.'],
+      [-1, 'Find it necessary to please the people who have power.', 'Вважаю за потрібне догоджати тим, хто має владу.'],
+      [-1, 'Let people push me around to help them feel important.', 'Дозволяю людям мною помикати, щоб вони почувалися важливими.'],
+    ],
+    Fair: [
+      [1, "Would never take things that aren't mine.", 'Ніколи не взяв(-ла) б чужого.'],
+      [1, 'Would never cheat on my taxes.', 'Ніколи не ухилявся(-лася) б від податків.'],
+      [1, 'Return extra change when a cashier makes a mistake.', 'Повертаю зайву решту, якщо касир помилився.'],
+      [1, 'Would feel very badly for a long time if I were to steal from someone.', 'Якби я в когось щось украв(-ла), мене б довго мучила совість.'],
+      [1, 'Try to follow the rules.', 'Намагаюся дотримуватися правил.'],
+      [-1, 'Admire a really clever scam.', 'Захоплююся по-справжньому хитрою аферою.'],
+      [-1, 'Cheat to get ahead.', 'Шахрую, щоб вирватися вперед.'],
+      [-1, 'Steal things.', 'Краду речі.'],
+      [-1, 'Cheat on people who have trusted me.', 'Обманюю людей, які мені довіряли.'],
+      [-1, 'Would not regret my behavior if I were to take advantage of someone impulsively.', 'Не шкодував(-ла) б, якби імпульсивно скористався(-лася) кимось.'],
+    ],
+    Gree: [
+      [1, 'Would not enjoy being a famous celebrity.', 'Мені не сподобалося б бути знаменитістю.'],
+      [1, "Don't strive for elegance in my appearance.", 'Не прагну елегантності у своєму вигляді.'],
+      [-1, 'Love luxury.', 'Люблю розкіш.'],
+      [-1, 'Have a strong need for power.', 'Маю сильну потребу у владі.'],
+      [-1, 'Seek status.', 'Прагну статусу.'],
+      [-1, 'Am mainly interested in money.', 'Мене цікавлять передусім гроші.'],
+      [-1, 'Wish to stay young forever.', 'Хочу назавжди залишитися молодим(-ою).'],
+      [-1, 'Try to impress others.', 'Намагаюся вразити інших.'],
+      [-1, 'Prefer to eat at expensive restaurants.', 'Волію їсти в дорогих ресторанах.'],
+      [-1, 'Am out for my own personal gain.', 'Дбаю лише про власну вигоду.'],
+    ],
+    Mode: [
+      [1, "Don't think that I'm better than other people.", 'Не вважаю себе кращим(-ою) за інших.'],
+      [1, 'See myself as an average person.', 'Бачу себе пересічною людиною.'],
+      [1, 'Am just an ordinary person.', 'Я просто звичайна людина.'],
+      [1, 'Consider myself an average person.', 'Вважаю себе середньою людиною.'],
+      [-1, 'Would like to have more power than other people.', 'Хотів(-ла) б мати більше влади, ніж інші.'],
+      [-1, 'Believe that I am better than others.', 'Вважаю, що я кращий(-а) за інших.'],
+      [-1, 'Like to attract attention.', 'Люблю привертати увагу.'],
+      [-1, 'Am more capable than most others.', 'Я здібніший(-а) за більшість людей.'],
+      [-1, 'Am likely to show off if I get the chance.', 'За нагоди, швидше за все, похизуюся.'],
+      [-1, 'Boast about my virtues.', 'Хизуюся своїми чеснотами.'],
+    ],
+  };
+  const hhItems = [];
+  for (let i = 0; i < 10; i++) for (const f of ['Sinc', 'Fair', 'Gree', 'Mode']) {
+    const [k, en, uk] = HH[f][i];
+    hhItems.push({ id: 'h' + f + (i + 1), s: f, k, en, uk });
+  }
+  const hh = {
+    id: 'hh', min: 1, max: 5, items: hhItems,
+    // Norms and alphas: Ashton, Lee & Goldberg (2007) Personality and Individual Differences 42:1515-1526, Tables 1-2,
+    // Eugene-Springfield community sample (Oregon, USA), N = 411, both sexes together.
+    scales: { Sinc: { agg: 'mean', alpha: 0.78 }, Fair: { agg: 'mean', alpha: 0.76 }, Gree: { agg: 'mean', alpha: 0.69 }, Mode: { agg: 'mean', alpha: 0.80 } },
+    composites: { H: { of: ['Sinc', 'Fair', 'Gree', 'Mode'], agg: 'mean', alpha: 0.88 } },
+    norms: { all: { H: [3.85, 0.45], Sinc: [3.96, 0.59], Fair: [4.32, 0.54], Gree: [3.57, 0.59], Mode: [3.55, 0.69] } },
+    pairs: [['hMode1', 'hMode6'], ['hFair1', 'hFair8'], ['hSinc1', 'hSinc6'], ['hMode3', 'hMode8']],
+    scale: bigfive.scale,
+  };
+
+  // ---------- 3. Attachment: ECR-R (Fraley, Waller & Brennan, 2000) ----------
+  const ECR = [
+    ["I'm afraid that I will lose my partner's love.", 'Боюся, що втрачу любов партнера.'],
+    ['I often worry that my partner will not want to stay with me.', 'Я часто хвилююся, що партнер не захоче залишатися зі мною.'],
+    ["I often worry that my partner doesn't really love me.", 'Я часто хвилююся, що партнер насправді мене не любить.'],
+    ["I worry that romantic partners won't care about me as much as I care about them.", 'Я хвилююся, що партнери не дбатимуть про мене так само, як я дбаю про них.'],
+    ["I often wish that my partner's feelings for me were as strong as my feelings for him or her.", 'Я часто хочу, щоб почуття партнера до мене були такими ж сильними, як мої почуття до нього.'],
+    ['I worry a lot about my relationships.', 'Я багато хвилююся через свої стосунки.'],
+    ['When my partner is out of sight, I worry that he or she might become interested in someone else.', 'Коли партнера немає поруч, я переживаю, що він може зацікавитися кимось іншим.'],
+    ["When I show my feelings for romantic partners, I'm afraid they will not feel the same about me.", 'Коли я показую партнерам свої почуття, боюся, що вони не відчувають до мене того самого.'],
+    ['I rarely worry about my partner leaving me.', 'Я рідко хвилююся, що партнер мене покине.'],
+    ['My romantic partner makes me doubt myself.', 'Через партнера я починаю сумніватися в собі.'],
+    ['I do not often worry about being abandoned.', 'Я нечасто хвилююся, що мене покинуть.'],
+    ["I find that my partner(s) don't want to get as close as I would like.", 'Мені здається, що партнери не хочуть такої близькості, якої хочу я.'],
+    ['Sometimes romantic partners change their feelings about me for no apparent reason.', 'Буває, що партнери змінюють свої почуття до мене без видимої причини.'],
+    ['My desire to be very close sometimes scares people away.', 'Моє бажання дуже тісної близькості іноді відштовхує людей.'],
+    ["I'm afraid that once a romantic partner gets to know me, he or she won't like who I really am.", 'Боюся, що, пізнавши мене ближче, партнер розчарується в тому, хто я насправді.'],
+    ["It makes me mad that I don't get the affection and support I need from my partner.", 'Мене злить, що я не отримую від партнера потрібних мені ніжності й підтримки.'],
+    ["I worry that I won't measure up to other people.", 'Я хвилююся, що не дотягую до інших людей.'],
+    ["My partner only seems to notice me when I'm angry.", 'Здається, партнер помічає мене лише тоді, коли я злюся.'],
+    ['I prefer not to show a partner how I feel deep down.', 'Я волію не показувати партнерові, що відчуваю глибоко всередині.'],
+    ['I feel comfortable sharing my private thoughts and feelings with my partner.', 'Мені комфортно ділитися з партнером своїми особистими думками й почуттями.'],
+    ['I find it difficult to allow myself to depend on romantic partners.', 'Мені важко дозволити собі залежати від партнерів.'],
+    ['I am very comfortable being close to romantic partners.', 'Мені дуже комфортно бути близько з партнерами.'],
+    ["I don't feel comfortable opening up to romantic partners.", 'Мені некомфортно відкриватися партнерам.'],
+    ['I prefer not to be too close to romantic partners.', 'Я волію не бути надто близько з партнерами.'],
+    ['I get uncomfortable when a romantic partner wants to be very close.', 'Мені стає некомфортно, коли партнер хоче дуже тісної близькості.'],
+    ['I find it relatively easy to get close to my partner.', 'Мені порівняно легко зблизитися з партнером.'],
+    ["It's not difficult for me to get close to my partner.", 'Мені не важко зблизитися з партнером.'],
+    ['I usually discuss my problems and concerns with my partner.', 'Зазвичай я обговорюю свої проблеми й турботи з партнером.'],
+    ['It helps to turn to my romantic partner in times of need.', 'Коли мені важко, мені допомагає звернутися до партнера.'],
+    ['I tell my partner just about everything.', 'Я розповідаю партнерові майже все.'],
+    ['I talk things over with my partner.', 'Я все обговорюю з партнером.'],
+    ['I am nervous when partners get too close to me.', 'Я нервую, коли партнери стають надто близькими.'],
+    ['I feel comfortable depending on romantic partners.', 'Мені комфортно покладатися на партнерів.'],
+    ['I find it easy to depend on romantic partners.', 'Мені легко покладатися на партнерів.'],
+    ["It's easy for me to be affectionate with my partner.", 'Мені легко виявляти ніжність до партнера.'],
+    ['My partner really understands me and my needs.', 'Мій партнер справді розуміє мене й мої потреби.'],
+  ];
+  const ecrRev = [9, 11, 20, 22, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36];
+  // Fraley advises randomising order; fixed shuffled order (same for everyone) so answers stay comparable.
+  const ecrOrder = [1, 20, 9, 24, 3, 33, 14, 19, 6, 27, 11, 32, 2, 22, 15, 36, 7, 25, 4, 30, 17, 21, 10, 35, 12, 23, 5, 28, 16, 34, 8, 26, 13, 29, 18, 31];
+  const ecr = {
+    id: 'ecr', min: 1, max: 7,
+    items: ecrOrder.map(n => ({ id: 'e' + n, s: n <= 18 ? 'ANX' : 'AVO', k: ecrRev.includes(n) ? -1 : 1, en: ECR[n - 1][0], uk: ECR[n - 1][1] })),
+    // Norms: Fraley's online sample, N > 17,000 (73% female, mean age 27); alpha "tends to be .90 or higher" (Fraley's ECR-R page)
+    scales: { ANX: { agg: 'mean', alpha: 0.9 }, AVO: { agg: 'mean', alpha: 0.9 } },
+    norms: { all: { ANX: [3.56, 1.12], AVO: [2.92, 1.19] }, m: { ANX: [3.57, 1.10], AVO: [2.94, 1.13] }, f: { ANX: [3.56, 1.13], AVO: [2.92, 1.21] } },
+    pairs: [[9, 2], [11, 1], [22, 24], [20, 23], [34, 21], [26, 25]].map(p => p.map(n => 'e' + n)),
+    scale: {
+      uk: ['Категорично не згоден(-на)', 'Не згоден(-на)', 'Скоріше не згоден(-на)', 'Важко сказати', 'Скоріше згоден(-на)', 'Згоден(-на)', 'Повністю згоден(-на)'],
+      en: ['Strongly disagree', 'Disagree', 'Somewhat disagree', 'Neutral', 'Somewhat agree', 'Agree', 'Strongly agree'],
+    },
+  };
+
+  // ---------- 4. Dark Triad: Short Dark Triad SD3 (Jones & Paulhus, 2014), order kept as published ----------
+  const SD3 = {
+    MACH: [
+      ["It's not wise to tell your secrets.", 'Не варто розповідати іншим свої секрети.'],
+      ['I like to use clever manipulation to get my way.', 'Мені подобається хитро маніпулювати, щоб досягти свого.'],
+      ['Whatever it takes, you must get the important people on your side.', 'Хай там що, а важливих людей треба мати на своєму боці.'],
+      ['Avoid direct conflict with others because they may be useful in the future.', 'Уникай прямих конфліктів з людьми, бо вони можуть знадобитися в майбутньому.'],
+      ["It's wise to keep track of information that you can use against people later.", 'Розумно збирати інформацію, яку згодом можна використати проти людей.'],
+      ['You should wait for the right time to get back at people.', 'Щоб відплатити людям, треба дочекатися слушного моменту.'],
+      ['There are things you should hide from other people to preserve your reputation.', 'Деякі речі варто приховувати від інших, щоб зберегти репутацію.'],
+      ['Make sure your plans benefit yourself, not others.', 'Дбай, щоб твої плани приносили користь тобі, а не іншим.'],
+      ['Most people can be manipulated.', 'Більшістю людей можна маніпулювати.'],
+    ],
+    NARC: [
+      ['People see me as a natural leader.', 'Люди бачать у мені природженого лідера.'],
+      ['I hate being the center of attention.', 'Я ненавиджу бути в центрі уваги.', -1],
+      ['Many group activities tend to be dull without me.', 'Без мене багато групових заходів були б нудними.'],
+      ['I know that I am special because everyone keeps telling me so.', 'Я знаю, що я особливий(-а), бо мені всі про це постійно кажуть.'],
+      ['I like to get acquainted with important people.', 'Мені подобається знайомитися з важливими людьми.'],
+      ['I feel embarrassed if someone compliments me.', 'Мені ніяково, коли мені роблять компліменти.', -1],
+      ['I have been compared to famous people.', 'Мене порівнювали з відомими людьми.'],
+      ['I am an average person.', 'Я пересічна людина.', -1],
+      ['I insist on getting the respect I deserve.', 'Я наполягаю, щоб мене поважали так, як я заслуговую.'],
+    ],
+    PSYC: [
+      ['I like to get revenge on authorities.', 'Мені подобається мститися тим, хто має наді мною владу.'],
+      ['I avoid dangerous situations.', 'Я уникаю небезпечних ситуацій.', -1],
+      ['Payback needs to be quick and nasty.', 'Розплата має бути швидкою й жорсткою.'],
+      ["People often say I'm out of control.", 'Люди часто кажуть, що я некерований(-а).'],
+      ["It's true that I can be mean to others.", 'Правда в тому, що я буваю жорстоким(-ою) з іншими.'],
+      ['People who mess with me always regret it.', 'Ті, хто зі мною зв\'язується, завжди про це шкодують.'],
+      ['I have never gotten into trouble with the law.', 'У мене ніколи не було проблем із законом.', -1],
+      ['I enjoy having sex with people I hardly know.', 'Мені подобається секс з людьми, яких я ледве знаю.'],
+      ["I'll say anything to get what I want.", 'Я скажу що завгодно, аби отримати бажане.'],
+    ],
+  };
+  const sd3 = {
+    id: 'sd3', min: 1, max: 5,
+    items: ['MACH', 'NARC', 'PSYC'].flatMap(s => SD3[s].map(([en, uk, k], i) => ({ id: 'd' + s + (i + 1), s, k: k || 1, en, uk }))),
+    // Alphas: mean of Studies 2 and 3 in Jones & Paulhus (2014), Table 4 (.74/.76, .68/.78, .72/.73)
+    scales: { MACH: { agg: 'mean', alpha: 0.75 }, NARC: { agg: 'mean', alpha: 0.73 }, PSYC: { agg: 'mean', alpha: 0.73 } },
+    // Norms: Jones & Paulhus (2014), Table 3, Study 1 (N = 489, MTurk, US/Canada), item means, by sex.
+    norms: {
+      m: { MACH: [3.40, 0.55], NARC: [2.92, 0.45], PSYC: [2.26, 0.61] },
+      f: { MACH: [3.27, 0.56], NARC: [2.78, 0.48], PSYC: [1.96, 0.57] },
+      all: { MACH: [3.33, 0.56], NARC: [2.85, 0.47], PSYC: [2.11, 0.60] }, // simple average of the two sexes
+    },
+    longstringLimit: 9,
+    scale: {
+      uk: ['Категорично не згоден(-на)', 'Не згоден(-на)', 'Ні згоден(-на), ні не згоден(-на)', 'Згоден(-на)', 'Повністю згоден(-на)'],
+      en: ['Disagree strongly', 'Disagree', 'Neither agree nor disagree', 'Agree', 'Agree strongly'],
+    },
+  };
+
+  // ---------- 5. Empathy: Toronto Empathy Questionnaire (Spreng et al., 2009) ----------
+  const TEQ = [
+    ['When someone else is feeling excited, I tend to get excited too', 'Коли хтось у захваті, я теж зазвичай захоплююся'],
+    ["Other people's misfortunes do not disturb me a great deal", 'Чужі нещастя мене не надто зачіпають'],
+    ['It upsets me to see someone being treated disrespectfully', 'Мене засмучує, коли з кимось поводяться неповажно'],
+    ['I remain unaffected when someone close to me is happy', 'Мене не зворушує, коли близька людина щаслива'],
+    ['I enjoy making other people feel better', 'Мені приємно робити так, щоб іншим ставало краще'],
+    ['I have tender, concerned feelings for people less fortunate than me', 'Я відчуваю ніжність і турботу до людей, яким пощастило менше, ніж мені'],
+    ['When a friend starts to talk about his/her problems, I try to steer the conversation towards something else', 'Коли друг починає розповідати про свої проблеми, я намагаюся перевести розмову на інше'],
+    ['I can tell when others are sad even when they do not say anything', 'Я помічаю, що іншим сумно, навіть коли вони нічого не кажуть'],
+    ['I find that I am "in tune" with other people\'s moods', 'Я помічаю, що я «на одній хвилі» з настроєм інших людей'],
+    ['I do not feel sympathy for people who cause their own serious illnesses', 'Я не співчуваю людям, які самі спричинили свої серйозні хвороби'],
+    ['I become irritated when someone cries', 'Мене дратує, коли хтось плаче'],
+    ['I am not really interested in how other people feel', 'Мені не дуже цікаво, що відчувають інші люди'],
+    ['I get a strong urge to help when I see someone who is upset', 'Коли я бачу засмучену людину, мені дуже хочеться допомогти'],
+    ['When I see someone being treated unfairly, I do not feel very much pity for them', 'Коли я бачу, що з кимось поводяться несправедливо, я не відчуваю до нього особливого жалю'],
+    ['I find it silly for people to cry out of happiness', 'Мені здається безглуздим, коли люди плачуть від щастя'],
+    ['When I see someone being taken advantage of, I feel kind of protective towards him/her', 'Коли я бачу, що кимось користуються, мені хочеться цю людину захистити'],
+  ];
+  const teqRev = [2, 4, 7, 10, 11, 12, 14, 15];
+  const teq = {
+    id: 'teq', min: 0, max: 4,
+    items: TEQ.map(([en, uk], i) => ({ id: 't' + (i + 1), s: 'EMP', k: teqRev.includes(i + 1) ? -1 : 1, en, uk })),
+    // Norms: Spreng et al. (2009), Table 3, Study 1 (N = 200 University of Toronto students); alpha = .85
+    scales: { EMP: { agg: 'sum', alpha: 0.85 } },
+    norms: { all: { EMP: [44.54, 7.70] } },
+    pairs: [[2, 6], [12, 9], [14, 16], [7, 5]].map(p => p.map(n => 't' + n)),
+    longstringLimit: 8,
+    scale: { uk: ['Ніколи', 'Рідко', 'Іноді', 'Часто', 'Завжди'], en: ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'] },
+  };
+
+  // ---------- 6. Values: ESS Human Values Scale (21-item PVQ; Schwartz), ESS documentation CC BY-SA 4.0 ----------
+  // Wording adapted to a gender-neutral form ("this person"); ESS uses separate male/female versions.
+  const PVQ = [
+    ['SD', 'Thinking up new ideas and being creative is important to this person. They like to do things in their own original way.', 'Для цієї людини важливо вигадувати нові ідеї й бути креативною. Їй подобається робити все по-своєму, оригінально.'],
+    ['PO', 'It is important to this person to be rich. They want to have a lot of money and expensive things.', 'Для цієї людини важливо бути багатою. Вона хоче мати багато грошей і дорогих речей.'],
+    ['UN', 'This person thinks it is important that every person in the world should be treated equally. They believe everyone should have equal opportunities in life.', 'Ця людина вважає, що до кожної людини у світі мають ставитися однаково. Вона вірить, що кожен повинен мати рівні можливості в житті.'],
+    ['AC', "It's important to this person to show their abilities. They want people to admire what they do.", 'Для цієї людини важливо показувати свої здібності. Вона хоче, щоб люди захоплювалися тим, що вона робить.'],
+    ['SE', 'It is important to this person to live in secure surroundings. They avoid anything that might endanger their safety.', 'Для цієї людини важливо жити в безпечному оточенні. Вона уникає всього, що може загрожувати її безпеці.'],
+    ['ST', 'This person likes surprises and is always looking for new things to do. They think it is important to do lots of different things in life.', 'Ця людина любить сюрпризи й постійно шукає нових занять. Вона вважає, що в житті важливо робити багато різного.'],
+    ['CO', "This person believes that people should do what they're told. They think people should follow rules at all times, even when no-one is watching.", 'Ця людина вважає, що люди мають робити те, що їм кажуть. Вона думає, що правил слід дотримуватися завжди, навіть коли ніхто не бачить.'],
+    ['UN', 'It is important to this person to listen to people who are different from them. Even when they disagree with them, they still want to understand them.', 'Для цієї людини важливо вислуховувати людей, не схожих на неї. Навіть коли вона з ними не згодна, вона все одно хоче їх зрозуміти.'],
+    ['TR', 'It is important to this person to be humble and modest. They try not to draw attention to themselves.', 'Для цієї людини важливо бути скромною й невибагливою. Вона намагається не привертати до себе уваги.'],
+    ['HE', 'Having a good time is important to this person. They like to "spoil" themselves.', 'Для цієї людини важливо добре проводити час. Їй подобається «балувати» себе.'],
+    ['SD', 'It is important to this person to make their own decisions about what they do. They like to be free and not depend on others.', 'Для цієї людини важливо самій вирішувати, що робити. Їй подобається бути вільною й ні від кого не залежати.'],
+    ['BE', "It's very important to this person to help the people around them. They want to care for their well-being.", 'Для цієї людини дуже важливо допомагати людям навколо. Вона хоче дбати про їхній добробут.'],
+    ['AC', 'Being very successful is important to this person. They hope people will recognise their achievements.', 'Для цієї людини важливо бути дуже успішною. Вона сподівається, що люди визнаватимуть її досягнення.'],
+    ['SE', 'It is important to this person that the government ensures their safety against all threats. They want the state to be strong so it can defend its citizens.', 'Для цієї людини важливо, щоб держава гарантувала їй безпеку від усіх загроз. Вона хоче, щоб держава була сильною й могла захистити своїх громадян.'],
+    ['ST', 'This person looks for adventures and likes to take risks. They want to have an exciting life.', 'Ця людина шукає пригод і любить ризикувати. Вона хоче жити захопливим життям.'],
+    ['CO', 'It is important to this person always to behave properly. They want to avoid doing anything people would say is wrong.', 'Для цієї людини важливо завжди поводитися належно. Вона хоче уникати всього, що люди назвали б неправильним.'],
+    ['PO', 'It is important to this person to get respect from others. They want people to do what they say.', 'Для цієї людини важливо, щоб інші її поважали. Вона хоче, щоб люди робили те, що вона каже.'],
+    ['BE', 'It is important to this person to be loyal to their friends. They want to devote themselves to people close to them.', 'Для цієї людини важливо бути вірною своїм друзям. Вона хоче присвятити себе близьким людям.'],
+    ['UN', 'This person strongly believes that people should care for nature. Looking after the environment is important to them.', 'Ця людина твердо переконана, що люди повинні дбати про природу. Захист довкілля для неї важливий.'],
+    ['TR', 'Tradition is important to this person. They try to follow the customs handed down by their religion or their family.', 'Для цієї людини важлива традиція. Вона намагається дотримуватися звичаїв, переданих її релігією чи родиною.'],
+    ['HE', 'This person seeks every chance they can to have fun. It is important to them to do things that give them pleasure.', 'Ця людина використовує кожну нагоду, щоб розважитися. Для неї важливо робити те, що приносить їй задоволення.'],
+  ];
+  const valueCodes = ['SD', 'ST', 'HE', 'AC', 'PO', 'SE', 'CO', 'TR', 'BE', 'UN'];
+  const pvq = {
+    id: 'pvq', min: 1, max: 6,
+    // answer 1 = "very much like me" ... 6 = "not like me at all" (ESS card order); importance = 7 - answer
+    items: PVQ.map(([s, en, uk], i) => ({ id: 'v' + 'ABCDEFGHIJKLMNOPQRSTU'[i], s, k: -1, en, uk })),
+    scales: Object.fromEntries(valueCodes.map(c => [c, { agg: 'mean' }])),
+    noNorms: true,
+    ipsative: true,
+    higher: { OC: ['SD', 'ST'], SEN: ['AC', 'PO'], CON: ['SE', 'CO', 'TR'], STR: ['BE', 'UN'] },
+    longstringLimit: 8,
+    scale: {
+      uk: ['Дуже схожа на мене', 'Схожа на мене', 'Певною мірою схожа', 'Трохи схожа', 'Не схожа на мене', 'Зовсім не схожа на мене'],
+      en: ['Very much like me', 'Like me', 'Somewhat like me', 'A little like me', 'Not like me', 'Not like me at all'],
+    },
+  };
+
+  // Ipsative (person-centred) scoring for the values, as recommended for the PVQ (Schwartz; ESS guidance):
+  // centred score = value mean - mean of all 21 items (importance scale 1-6).
+  pvq.scoreExtra = function (answers) {
+    const imp = {};
+    for (const it of pvq.items) (imp[it.s] = imp[it.s] || []).push(7 - answers[it.id]);
+    const all = Object.values(imp).flat();
+    const mrat = all.reduce((a, b) => a + b, 0) / all.length;
+    const out = { mrat, values: {}, higher: {} };
+    for (const c of valueCodes) { const m = imp[c].reduce((a, b) => a + b, 0) / imp[c].length; out.values[c] = { mean: m, centred: m - mrat }; }
+    for (const [h, cs] of Object.entries(pvq.higher)) out.higher[h] = cs.reduce((s, c) => s + out.values[c].centred, 0) / cs.length;
+    return out;
+  };
+
+  PL.tests = { bigfive, hh, ecr, sd3, teq, pvq };
+  PL.testOrder = ['bigfive', 'hh', 'ecr', 'teq', 'sd3', 'pvq'];
+  if (typeof module !== 'undefined') module.exports = PL.tests;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// Interpretive texts for the Big Five (IPIP-NEO-120) results. Written for this app (not copied from any test service).
+// Statements are tendencies on average, based on the research literature summarised in the "Science" page.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+  PL.bigfiveText = {
+    domains: {
+      N: {
+        color: '#5a62e0',
+        uk: {
+          name: 'Нейротизм', alt: 'емоційна чутливість',
+          what: 'Наскільки легко ви переживаєте негативні емоції — тривогу, злість, смуток, сором — і наскільки сильно стрес вибиває з рівноваги.',
+          high: 'Ви гостро відчуваєте загрози й невдачі, емоції бувають інтенсивними й тривають довше. Це не «слабкість», а чутлива система тривоги.',
+          low: 'Ви здебільшого спокійні й емоційно стійкі, стрес рідко надовго вибиває з колії.',
+          mid: 'Ваша емоційна реактивність приблизно як у більшості людей: стрес відчутний, але зазвичай керований.',
+          plusHigh: ['Помічаєте ризики й проблеми раніше за інших', 'Часто серйозно готуєтеся, щоб уникнути невдачі', 'Краще розумієте чужі переживання'],
+          minusHigh: ['Вищий ризик тривожних і депресивних станів під тривалим стресом', 'Схильність до руймінації — прокручування думок', 'Втома від постійної напруги'],
+          plusLow: ['Спокій у кризових ситуаціях', 'Швидке відновлення після невдач', 'Рівний настрій, з вами легко поруч'],
+          minusLow: ['Можете недооцінювати реальні ризики', 'Іноді здаєтеся іншим байдужими до їхніх тривог'],
+        },
+        en: {
+          name: 'Neuroticism', alt: 'emotional sensitivity',
+          what: 'How easily you experience negative emotions — anxiety, anger, sadness, embarrassment — and how strongly stress knocks you off balance.',
+          high: 'You feel threats and setbacks keenly; emotions can be intense and linger. This is a sensitive alarm system, not a weakness.',
+          low: 'You are mostly calm and emotionally steady; stress rarely knocks you off course for long.',
+          mid: 'Your emotional reactivity is about typical: stress is noticeable but usually manageable.',
+          plusHigh: ['Spot risks and problems early', 'Often prepare thoroughly to avoid failure', 'Understand other people\'s worries well'],
+          minusHigh: ['Higher risk of anxiety and low mood under long-term stress', 'Tendency to ruminate', 'Fatigue from constant tension'],
+          plusLow: ['Calm in a crisis', 'Bounce back quickly from setbacks', 'Even mood; easy to be around'],
+          minusLow: ['May underestimate real risks', 'Can seem unconcerned about others\' worries'],
+        },
+      },
+      E: {
+        color: '#e8601c',
+        uk: {
+          name: 'Екстраверсія', alt: 'енергія й товариськість',
+          what: 'Наскільки вас заряджають люди, активність і яскраві враження, наскільки ви впевнено займаєте простір і відчуваєте позитивні емоції.',
+          high: 'Вас наповнює спілкування й рух, ви легко берете слово й ініціативу, часто відчуваєте ентузіазм.',
+          low: 'Ви цінуєте тишу, глибину й власний темп; енергію відновлюєте наодинці або з кількома близькими. Інтроверсія — не сором\'язливість.',
+          mid: 'Ви амбіверт: можете бути душею компанії, але потребуєте й часу на самоті.',
+          plusHigh: ['Легко заводите знайомства й мережу контактів', 'Природно берете лідерство', 'Частіше відчуваєте радість і ентузіазм'],
+          minusHigh: ['Можете перебивати чи домінувати в розмові', 'Нудьга в монотонних задачах', 'Схильність до ризикованих розваг'],
+          plusLow: ['Глибока зосередженість і самостійність', 'Уважне слухання', 'Обдумані, а не імпульсивні рішення'],
+          minusLow: ['Вас можуть недооцінювати на гучних нарадах', 'Ризик ізоляції, якщо уникати людей надто довго'],
+        },
+        en: {
+          name: 'Extraversion', alt: 'energy and sociability',
+          what: 'How much people, activity and stimulation energise you, how readily you take up space, and how often you feel positive emotions.',
+          high: 'Conversation and action fill you up; you speak up and take initiative easily and often feel enthusiastic.',
+          low: 'You value quiet, depth and your own pace, and recharge alone or with a few close people. Introversion is not shyness.',
+          mid: 'You are an ambivert: you can be the life of the party but also need time alone.',
+          plusHigh: ['Make contacts and build networks easily', 'Take the lead naturally', 'Feel joy and enthusiasm more often'],
+          minusHigh: ['May interrupt or dominate conversations', 'Get bored with monotonous work', 'Drawn to risky fun'],
+          plusLow: ['Deep focus and independence', 'Attentive listening', 'Considered rather than impulsive decisions'],
+          minusLow: ['May be overlooked in loud meetings', 'Risk of isolation if you avoid people too long'],
+        },
+      },
+      O: {
+        color: '#007d62',
+        uk: {
+          name: 'Відкритість досвіду', alt: 'допитливість і уява',
+          what: 'Наскільки вас тягне до нових ідей, мистецтва, абстракцій, змін і незвичних поглядів.',
+          high: 'Вам цікаві ідеї заради ідей, ви любите новизну, мистецтво й складні питання, легко уявляєте альтернативи.',
+          low: 'Ви практичні й приземлені, цінуєте перевірене, конкретне й зрозуміле, не любите змін заради змін.',
+          mid: 'Ви поєднуєте цікавість до нового з повагою до перевіреного.',
+          plusHigh: ['Креативність і нестандартні рішення', 'Швидко навчаєтеся новому', 'Терпимість до інших поглядів'],
+          minusHigh: ['Можете розпорошуватися між ідеями', 'Нудьга від рутини', 'Іноді відірваність від практики'],
+          plusLow: ['Практичність і реалізм', 'Стабільність і послідовність', 'Опора на досвід, а не на моду'],
+          minusLow: ['Складніше адаптуватися до різких змін', 'Можете відкидати корисні нові підходи'],
+        },
+        en: {
+          name: 'Openness to experience', alt: 'curiosity and imagination',
+          what: 'How strongly you are drawn to new ideas, art, abstraction, change and unconventional views.',
+          high: 'You enjoy ideas for their own sake, love novelty, art and hard questions, and easily imagine alternatives.',
+          low: 'You are practical and down-to-earth, valuing the proven, concrete and clear; you dislike change for its own sake.',
+          mid: 'You combine curiosity about the new with respect for the proven.',
+          plusHigh: ['Creativity and unconventional solutions', 'Learn new things quickly', 'Tolerance of other views'],
+          minusHigh: ['May scatter across too many ideas', 'Bored by routine', 'Sometimes detached from practice'],
+          plusLow: ['Practical realism', 'Stability and consistency', 'Trust experience over fashion'],
+          minusLow: ['Harder to adapt to abrupt change', 'May dismiss useful new approaches'],
+        },
+      },
+      A: {
+        color: '#e9639f',
+        uk: {
+          name: 'Доброзичливість', alt: 'приязність і співпраця',
+          what: 'Наскільки ви довіряєте людям, дбаєте про них, уникаєте конфліктів і ставите спільне вище за власну вигоду.',
+          high: 'Ви теплі, щирі й готові допомогти, вірите в добрі наміри інших і шукаєте згоди.',
+          low: 'Ви прямі, скептичні й конкурентні, кажете неприємну правду й відстоюєте свої інтереси.',
+          mid: 'Ви вмієте і співпрацювати, і відстояти своє, коли треба.',
+          plusHigh: ['Будуєте довіру й міцні стосунки', 'Добре працюєте в команді', 'Щедрість і чесність'],
+          minusHigh: ['Важко казати «ні» й торгуватися', 'Вас легше використати', 'Уникання потрібних конфліктів'],
+          plusLow: ['Чесна критика й тверді переговори', 'Незалежність від чужої думки', 'Не боїтеся конкуренції'],
+          minusLow: ['Конфлікти й образи в стосунках', 'Іншим може бракувати від вас тепла'],
+        },
+        en: {
+          name: 'Agreeableness', alt: 'warmth and cooperation',
+          what: 'How much you trust and care for people, avoid conflict, and put the common good above your own advantage.',
+          high: 'You are warm, sincere and helpful, believe in others\' good intentions and look for agreement.',
+          low: 'You are direct, sceptical and competitive; you tell uncomfortable truths and stand up for your interests.',
+          mid: 'You can both cooperate and hold your ground when needed.',
+          plusHigh: ['Build trust and strong relationships', 'A team player', 'Generous and honest'],
+          minusHigh: ['Hard to say no or negotiate', 'Easier to take advantage of', 'Avoid necessary conflicts'],
+          plusLow: ['Honest criticism and tough negotiation', 'Independent of others\' opinions', 'Unafraid of competition'],
+          minusLow: ['Conflicts and hurt feelings in relationships', 'Others may miss warmth from you'],
+        },
+      },
+      C: {
+        color: '#9a7200',
+        uk: {
+          name: 'Сумлінність', alt: 'організованість і самоконтроль',
+          what: 'Наскільки ви організовані, обов\'язкові, наполегливі й обачні — чи плануєте й доводите справи до кінця.',
+          high: 'Ви плануєте, тримаєте слово, працюєте наполегливо й думаєте, перш ніж діяти.',
+          low: 'Ви спонтанні й гнучкі, живете більше моментом, ніж планом; правила й розклади вас обтяжують.',
+          mid: 'Ви досить організовані, але без жорсткості, можете й імпровізувати.',
+          plusHigh: ['Одна з найстабільніших ознак успіху в навчанні й роботі', 'Надійність — на вас покладаються', 'Здоровіші звички в середньому'],
+          minusHigh: ['Перфекціонізм і трудоголізм', 'Ригідність, коли план ламається', 'Важко відпочивати без почуття провини'],
+          plusLow: ['Гнучкість і спонтанність', 'Легкість, імпровізація', 'Менше стресу через дрібниці'],
+          minusLow: ['Прокрастинація й пропущені дедлайни', 'Імпульсивні рішення', 'Іншим буває важко на вас покластися'],
+        },
+        en: {
+          name: 'Conscientiousness', alt: 'organisation and self-control',
+          what: 'How organised, dutiful, persistent and careful you are — whether you plan and finish what you start.',
+          high: 'You plan, keep your word, work persistently and think before acting.',
+          low: 'You are spontaneous and flexible, living more in the moment than by plan; rules and schedules weigh on you.',
+          mid: 'You are fairly organised but not rigid, and can improvise.',
+          plusHigh: ['One of the most consistent predictors of success at study and work', 'Reliable — people count on you', 'Healthier habits on average'],
+          minusHigh: ['Perfectionism and workaholism', 'Rigidity when plans break', 'Hard to rest without guilt'],
+          plusLow: ['Flexible and spontaneous', 'Easy-going, good at improvising', 'Less stress over details'],
+          minusLow: ['Procrastination and missed deadlines', 'Impulsive decisions', 'Others may find you hard to rely on'],
+        },
+      },
+    },
+    // [name, high pole, low pole]
+    facets: {
+      N1: { uk: ['Тривожність', 'часто хвилюєтеся, чекаєте гіршого', 'рідко тривожитеся'], en: ['Anxiety', 'often worry and expect the worst', 'rarely worried'] },
+      N2: { uk: ['Гнів', 'легко дратуєтеся й злитеся', 'вас важко розізлити'], en: ['Anger', 'irritated and angered easily', 'hard to anger'] },
+      N3: { uk: ['Пригніченість', 'часто сумуєте, критикуєте себе', 'рідко відчуваєте смуток, приймаєте себе'], en: ['Depression', 'often feel low and self-critical', 'rarely down, self-accepting'] },
+      N4: { uk: ['Сором\'язливість', 'ніяковієте в соціальних ситуаціях', 'почуваєтеся вільно серед людей'], en: ['Self-consciousness', 'uneasy in social situations', 'at ease with people'] },
+      N5: { uk: ['Нестриманість', 'важко опиратися спокусам', 'легко контролюєте бажання'], en: ['Immoderation', 'find temptations hard to resist', 'control cravings easily'] },
+      N6: { uk: ['Вразливість до стресу', 'під тиском губитеся', 'зберігаєте спокій під тиском'], en: ['Vulnerability', 'overwhelmed under pressure', 'calm under pressure'] },
+      E1: { uk: ['Дружелюбність', 'легко зближуєтеся з людьми', 'тримаєте дистанцію'], en: ['Friendliness', 'warm up to people easily', 'keep your distance'] },
+      E2: { uk: ['Товариськість', 'любите натовп і вечірки', 'волієте бути на самоті чи в малому колі'], en: ['Gregariousness', 'love crowds and parties', 'prefer solitude or small groups'] },
+      E3: { uk: ['Напористість', 'берете керівництво на себе', 'волієте, щоб вели інші'], en: ['Assertiveness', 'take charge', 'let others lead'] },
+      E4: { uk: ['Активність', 'швидкий темп, завжди в русі', 'неквапливий, розслаблений темп'], en: ['Activity level', 'fast-paced, always busy', 'relaxed, unhurried pace'] },
+      E5: { uk: ['Пошук гострих відчуттів', 'шукаєте пригод і адреналіну', 'уникаєте галасу й ризику'], en: ['Excitement-seeking', 'seek thrills and adventure', 'avoid noise and risk'] },
+      E6: { uk: ['Життєрадісність', 'часто відчуваєте радість', 'рідше виражаєте захват'], en: ['Cheerfulness', 'often joyful', 'less given to exuberance'] },
+      O1: { uk: ['Уява', 'багатий внутрішній світ, мрії', 'фокус на реальному'], en: ['Imagination', 'rich inner world, daydreams', 'focused on the real'] },
+      O2: { uk: ['Естетична чутливість', 'цінуєте мистецтво й красу', 'мистецтво мало цікавить'], en: ['Artistic interests', 'value art and beauty', 'little interest in art'] },
+      O3: { uk: ['Емоційна відкритість', 'тонко відчуваєте свої й чужі емоції', 'рідко зосереджуєтеся на емоціях'], en: ['Emotionality', 'keenly aware of feelings', 'rarely focus on feelings'] },
+      O4: { uk: ['Любов до нового', 'прагнете змін і різноманіття', 'волієте звичне'], en: ['Adventurousness', 'seek change and variety', 'prefer the familiar'] },
+      O5: { uk: ['Інтелектуальна допитливість', 'любите абстрактні ідеї й складні теми', 'волієте конкретику'], en: ['Intellect', 'enjoy abstract ideas', 'prefer the concrete'] },
+      O6: { uk: ['Ліберальність поглядів', 'ставите під сумнів традиції й авторитети', 'цінуєте традиції й порядок'], en: ['Liberalism', 'question tradition and authority', 'value tradition and order'] },
+      A1: { uk: ['Довіра', 'вірите в добрі наміри людей', 'насторожені й скептичні'], en: ['Trust', 'assume good intentions', 'wary and sceptical'] },
+      A2: { uk: ['Щирість', 'не маніпулюєте й не хитруєте', 'готові схитрувати заради мети'], en: ['Morality', 'straightforward, no manipulation', 'willing to bend rules to win'] },
+      A3: { uk: ['Альтруїзм', 'охоче допомагаєте', 'більше зайняті своїм'], en: ['Altruism', 'love helping others', 'focused on your own affairs'] },
+      A4: { uk: ['Поступливість', 'уникаєте сварок, поступаєтеся', 'не уникаєте конфліктів, відповідаєте різко'], en: ['Cooperation', 'avoid fights, yield', 'confrontational when crossed'] },
+      A5: { uk: ['Скромність', 'не вивищуєтеся над іншими', 'високої думки про себе'], en: ['Modesty', 'don\'t put yourself above others', 'high opinion of yourself'] },
+      A6: { uk: ['Співчуття', 'глибоко співчуваєте нужденним', 'тверезо-раціональні до чужих бід'], en: ['Sympathy', 'moved by others\' hardship', 'hard-headed about hardship'] },
+      C1: { uk: ['Самоефективність', 'впевнені, що впораєтеся', 'сумніваєтеся у своїх силах'], en: ['Self-efficacy', 'confident you will succeed', 'doubt your effectiveness'] },
+      C2: { uk: ['Впорядкованість', 'любите порядок і систему', 'спокійно ставитеся до безладу'], en: ['Orderliness', 'like order and structure', 'comfortable with mess'] },
+      C3: { uk: ['Обов\'язковість', 'тримаєте слово й правила', 'правила й обіцянки — гнучкі'], en: ['Dutifulness', 'keep promises and rules', 'treat rules flexibly'] },
+      C4: { uk: ['Прагнення досягнень', 'ставите високі цілі', 'задовольняєтеся достатнім'], en: ['Achievement-striving', 'set high goals', 'content with "good enough"'] },
+      C5: { uk: ['Самодисципліна', 'легко починаєте й доводите до кінця', 'відкладаєте, відволікаєтеся'], en: ['Self-discipline', 'start and finish tasks', 'procrastinate, get distracted'] },
+      C6: { uk: ['Обачність', 'зважуєте, перш ніж діяти', 'дієте швидко й спонтанно'], en: ['Cautiousness', 'think before acting', 'act quickly and spontaneously'] },
+    },
+  };
+  if (typeof module !== 'undefined') module.exports = PL.bigfiveText;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// Texts for the test cards, the other five instruments and the Science page. Own wording.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+  const T = (uk, en) => ({ uk, en });
+  const TR = T('Український текст пунктів — неофіційний переклад, зроблений для цього сайту; окремої перевірки на українській вибірці не було.', 'The Ukrainian item wording is an unofficial translation made for this site; it has not been validated on a Ukrainian sample. The English items are the originals.');
+
+  PL.meta = {
+    bigfive: {
+      name: T('Велика п\'ятірка', 'Big Five'), sub: T('5 рис і 30 граней характеру', '5 traits and 30 facets'), min: 15, evidence: 5,
+      about: T('Головний тест. Модель, на якій тримається сучасна психологія особистості: п\'ять широких рис, кожна з шести граней. З нього ж рахуються «16 типів» і приблизний поведінковий стиль.', 'The main test. The model modern personality science rests on: five broad traits with six facets each. The "16 types" and an approximate behaviour style are derived from it.'),
+      how: T('Описуйте себе таким, яким ви є зазвичай зараз, а не яким хотіли б бути. Порівнюйте себе з людьми свого віку й статі. Довго не думайте: перша чесна відповідь зазвичай найточніша.', 'Describe yourself as you generally are now, not as you wish to be. Compare yourself with people of your age and sex. Do not overthink: your first honest answer is usually best.'),
+      src: T('IPIP-NEO-120 (Johnson, 2014), суспільне надбання', 'IPIP-NEO-120 (Johnson, 2014), public domain'),
+      norm: T('320 128 онлайн-добровольців зі США, 19–69 років, середній вік 28 (Kajonius & Johnson, 2018)', '320,128 US online volunteers aged 19–69, mean age 28 (Kajonius & Johnson, 2018)'),
+      tr: T('Український текст — неофіційний: переклад спільноти bigfive-test.com, який ми відредагували (110 зі 120 пунктів). На українській вибірці він не перевірений.', 'The Ukrainian wording is unofficial: the bigfive-test.com community translation, edited for this site (110 of 120 items). It has not been validated on a Ukrainian sample.'),
+      prompt: T('Наскільки точно це про вас?', 'How accurately does this describe you?'),
+    },
+    hh: {
+      name: T('Чесність і скромність', 'Honesty–Humility'), sub: T('шостий фактор, якого немає у Великій п\'ятірці', 'the sixth factor the Big Five leaves out'), min: 5, evidence: 4,
+      about: T('Модель HEXACO додає до п\'яти рис шосту: наскільки людина щира, справедлива, байдужа до розкоші й статусу. Вона тісно пов\'язана з тим, чи скористаємося ми іншими, коли це вигідно.', 'The HEXACO model adds a sixth trait: how sincere, fair, modest and indifferent to luxury and status a person is. It is closely tied to whether we exploit others when it pays.'),
+      how: T('Відповідайте так, як поводитеся насправді. Відповідей ніхто, крім вас, не побачить.', 'Answer the way you actually behave. Nobody but you will see the answers.'),
+      src: T('IPIP-HEXACO, 4 шкали чесності-скромності (Ashton, Lee & Goldberg, 2007), суспільне надбання', 'IPIP-HEXACO, four Honesty–Humility scales (Ashton, Lee & Goldberg, 2007), public domain'),
+      norm: T('411 дорослих з Орегону, США; обидві статі разом (Ashton et al., 2007)', '411 adults from Oregon, USA; sexes combined (Ashton et al., 2007)'), tr: TR,
+      prompt: T('Наскільки точно це про вас?', 'How accurately does this describe you?'),
+    },
+    ecr: {
+      name: T('Стиль прив\'язаності', 'Attachment style'), sub: T('як ви почуваєтеся в близьких стосунках', 'how you feel in close relationships'), min: 5, evidence: 4,
+      about: T('Дві осі, що описують близькі стосунки: тривога (чи боюся я, що мене покинуть) і уникання (чи важко мені підпускати близько). Разом вони дають карту, на якій видно ваш стиль.', 'Two axes describe close relationships: anxiety (am I afraid of being left?) and avoidance (is it hard for me to let people close?). Together they form a map of your style.'),
+      how: T('Думайте про те, як ви зазвичай почуваєтеся в романтичних стосунках загалом, а не лише в теперішніх. «Партнер» тут — людина будь-якої статі. Якщо зараз ви самі, згадайте минулі стосунки або уявіть типові.', 'Think about how you generally experience romantic relationships, not only the current one. If you are single, recall past relationships or imagine typical ones.'),
+      src: T('ECR-R (Fraley, Waller & Brennan, 2000); автори дозволяють некомерційне використання', 'ECR-R (Fraley, Waller & Brennan, 2000); free for non-commercial use per the authors'),
+      norm: T('понад 17 000 онлайн-учасників, 73% жінок, середній вік 27 (сайт Фрейлі)', 'over 17,000 online participants, 73% women, mean age 27 (Fraley\'s website)'), tr: TR,
+      prompt: T('Наскільки ви згодні?', 'How much do you agree?'),
+    },
+    teq: {
+      name: T('Емпатія', 'Empathy'), sub: T('наскільки вас зачіпають чужі почуття', 'how much others\' feelings move you'), min: 2, evidence: 3,
+      about: T('Коротка шкала емоційної емпатії: чи відгукуються у вас чужі радість, біль і несправедливість.', 'A short scale of emotional empathy: whether other people\'s joy, pain and unfair treatment resonate with you.'),
+      how: T('Оберіть, як часто ви так почуваєтеся або поводитеся.', 'Choose how often you feel or act this way.'),
+      src: T('Toronto Empathy Questionnaire (Spreng et al., 2009), опублікований у відкритому доступі', 'Toronto Empathy Questionnaire (Spreng et al., 2009), published openly'),
+      norm: T('200 студентів Університету Торонто, середній вік 19 (Spreng et al., 2009) — вибірка мала', '200 University of Toronto students, mean age 19 (Spreng et al., 2009) — a small sample'), tr: TR,
+      prompt: T('Як часто це про вас?', 'How often is this true of you?'),
+    },
+    sd3: {
+      name: T('Темна тріада', 'Dark Triad'), sub: T('стратегічність, нарцисизм, безжальність', 'strategy, narcissism, callousness'), min: 4, evidence: 3,
+      about: T('Три «колючі» риси, які в помірній дозі має кожен: макіавеллізм (холодний розрахунок), нарцисизм (жага визнання) і психопатія як риса (імпульсивна безжальність). Це шкали для здорових людей, а не діагнози.', 'Three "prickly" traits everyone has to a degree: Machiavellianism (cold calculation), narcissism (hunger for recognition) and trait psychopathy (impulsive callousness). These are scales for healthy people, not diagnoses.'),
+      how: T('Наскільки ви згодні з кожним твердженням? Є одне запитання про секс і кілька неприємних — вони частина оригінальної шкали.', 'How much do you agree with each statement? One item is about sex and several are unpleasant: they are part of the original scale.'),
+      src: T('Short Dark Triad, SD3 (Jones & Paulhus, 2014), опублікована в додатку до статті для дослідницького вжитку; тут — некомерційно', 'Short Dark Triad, SD3 (Jones & Paulhus, 2014), printed in the article\'s appendix for research use; used here non-commercially'),
+      norm: T('489 онлайн-учасників зі США й Канади (Jones & Paulhus, 2014, дослідження 1)', '489 online participants from the US and Canada (Jones & Paulhus, 2014, Study 1)'), tr: TR,
+      prompt: T('Наскільки ви згодні?', 'How much do you agree?'),
+    },
+    pvq: {
+      name: T('Цінності', 'Values'), sub: T('що для вас справді важливіше', 'what matters more to you'), min: 4, evidence: 4,
+      about: T('Риси кажуть, які ви є, а цінності — заради чого живете. Десять цінностей Шварца, перевірених у десятках країн, показують ваші пріоритети відносно одна одної.', 'Traits say what you are like; values say what you live for. Schwartz\'s ten values, tested in dozens of countries, show your priorities relative to one another.'),
+      how: T('Ви прочитаєте короткі описи різних людей. Скажіть, наскільки кожна з них схожа на вас.', 'You will read short descriptions of different people. Say how much each person is like you.'),
+      src: T('Human Values Scale, 21 пункт (Ш. Шварц; Європейське соціальне дослідження, документація CC BY-SA 4.0)', 'Human Values Scale, 21 items (S. Schwartz; European Social Survey, documentation CC BY-SA 4.0)'),
+      norm: T('норм не потрібно: порівнюються ваші цінності між собою', 'no norms needed: your values are compared with one another'),
+      tr: T('Український текст — неофіційний переклад для цього сайту, а не офіційна українська версія ESS. Описи переведено в гендерно-нейтральну форму («ця людина»).', 'Descriptions were adapted to a gender-neutral form ("this person"). The Ukrainian wording is an unofficial translation, not the official ESS one.'),
+      prompt: T('Наскільки ця людина схожа на вас?', 'How much is this person like you?'),
+    },
+  };
+
+  PL.scaleText = {
+    H: { n: T('Чесність-скромність загалом', 'Honesty–Humility overall'), hi: T('Ви рідко маніпулюєте, не відчуваєте себе вищими за правила й не женетеся за статусом. Вам легко довіряти. Зворотний бік: вас легше обійти тим, хто грає нечесно, а власні заслуги ви можете применшувати.', 'You rarely manipulate, do not feel above the rules and do not chase status. People can trust you. The flip side: those who play dirty can get past you, and you may undersell yourself.'), mid: T('Ви здебільшого чесні й скромні, але за сильного тиску чи великої вигоди можете схитрувати, як і більшість людей.', 'You are mostly honest and modest but, like most people, may bend things under pressure or for a big gain.'), lo: T('Ви охоче граєте на випередження: лестощі, вплив, статус і комфорт для вас нормальні інструменти. Це допомагає в переговорах і конкуренції, але коштує довіри, якщо люди це помічають.', 'You are willing to play the game: flattery, influence, status and comfort are normal tools to you. That helps in negotiation and competition but costs trust when people notice.') },
+    Sinc: { n: T('Щирість', 'Sincerity'), hi: T('не лестите й не граєте ролей', 'no flattery, no role-playing'), lo: T('легко підлаштовуєтеся заради вигоди', 'adjust your act when it pays') },
+    Fair: { n: T('Справедливість', 'Fairness'), hi: T('не берете чужого навіть безкарно', 'would not cheat even unseen'), lo: T('готові скористатися нагодою', 'willing to use an opening') },
+    Gree: { n: T('Байдужість до розкоші', 'Greed avoidance'), hi: T('статус і гроші мало важать', 'status and money matter little'), lo: T('любите розкіш, статус і вплив', 'enjoy luxury, status and influence') },
+    Mode: { n: T('Скромність', 'Modesty'), hi: T('вважаєте себе звичайною людиною', 'see yourself as an ordinary person'), lo: T('почуваєтеся здібнішими за інших', 'feel more capable than others') },
+    ANX: { n: T('Тривога', 'Anxiety'), hi: T('часто боїтеся, що вас розлюблять, і шукаєте підтвердження', 'often fear losing love and seek reassurance'), lo: T('спокійні щодо того, що вас люблять', 'calm about being loved') },
+    AVO: { n: T('Уникання', 'Avoidance'), hi: T('важко відкриватися й покладатися на іншого', 'hard to open up and rely on someone'), lo: T('легко зближуєтеся й довіряєте', 'close and trusting with ease') },
+    EMP: { n: T('Емпатія', 'Empathy'), hi: T('Чужі почуття швидко стають і вашими. Це основа близькості й турботи, але без меж виснажує: після важких розмов давайте собі час на відновлення.', 'Other people\'s feelings quickly become yours. This underlies closeness and care, but without limits it is draining: give yourself time to recover after hard conversations.'), mid: T('Ви співпереживаєте приблизно так само, як більшість людей: помічаєте чужий стан, але не розчиняєтеся в ньому.', 'You empathise about as much as most people: you notice how others feel without dissolving in it.'), lo: T('Чужі емоції зачіпають вас менше, ніж більшість. Це допомагає зберігати ясну голову, але близьким може здаватися, що вам байдуже: питайте про почуття словами.', 'Others\' emotions affect you less than most. That keeps your head clear, but people close to you may think you do not care: ask about feelings in words.') },
+    MACH: { n: T('Макіавеллізм', 'Machiavellianism'), hi: T('думаєте на кілька ходів уперед і не розкриваєте карт', 'think several moves ahead and keep your cards hidden'), lo: T('дієте прямо, без закулісних розрахунків', 'act openly, without hidden calculation') },
+    NARC: { n: T('Нарцисизм', 'Narcissism'), hi: T('любите бути помітними й чекаєте визнання', 'like being noticed and expect recognition'), lo: T('не прагнете уваги й особливого ставлення', 'do not seek attention or special treatment') },
+    PSYC: { n: T('Психопатія (риса)', 'Psychopathy (trait)'), hi: T('імпульсивні, різкі, любите ризик і відплату', 'impulsive, harsh, drawn to risk and payback'), lo: T('обережні, не мстиві, жалієте інших', 'careful, not vengeful, soft on others') },
+  };
+
+  PL.attachStyles = {
+    sec: { n: T('Надійний', 'Secure'), t: T('Вам здебільшого комфортно і поруч, і окремо: ви можете покладатися на партнера й не чекаєте, що вас покинуть. Це хороша опора для чесних розмов і для конфліктів, що закінчуються миром.', 'You are mostly comfortable both together and apart: you can rely on a partner and do not expect to be left. That is a good base for honest talk and for conflicts that end in peace.') },
+    pre: { n: T('Тривожний', 'Preoccupied'), t: T('Близькість для вас дуже важлива, а мовчання чи холод легко зчитуються як загроза. Допомагає прямо просити про підтвердження («напиши, коли доїдеш») замість перевіряти партнера, і мати опору поза стосунками.', 'Closeness matters a great deal, and silence or coldness easily reads as a threat. It helps to ask for reassurance directly rather than test your partner, and to have support outside the relationship.') },
+    dis: { n: T('Уникливий', 'Dismissing'), t: T('Ви цінуєте незалежність і в напрузі радше відсторонитеся, ніж попросите допомоги. Допомагає називати потребу в паузі вголос («мені треба година, я повернуся») і потроху ділитися тим, що всередині.', 'You value independence and under strain would rather step back than ask for help. It helps to say you need a pause ("give me an hour, I will come back") and to share what is inside bit by bit.') },
+    fea: { n: T('Тривожно-уникливий', 'Fearful'), t: T('Вам хочеться близькості й водночас страшно до неї. Через це можливі гойдалки «ближче — далі». Допомагають передбачуваний партнер, повільний темп і, якщо це болить, робота з психологом: стиль прив\'язаності змінюється.', 'You want closeness and fear it at the same time, so there may be a "come closer, go away" swing. A predictable partner, a slow pace and, if it hurts, work with a therapist all help: attachment style can change.') },
+  };
+
+  PL.valueText = {
+    SD: [T('Самостійність', 'Self-direction'), T('свобода думати й вирішувати по-своєму', 'freedom to think and decide for yourself')],
+    ST: [T('Новизна', 'Stimulation'), T('пригоди, виклики, різноманіття', 'adventure, challenge, variety')],
+    HE: [T('Насолода', 'Hedonism'), T('задоволення й радість від життя', 'pleasure and enjoying life')],
+    AC: [T('Досягнення', 'Achievement'), T('успіх, який помічають інші', 'success others can see')],
+    PO: [T('Влада', 'Power'), T('вплив, статус, ресурси', 'influence, status, resources')],
+    SE: [T('Безпека', 'Security'), T('захищеність і стабільність', 'safety and stability')],
+    CO: [T('Конформність', 'Conformity'), T('правила й добрі манери', 'rules and proper behaviour')],
+    TR: [T('Традиція', 'Tradition'), T('звичаї, віра, скромність', 'customs, faith, humility')],
+    BE: [T('Турбота про близьких', 'Benevolence'), T('відданість і допомога своїм', 'loyalty and help to those close')],
+    UN: [T('Універсалізм', 'Universalism'), T('рівність, розуміння, природа', 'equality, understanding, nature')],
+  };
+  PL.higherText = {
+    OC: T('Відкритість до змін', 'Openness to change'), CON: T('Збереження', 'Conservation'),
+    SEN: T('Самоствердження', 'Self-enhancement'), STR: T('Вихід за межі себе', 'Self-transcendence'),
+  };
+
+  // Published correlations between instruments (r). kind: num | qual
+  const NS = T('Noftle & Shaver, 2006; понад 8 000 людей', 'Noftle & Shaver, 2006; over 8,000 people');
+  const PW = T('Paulhus & Williams, 2002; 245 студентів, інші шкали тих самих рис', 'Paulhus & Williams, 2002; 245 students, other scales of the same traits');
+  PL.links = [
+    { a: ['bigfive', 'N'], b: ['ecr', 'ANX'], r: 0.42, src: NS, t: T('Хто загалом тривожніший, той частіше боїться втратити любов.', 'People who worry more in general fear losing love more often.') },
+    { a: ['bigfive', 'A'], b: ['ecr', 'AVO'], r: -0.22, src: NS, t: T('Доброзичливість трохи полегшує близькість.', 'Agreeableness makes closeness slightly easier.') },
+    { a: ['bigfive', 'E'], b: ['ecr', 'AVO'], r: -0.21, src: NS, t: T('Екстраверти трохи менше уникають близькості, але інтроверт теж може бути надійно прив\'язаним.', 'Extraverts avoid closeness slightly less, yet an introvert can be securely attached too.') },
+    { a: ['bigfive', 'A'], b: ['sd3', 'MACH'], r: -0.47, src: PW, t: T('Холодний розрахунок погано вживається з довірою до людей.', 'Cold calculation sits badly with trust in people.') },
+    { a: ['bigfive', 'E'], b: ['sd3', 'NARC'], r: 0.42, src: PW, t: T('І екстраверсія, і нарцисизм люблять сцену.', 'Extraversion and narcissism both enjoy the stage.') },
+    { a: ['bigfive', 'C'], b: ['sd3', 'PSYC'], r: -0.24, src: PW, t: T('Самоконтроль стримує імпульсивну різкість.', 'Self-control holds back impulsive harshness.') },
+    { a: ['hh', 'H'], b: ['sd3', 'MACH'], dir: -1, src: T('напрям зв\'язку: Muris et al., 2022', 'direction of the link: Muris et al., 2022'), t: T('Чесність-скромність — майже дзеркало темної тріади.', 'Honesty–Humility is close to a mirror image of the Dark Triad.') },
+    { a: ['bigfive', 'A6'], b: ['teq', 'EMP'], dir: 1, src: T('споріднені за змістом шкали; числа не наводимо', 'scales with similar content; no figure given'), t: T('Обидві шкали питають про співчуття, тож мають бути близькими. Якщо ні — одна з них дала збій.', 'Both scales ask about compassion, so they should agree. If not, one of them misfired.') },
+    { a: ['bigfive', 'A5'], b: ['hh', 'Mode'], dir: 1, src: T('споріднені за змістом шкали; числа не наводимо', 'scales with similar content; no figure given'), t: T('Дві незалежні шкали скромності: гарна перевірка послідовності.', 'Two separate modesty scales: a good consistency check.') },
+  ];
+
+  PL.sources = [
+    ['Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory. J. Research in Personality, 51, 78–89.', 'https://ipip.ori.org/30FacetNEO-PI-RItems.htm'],
+    ['Kajonius, P. J., & Johnson, J. A. (2018). Sex differences in 30 facets… (N = 320,128). Personality and Individual Differences, 129, 126–130.', 'https://doi.org/10.1016/j.paid.2018.03.026'],
+    ['Kajonius, P. J., & Johnson, J. A. (2019). Assessing the structure of the Five Factor Model (IPIP-NEO-120). Europe\'s J. Psychology, 15(2).', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7871748/'],
+    ['Ashton, M. C., Lee, K., & Goldberg, L. R. (2007). The IPIP–HEXACO scales. Personality and Individual Differences, 42, 1515–1526.', 'https://ipip.ori.org/'],
+    ['Fraley, R. C., Waller, N. G., & Brennan, K. A. (2000). ECR-R.', 'http://labs.psychology.illinois.edu/~rcfraley/measures/ecrr.htm'],
+    ['Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3). Assessment, 21(1), 28–41.', 'https://doi.org/10.1177/1073191113514105'],
+    ['Spreng, R. N., et al. (2009). The Toronto Empathy Questionnaire. J. Personality Assessment, 91(1), 62–71.', 'https://doi.org/10.1080/00223890802484381'],
+    ['European Social Survey: Human Values Scale (Schwartz). CC BY-SA 4.0.', 'https://www.europeansocialsurvey.org/'],
+    ['Knoppen, D., & Saris, W. (2009). Do we have to combine values in the Schwartz\' Human Values Scale? Survey Research Methods, 3(2).', 'https://ojs.ub.uni-konstanz.de/srm/article/view/2601'],
+    ['McCrae, R. R., & Costa, P. T. (1989). Reinterpreting the Myers-Briggs Type Indicator… J. Personality, 57, 17–40.', 'https://pubmed.ncbi.nlm.nih.gov/2709300/'],
+    ['Noftle, E. E., & Shaver, P. R. (2006). Attachment dimensions and the big five. J. Research in Personality, 40, 179–208.', 'https://doi.org/10.1016/j.jrp.2004.11.003'],
+    ['Paulhus, D. L., & Williams, K. M. (2002). The Dark Triad of personality. J. Research in Personality, 36, 556–563.', 'https://doi.org/10.1016/S0092-6566(02)00505-6'],
+    ['Muris, P., et al. (2022). Good traits, bad traits, and "ugly" behavior. J. Child and Family Studies.', ''],
+    ['Hook, J. N., et al. (2021). The Enneagram: A systematic review. J. Clinical Psychology, 77(4), 865–883.', 'https://pubmed.ncbi.nlm.nih.gov/33332604/'],
+  ];
+  if (typeof module !== 'undefined') module.exports = PL.meta;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// Results derived from other scores: "16 types", approximate behaviour style (DISC-like), attachment quadrant.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+  const { Phi } = PL.engine;
+
+  // --- 16 types from the Big Five ---
+  // Direction of each axis from McCrae & Costa (1989): correlations of the MBTI continuous scales with the NEO-PI.
+  // hi = letter at the high end of the Big Five trait, lo = at the low end, r = |published correlation|.
+  const AXES = [
+    { d: 'E', hi: 'E', lo: 'I', r: 0.74, uk: ['Інтроверсія', 'Екстраверсія'], en: ['Introversion', 'Extraversion'], ds: { uk: ['енергія від тиші', 'енергія від людей'], en: ['energy from quiet', 'energy from people'] } },
+    { d: 'O', hi: 'N', lo: 'S', r: 0.72, uk: ['Сенсорика', 'Інтуїція'], en: ['Sensing', 'Intuition'], ds: { uk: ['факти й досвід', 'ідеї й можливості'], en: ['facts and experience', 'ideas and possibilities'] } },
+    { d: 'A', hi: 'F', lo: 'T', r: 0.44, uk: ['Мислення', 'Почуття'], en: ['Thinking', 'Feeling'], ds: { uk: ['логіка понад гармонію', 'люди понад логіку'], en: ['logic over harmony', 'people over logic'] } },
+    { d: 'C', hi: 'J', lo: 'P', r: 0.49, uk: ['Сприйняття', 'Судження'], en: ['Perceiving', 'Judging'], ds: { uk: ['гнучкість і імпровізація', 'план і завершеність'], en: ['flexible, improvising', 'planned, finished'] } },
+  ];
+  // p = probability that the true score lies on the shown side of the average, given measurement error only.
+  function types16(bf) {
+    const axes = AXES.map(a => {
+      const s = bf[a.d];
+      const high = s.z >= 0;
+      const p = Phi((Math.abs(s.z) * s.sd) / s.sem);
+      return { ...a, z: s.z, pct: s.pct, letter: high ? a.hi : a.lo, high, p, clear: p >= 0.95 ? 2 : p >= 0.8 ? 1 : 0 };
+    });
+    return { code: axes.map(a => a.letter).join(''), axes, all: axes.reduce((q, a) => q * a.p, 1) };
+  }
+
+  // --- Behaviour style, DISC-like. Our own rough composite of facet z-scores, NOT a validated DISC instrument. ---
+  const STYLE = {
+    D: { f: [['E3', 1], ['E4', 1], ['A4', -1]], uk: ['Напористість', 'швидко вирішуєте, штовхаєте справу вперед, не боїтеся зіткнень'], en: ['Drive', 'decide fast, push things forward, do not fear a clash'] },
+    I: { f: [['E1', 1], ['E2', 1], ['E6', 1]], uk: ['Вплив', 'заражаєте ентузіазмом, легко залучаєте людей'], en: ['Influence', 'spread enthusiasm and draw people in'] },
+    S: { f: [['A4', 1], ['E5', -1], ['N6', -1]], uk: ['Стабільність', 'тримаєте рівний темп, підтримуєте, згладжуєте конфлікти'], en: ['Steadiness', 'keep an even pace, support, smooth over conflict'] },
+    C: { f: [['C2', 1], ['C3', 1], ['C6', 1]], uk: ['Точність', 'перевіряєте деталі, тримаєтеся правил і якості'], en: ['Precision', 'check details, hold to rules and quality'] },
+  };
+  function style(bf) {
+    const out = Object.entries(STYLE).map(([k, s]) => ({ k, ...s, z: s.f.reduce((q, [c, w]) => q + w * bf[c].z, 0) / s.f.length }));
+    out.forEach(s => (s.pct = Phi(s.z) * 100));
+    return out.sort((a, b) => b.z - a.z);
+  }
+
+  // --- Attachment quadrant: split at the norm means; "clear" only if both scores are outside the error band ---
+  function attach(e) {
+    const hiA = e.ANX.z >= 0, hiV = e.AVO.z >= 0;
+    const near = [e.ANX, e.AVO].some(s => Math.abs(s.z) * s.sd < 1.645 * s.sem);
+    return { key: hiA ? (hiV ? 'fea' : 'pre') : hiV ? 'dis' : 'sec', near };
+  }
+  PL.derived = { types16, style, attach, AXES };
+  if (typeof module !== 'undefined') module.exports = PL.derived;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// Work and love. The general findings (PL.lifeFacts) come from the cited studies.
+// The trait-by-trait lines are our own interpretation of what each trait means day to day, and the page says so.
+(function (G) {
+  const PL = (G.PL = G.PL || {}), T = (uk, en) => ({ uk, en });
+  // [ work easy, work hard, work setting, love easy, love hard, love partner ]
+  const E = (wp, wm, wf, lp, lm, lf) => ({ wp, wm, wf, lp, lm, lf });
+  PL.life = {
+    N: {
+      high: E(
+        [T('рано помічаєте, що може піти не так, і встигаєте підстелити соломки', 'you notice early what may go wrong and prepare for it'), T('добре відчуваєте напруження в команді, коли інші ще його не бачать', 'you sense tension in a team before others do')],
+        [T('дедлайни, критика й невизначеність забирають багато сил', 'deadlines, criticism and uncertainty drain you'), T('після невдачі довго прокручуєте її в голові', 'you replay a failure for a long time')],
+        T('передбачувані строки, зрозумілі очікування, керівник, який говорить спокійно й по суті', 'predictable deadlines, clear expectations and a manager who speaks calmly and to the point'),
+        [T('глибоко переживаєте близькість і помічаєте зміни в настрої партнера', 'you feel closeness deeply and notice changes in your partner\'s mood'), T('не вдаєте, що все гаразд, коли це не так', 'you do not pretend all is well when it is not')],
+        [T('у сварці емоції можуть випереджати слова', 'in an argument emotions may outrun words'), T('дрібниця на кшталт мовчання в чаті легко стає приводом для тривоги', 'something small, like silence in a chat, easily turns into worry')],
+        T('хтось врівноважений, хто не лякається ваших емоцій і не знецінює їх', 'someone steady who is neither scared by your emotions nor dismissive of them')),
+      low: E(
+        [T('зберігаєте ясну голову, коли горить', 'you keep a clear head in a crisis'), T('критика й відмови рідко вибивають вас надовго', 'criticism and refusals rarely throw you for long')],
+        [T('можете недооцінити ризик, про який інші вже кричать', 'you may underrate a risk others are already shouting about'), T('колегам інколи здається, що вам байдуже', 'colleagues sometimes think you do not care')],
+        T('робота з відповідальністю й тиском: переговори, кризові ситуації, запуск нового', 'work with responsibility and pressure: negotiations, crises, launches'),
+        [T('даєте партнерові відчуття опори', 'you give your partner a sense of support'), T('сварки не роздмухуєте й швидко відходите', 'you do not fan arguments and cool down quickly')],
+        [T('ваш спокій можна прочитати як холодність', 'your calm can be read as coldness'), T('можете не помітити, що партнерові зараз важко', 'you may miss that your partner is struggling')],
+        T('хтось, хто прямо каже про свої почуття й не чекає, що ви здогадаєтеся', 'someone who says plainly what they feel instead of waiting for you to guess')),
+    },
+    E: {
+      high: E(
+        [T('легко знайомитеся, виступаєте, домовляєтеся', 'you easily meet people, present and negotiate'), T('заряджаєте групу й берете слово першими', 'you energise a group and speak up first')],
+        [T('довга робота наодинці швидко набридає', 'long solitary work soon bores you'), T('можете забирати весь ефір у тихіших колег', 'you may take all the air from quieter colleagues')],
+        T('живе спілкування, команда, видимий результат; дослідження пов\'язують цю рису з лідерськими ролями', 'live contact, a team, visible results; studies link this trait to leadership roles'),
+        [T('з вами легко почати розмову й не нудно', 'it is easy to start talking with you and never dull'), T('відкрито показуєте симпатію та радість', 'you show affection and joy openly')],
+        [T('партнерові може бракувати тиші й часу лише удвох', 'your partner may miss quiet and time for just the two of you'), T('вам може бути тісно вдома, коли іншій людині там найкраще', 'you may feel cooped up at home when the other person is happiest there')],
+        T('хтось так само товариський або тихіша людина, яка спокійно відпускає вас до друзів', 'someone just as sociable, or a quieter person who is happy to let you go out with friends')),
+      low: E(
+        [T('довго й глибоко зосереджуєтеся без зовнішнього підживлення', 'you focus long and deeply without outside stimulation'), T('слухаєте й думаєте, перш ніж говорити', 'you listen and think before you speak')],
+        [T('наради, нетворкінг і відкритий офіс виснажують', 'meetings, networking and open offices wear you out'), T('ваш внесок можуть не помітити, якщо про нього не сказати', 'your contribution may go unnoticed unless you mention it')],
+        T('самостійні завдання, тиха кімната або віддалена робота, письмове спілкування', 'independent tasks, a quiet room or remote work, written communication'),
+        [T('вмієте бути поруч без постійних розваг', 'you can be together without constant entertainment'), T('близьким дістається ваша увага, а не її залишки', 'the people close to you get your attention, not its leftovers')],
+        [T('потребу побути на самоті легко сплутати з охолодженням', 'your need for solitude is easily mistaken for cooling off'), T('перший крок і відверті слова можуть даватися повільно', 'first moves and open words may come slowly')],
+        T('хтось, хто не ображається на вашу тишу; це може бути й товариська людина зі своїм колом друзів', 'someone who is not hurt by your silence; that can also be a sociable person with their own circle')),
+    },
+    O: {
+      high: E(
+        [T('бачите нестандартні рішення й з\'єднуєте речі з різних галузей', 'you see unusual solutions and connect things from different fields'), T('швидко вчитеся новому, коли цікаво', 'you learn new things fast when interested')],
+        [T('рутина й суворі інструкції гасять інтерес', 'routine and strict instructions kill your interest'), T('нова ідея часто приваблює більше, ніж завершення старої', 'a new idea often attracts you more than finishing the old one')],
+        T('творчі, дослідницькі чи проєктні завдання, де можна пробувати й помилятися', 'creative, research or project work where you may try and fail'),
+        [T('приносите у стосунки розмови, враження й нові ідеї', 'you bring talks, impressions and new ideas into a relationship'), T('цікавитеся внутрішнім світом іншої людини', 'you are curious about the other person\'s inner world')],
+        [T('усталений побут може здаватися кліткою', 'settled daily life may feel like a cage'), T('людину, якій до вподоби звичне, ваші переміни можуть утомлювати', 'your changes may tire someone who likes the familiar')],
+        T('хтось допитливий, з ким не бракує тем; або більш приземлена людина, якій цікаво, а не смішно', 'someone curious you never run out of topics with, or a more down-to-earth person who finds you interesting, not odd')),
+      low: E(
+        [T('тримаєтеся перевіреного й доводите практичні справи до ладу', 'you stick to what works and get practical things done'), T('пояснюєте просто й не ускладнюєте', 'you explain simply and do not overcomplicate')],
+        [T('часті зміни правил та інструментів дратують', 'frequent changes of rules and tools annoy you'), T('абстрактні обговорення без висновку здаються марнуванням часу', 'abstract discussions without a conclusion feel like wasted time')],
+        T('зрозумілі процеси, конкретний результат, зміни з поясненням «навіщо»', 'clear processes, concrete results and changes that come with a reason'),
+        [T('створюєте стабільний, зрозумілий побут і традиції', 'you build a stable, clear home life and traditions'), T('від вас знаєш, чого чекати', 'people know what to expect from you')],
+        [T('спонтанні плани можуть викликати опір', 'spontaneous plans may meet your resistance'), T('розмови «про високе» швидко набридають, а партнерові вони можуть бути важливі', 'talk about lofty matters soon bores you, yet may matter to your partner')],
+        T('хтось, кому близький схожий ритм життя й хто не намагається вас переробити', 'someone who likes a similar pace of life and does not try to remake you')),
+    },
+    A: {
+      high: E(
+        [T('люди вам довіряють і охоче з вами співпрацюють', 'people trust you and like working with you'), T('вмієте згладити конфлікт, не принижуючи нікого', 'you can smooth over a conflict without humiliating anyone')],
+        [T('важко відмовити, тож чужі завдання стають вашими', 'it is hard to refuse, so others\' tasks become yours'), T('просити про підвищення чи критикувати буває незручно', 'asking for a raise or criticising feels awkward')],
+        T('команда, де допомагають одне одному, а не змагаються за виживання', 'a team where people help each other rather than fight to survive'),
+        [T('турбота, повага й готовність іти назустріч', 'care, respect and willingness to meet halfway'), T('легко пробачаєте дрібниці', 'you forgive small things easily')],
+        [T('можете мовчати про своє невдоволення, доки не накопичиться', 'you may keep quiet about discontent until it piles up'), T('є ризик давати більше, ніж отримуєте', 'you risk giving more than you get')],
+        T('хтось, хто питає, чого хочете ви, і не користується вашою м\'якістю', 'someone who asks what you want and does not exploit your softness')),
+      low: E(
+        [T('кажете незручну правду й тримаєте позицію в переговорах', 'you say the awkward truth and hold your ground in negotiations'), T('приймаєте непопулярні рішення', 'you make unpopular decisions')],
+        [T('прямота може ранити й псувати стосунки з колегами', 'bluntness can hurt and spoil relations with colleagues'), T('ставите під сумнів наміри, які були добрими', 'you question intentions that were good')],
+        T('ролі, де цінують критичне мислення: аналіз, перевірка, переговори, управління', 'roles that value critical thinking: analysis, auditing, negotiation, management'),
+        [T('з вами зрозуміло, що ви думаєте насправді', 'people know what you really think'), T('вмієте відстоювати межі, свої й пари', 'you can defend boundaries, your own and the couple\'s')],
+        [T('суперечка легко стає змаганням, де хтось має програти', 'an argument easily becomes a contest someone must lose'), T('партнерові може бракувати м\'якості й слів підтримки', 'your partner may miss gentleness and words of support')],
+        T('хтось, хто не боїться сперечатися, говорить прямо й не тримає образ', 'someone who is not afraid to argue, speaks directly and holds no grudges')),
+    },
+    C: {
+      high: E(
+        [T('доводите справи до кінця, і на вас можна покластися', 'you finish what you start and can be relied on'), T('плануєте наперед і рідко зриваєте строки', 'you plan ahead and rarely miss deadlines')],
+        [T('важко зупинитися, коли вже достатньо добре', 'it is hard to stop when it is already good enough'), T('хаос і чужа необов\'язковість сильно дратують', 'chaos and other people\'s unreliability irritate you a lot')],
+        T('майже будь-яка робота зі зрозумілою ціллю; це риса, найстійкіше пов\'язана з робочими результатами', 'almost any work with a clear goal; this trait has the most consistent link to job performance'),
+        [T('виконуєте обіцянки й пам\'ятаєте про важливе', 'you keep promises and remember what matters'), T('на вас можна спертися в побуті й грошах', 'you are dependable with chores and money')],
+        [T('робота й список справ можуть витісняти час удвох', 'work and to-do lists can push out time together'), T('ваші стандарти порядку партнер може сприймати як контроль', 'your partner may take your standards of order as control')],
+        T('хтось надійний, з ким чесно поділені обов\'язки; або легша людина, яка допомагає вам видихнути', 'someone reliable with whom chores are shared fairly, or an easier-going person who helps you exhale')),
+      low: E(
+        [T('легко перемикаєтеся й імпровізуєте, коли план розсипався', 'you switch and improvise easily when a plan falls apart'), T('не застрягаєте на дрібницях', 'you do not get stuck on details')],
+        [T('довгі завдання без проміжних строків відкладаються', 'long tasks without interim deadlines get postponed'), T('важливе може загубитися серед розпочатого', 'important things may get lost among things you have started')],
+        T('короткі цикли, видимі строки, різноманітні завдання; списки й нагадування реально допомагають', 'short cycles, visible deadlines and varied tasks; lists and reminders really help'),
+        [T('з вами легко, спонтанно й без зайвих правил', 'you are easy-going, spontaneous and free of needless rules'), T('пробачаєте безлад і чужі помилки', 'you forgive mess and other people\'s mistakes')],
+        [T('забуті обіцянки й побут можуть ставати причиною сварок', 'forgotten promises and chores may cause arguments'), T('партнер може відчути, що все тримається на ньому', 'your partner may feel that everything rests on them')],
+        T('хтось організованіший, хто домовляється, а не виховує; домовленості про побут краще записати', 'someone more organised who makes agreements rather than lectures; write down who does what at home')),
+    },
+  };
+  PL.lifeAttach = {
+    sec: [T('легко підпускаєте близько й просите про підтримку', 'you let people close and ask for support easily'), T('можете не одразу зрозуміти, чому партнерові потрібно більше запевнень або більше простору', 'you may not see at once why a partner needs more reassurance or more space'), T('у вас найширший вибір: ваша спокійна близькість допомагає й тим, кому вона дається важче', 'you have the widest choice: your calm closeness also helps those who find it harder')],
+    pre: [T('щедро вкладаєтеся у стосунки й цінуєте близькість', 'you invest generously and value closeness'), T('паузу у спілкуванні легко прочитати як «мене розлюбили»', 'a pause in contact is easily read as "they stopped loving me"'), T('хтось послідовний, хто робить те, що каже, і не зникає; з людиною, яка уникає близькості, може бути найважче', 'someone consistent who does what they say and does not vanish; a person who avoids closeness may be hardest')],
+    dis: [T('поважаєте свободу й не душите контролем', 'you respect freedom and do not smother with control'), T('коли партнер просить більше близькості, хочеться відступити', 'when a partner asks for more closeness, you want to step back'), T('хтось зі своїми справами й друзями, хто прямо просить про близькість, але не тисне', 'someone with their own life and friends who asks for closeness directly without pressing')],
+    fea: [T('добре розумієте, як це, коли боляче, і бережете чужу довіру', 'you know what hurt feels like and protect other people\'s trust'), T('водночас хочеться близькості й страшно від неї, тож сигнали виходять суперечливі', 'you want closeness and fear it at once, so your signals are mixed'), T('хтось терплячий і передбачуваний, з ким можна зближуватися повільно', 'someone patient and predictable with whom you can get close slowly')],
+  };
+  PL.lifeFacts = {
+    work: T('У дослідженнях сумлінність пов\'язана з робочими результатами приблизно на r = .20, решта рис слабше (Zell & Lesick, 2022). Задоволення роботою вище в спокійних (r = −.29 з нейротизмом), сумлінних (.26) і товариських (.25) людей (Judge та ін., 2002). Це слабкі й помірні зв\'язки: характер підказує, де буде легше, але не вирішує, ким вам бути.',
+      'In studies conscientiousness relates to job performance at about r = .20 and the other traits less (Zell & Lesick, 2022). Job satisfaction is higher in calm (r = −.29 with neuroticism), conscientious (.26) and outgoing (.25) people (Judge et al., 2002). These are weak to moderate links: character hints at where it will be easier but does not decide what you should be.'),
+    love: T('Схожість характерів майже не має значення: вона пояснює менш ніж 0,5% різниці в задоволенні стосунками. Риси партнера пояснюють 1–3%, і найбільше важать його доброзичливість, сумлінність та емоційна стійкість (Dyrenforth та ін., 2010; понад 23 тисячі людей).',
+      'Similarity of character hardly matters: it explains less than 0.5% of the differences in relationship satisfaction. A partner\'s traits explain 1–3%, with their agreeableness, conscientiousness and emotional stability counting most (Dyrenforth et al., 2010; over 23,000 people).'),
+    love2: T('Набагато важливіше те, що між вами відбувається: відчуття, що партнер відданий стосункам, вдячність, близькість, уміння сваритися. Такі речі пояснили до 45% різниці, а особисті якості — близько 21% (Joel та ін., 2020; 11 196 пар).',
+      'What happens between you matters far more: feeling that your partner is committed, appreciation, intimacy, how you argue. Such things explained up to 45% of the differences, personal qualities about 21% (Joel et al., 2020; 11,196 couples).'),
+    own: T('Поради за окремими рисами — наше тлумачення того, що ці риси означають у житті, а не результат вимірювання. Приміряйте й відкидайте те, що не про вас.', 'The trait-by-trait notes are our interpretation of what the traits mean in life, not a measurement. Try them on and drop what is not you.'),
+  };
+  (PL.sources = PL.sources || []).push(
+    ['Zell, E., & Lesick, T. L. (2022). Big five personality traits and performance: A quantitative synthesis of 50+ meta-analyses. Journal of Personality, 90, 559–573.', 'https://doi.org/10.1111/jopy.12683'],
+    ['Judge, T. A., Heller, D., & Mount, M. K. (2002). Five-factor model of personality and job satisfaction. Journal of Applied Psychology, 87, 530–541.', 'https://doi.org/10.1037/0021-9010.87.3.530'],
+    ['Judge, T. A., Bono, J. E., Ilies, R., & Gerhardt, M. W. (2002). Personality and leadership. Journal of Applied Psychology, 87, 765–780.', 'https://doi.org/10.1037/0021-9010.87.4.765'],
+    ['Dyrenforth, P. S., Kashy, D. A., Donnellan, M. B., & Lucas, R. E. (2010). Predicting relationship and life satisfaction from personality. Journal of Personality and Social Psychology, 99, 690–702.', 'https://doi.org/10.1037/a0020385'],
+    ['Joel, S., et al. (2020). Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies. PNAS, 117, 19061–19071.', 'https://doi.org/10.1073/pnas.1917036117']);
+  // The traits worth talking about: all outside the middle band, topped up to three by size of the lean
+  PL.derived.lifeTraits = bf => ['N', 'E', 'O', 'A', 'C'].map(d => ({ d, s: bf[d], key: bf[d].z >= 0 ? 'high' : 'low', weak: bf[d].band === 'mid' }))
+    .sort((a, b) => Math.abs(b.s.z) - Math.abs(a.s.z)).filter((x, i) => !x.weak || i < 3);
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+// PDF export: real text (Cyrillic) via pdfmake, loaded from cdnjs only when the person asks for a PDF. Nothing is uploaded.
+(function (G) {
+  const PL = (G.PL = G.PL || {});
+  const BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/';
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.append(s); });
+  const HEX = { N: '#5a62e0', E: '#e8601c', O: '#007d62', A: '#d64d8a', C: '#9a7200' };
+  // report = { title, sub, blocks:[{h}|{p}|{bars:[{name,pct,lo,hi,label,color}]}|{list:[..]}] }
+  function doc(r) {
+    const W = 230, content = [{ text: r.title, style: 'h1' }, { text: r.sub, style: 'mut', margin: [0, 0, 0, 14] }];
+    for (const b of r.blocks) {
+      if (b.h) content.push({ text: b.h, style: 'h2' });
+      if (b.p) content.push({ text: b.p, margin: [0, 0, 0, 8] });
+      if (b.list) content.push({ ul: b.list, margin: [0, 0, 0, 8] });
+      if (b.bars) content.push({
+        margin: [0, 2, 0, 10], layout: 'noBorders',
+        table: { widths: ['*', W, 62], body: b.bars.map(x => [
+          { text: x.name, bold: !!x.bold }, { margin: [0, 4, 0, 0], canvas: [
+            { type: 'rect', x: 0, y: 2, w: W, h: 5, r: 2, color: '#dbe6e4' },
+            ...(x.lo != null ? [{ type: 'rect', x: W * x.lo / 100, y: 2, w: Math.max(2, W * (x.hi - x.lo) / 100), h: 5, r: 2, color: x.color || '#0b2f33', fillOpacity: 0.4 }] : []),
+            { type: 'line', x1: W / 2, y1: 0, x2: W / 2, y2: 9, lineWidth: 1, lineColor: '#4d6466' },
+            { type: 'ellipse', x: W * x.pct / 100, y: 4.5, r1: 4.5, r2: 4.5, color: x.color || '#0b2f33' }] },
+          { text: x.label, alignment: 'right', bold: !!x.bold }]) },
+      });
+    }
+    return { info: { title: r.title }, pageMargins: [46, 46, 46, 46], content, defaultStyle: { font: 'Roboto', fontSize: 10.5, lineHeight: 1.25, color: '#0d2426' }, styles: { h1: { fontSize: 22, bold: true }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 5] }, mut: { color: '#4d6466' } }, footer: (i, n) => ({ text: i + ' / ' + n, alignment: 'center', fontSize: 9, color: '#4d6466' }) };
+  }
+  async function save(report, filename) {
+    if (!G.pdfMake) { await load(BASE + 'pdfmake.min.js'); await load(BASE + 'vfs_fonts.js'); }
+    const blob = await new Promise((ok, no) => { try { G.pdfMake.createPdf(doc(report)).getBlob(ok); } catch (e) { no(e); } });
+    return PL.saveFile(filename, blob);
+  }
+  // In the claude.ai artifact files go through its downloads capability; opened from disk, a normal download link works.
+  PL.saveFile = async function (filename, data) {
+    if (G.claude && G.claude.use) {
+      const d = await G.claude.use('downloads');
+      if (!d) throw new Error('nodownload');
+      await d.save({ filename, data });
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+  };
+  PL.pdf = { save, doc, HEX };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+{
+// ---------- state (localStorage only) ----------
+const KEY = 'plab.v1', $ = (s, r = document) => r.querySelector(s), app = $('#app'), tip = $('#tip');
+const { tests: T, testOrder: ORDER, meta: M, engine: EN, derived: DV, bigfiveText: BF, scaleText: ST } = PL;
+let S = { v: 1, lang: 'uk', group: 'all', cur: {}, done: {} }, storageOk = true;
+const merge = d => { if (d && d.v === 1 && d.cur && d.done) S = { ...S, ...d }; };
+try { merge(JSON.parse(localStorage.getItem(KEY))); } catch (e) { storageOk = false; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; } };
+
+const u = (uk, en) => (S.lang === 'en' ? en : uk);
+const L = o => (o == null ? '' : typeof o === 'string' ? o : S.lang === 'en' ? o.en : o.uk);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = p => Math.max(1, Math.min(99, Math.round(p)));
+const uaN = (n, a, b, c) => { const d = n % 10, h = n % 100; return n + ' ' + (d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 12 || h > 14) ? b : c); };
+const nQ = n => u(uaN(n, 'запитання', 'запитання', 'запитань'), n + ' questions');
+const nMin = n => u('≈ ' + n + ' хв', '≈ ' + n + ' min');
+const date = t => new Date(t).toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'uk-UA', { day: 'numeric', month: 'long', year: 'numeric' });
+const DOM = ['N', 'E', 'O', 'A', 'C'], dn = d => BF.domains[d][S.lang], fn = f => BF.facets[f][S.lang];
+const last = id => (S.done[id] || []).slice(-1)[0], prev = id => (S.done[id] || []).slice(-2, -1)[0];
+const scoreOf = (id, run) => run && EN.score(T[id], run.a, S.group);
+const cache = () => Object.fromEntries(ORDER.map(id => [id, scoreOf(id, last(id))]));
+const level = s => (s.band === 'low' ? u('нижче за середнє', 'below average') : s.band === 'high' ? u('вище за середнє', 'above average') : u('близько до середнього', 'about average'));
+const colorOf = c => (BF.domains[c[0]] && /^[NEOAC][1-6]?$/.test(c) ? `var(--${c[0]})` : 'var(--O)');
+const btn = (href, t, cls = '') => `<a class="btn ${cls}" href="#${href}">${t}</a>`;
+
+// ---------- pieces ----------
+const SAMPLE = [62, 34, 48, 71, 40, 55, 66, 45, 78, 82, 38, 70, 88, 74, 64, 80, 91, 58, 52, 69, 76, 44, 36, 72, 83, 49, 77, 90, 61, 57];
+function portrait(r) {
+  const cx = 300, cy = 300, r0 = 62, R = 236, pt = (a, q) => { const t = (a - 90) * Math.PI / 180; return [(cx + q * Math.cos(t)).toFixed(1), (cy + q * Math.sin(t)).toFixed(1)]; };
+  let g = '', labels = '', k = 0;
+  DOM.forEach((d, i) => {
+    const mid = i * 72;
+    for (let j = 1; j <= 6; j++, k++) {
+      const a = mid - 32.5 + (j - 0.5) * (65 / 6), v = r ? r[d + j].pct : SAMPLE[k], q = r0 + 14 + (R - r0 - 14) * v / 100, w = 4.6;
+      const [x1, y1] = pt(a - w * .8, r0), [x2, y2] = pt(a - w, q - 12), [x3, y3] = pt(a, q + 5), [x4, y4] = pt(a + w, q - 12), [x5, y5] = pt(a + w * .8, r0);
+      const label = fn(d + j)[0] + (r ? ': ' + P(v) + ' ' + u('зі 100', 'of 100') : '');
+      g += `<path class="pet" ${r ? 'tabindex="0"' : ''} data-tip="${esc(label)}" fill="var(--${d})" d="M${x1} ${y1}L${x2} ${y2}Q${x3} ${y3} ${x4} ${y4}L${x5} ${y5}Z"/>`;
+    }
+    const flip = mid > 90 && mid < 270, q = flip ? 272 : 254, [ax, ay] = pt(mid - 36, q), [bx, by] = pt(mid + 36, q);
+    labels += `<path id="arc${d}" fill="none" d="${flip ? `M${bx} ${by}A${q} ${q} 0 0 0 ${ax} ${ay}` : `M${ax} ${ay}A${q} ${q} 0 0 1 ${bx} ${by}`}"/><text text-anchor="middle"><textPath href="#arc${d}" startOffset="50%">${esc(dn(d).name.split(' ')[0])}</textPath></text>`;
+  });
+  const half = r0 + 14 + (R - r0 - 14) / 2;
+  return `<svg class="portrait" viewBox="18 18 564 564" role="img" aria-label="${u('Портрет із 30 пелюсток: довжина пелюстки — ваш результат за кожною гранню характеру', 'Portrait of 30 petals: petal length is the score on each facet')}"><circle class="ring" cx="300" cy="300" r="${R}"/>${g}<circle class="ring" stroke-dasharray="3 7" cx="300" cy="300" r="${half}"/>${labels}</svg>`;
+}
+function bar(s, name, o = {}) {
+  const old = o.old ? `<i class="old" style="left:${o.old.pct}%"></i>` : '';
+  const t = `${name}: ${P(s.pct)} ${u('зі 100', 'of 100')}. ${u('Ймовірний діапазон', 'Likely range')}: ${P(s.lo)}–${P(s.hi)}`;
+  return `<div class="scale" style="--c:${o.c || 'var(--O)'}" data-tip="${esc(t)}"><span class="nm">${esc(name)}</span><span class="v">${P(s.pct)}</span><div class="trk" role="img" aria-label="${esc(t)}"><i class="mid"></i><i class="ci" style="left:${s.lo}%;width:${s.hi - s.lo}%"></i>${old}<i class="dot" style="left:${s.pct}%"></i></div>${o.d ? `<span class="d">${esc(o.d)}</span>` : ''}</div>`;
+}
+const legend = old => `<div class="legend"><span><i style="width:16px;height:16px;border-radius:50%"></i>${u('ваш результат', 'your score')}</span><span><i style="width:34px;height:6px;border-radius:3px;opacity:.5"></i>${u('діапазон похибки (90%)', 'error range (90%)')}</span><span><i style="width:2px;height:18px"></i>${u('половина людей нижче, половина вище', 'half of people below, half above')}</span>${old ? `<span><i style="width:14px;height:14px;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--mut)"></i>${u('минулого разу', 'last time')}</span>` : ''}</div>`;
+const groupPicker = () => `<fieldset><legend>${u('З ким порівнювати ваші бали', 'Whom to compare your scores with')}</legend><div class="seg">${[['all', u('З усіма', 'Everyone')], ['f', u('З жінками', 'Women')], ['m', u('З чоловіками', 'Men')]].map(([v, t]) => `<label><input type="radio" name="grp" id="grp-${v}" value="${v}" ${S.group === v ? 'checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
+const hasGroups = id => !!(T[id].norms && T[id].norms.m);
+const stars = n => u(['', '', '', 'помірна', 'добра', 'дуже добра'][n], ['', '', '', 'fair', 'good', 'very good'][n]);
+
+// ---------- home ----------
+function home() {
+  const R = cache(), bf = R.bigfive, cur = S.cur.bigfive, cont = cur && Object.keys(cur.a).length;
+  const any = ORDER.some(id => R[id]);
+  return `<section class="band deep"><div class="hero"><div class="stackv big">
+    <h1>${bf ? u('Ось ваш портрет характеру', 'This is your portrait') : u('Дізнайтеся, з чого складається ваш характер', 'See what your character is made of')}</h1>
+    <p class="lead">${u('Шість тестів, якими користуються дослідники, а не журнальні вікторини. Відповіді зберігаються лише у вашому браузері.', 'Six tests researchers actually use, not magazine quizzes. Your answers are stored only in your browser.')}</p>
+    <div class="row">${bf ? btn('result-bigfive', u('Переглянути Велику п\'ятірку', 'View my Big Five')) : btn('test-bigfive', cont ? u('Продовжити Велику п\'ятірку', 'Continue the Big Five') : u('Почати з Великої п\'ятірки', 'Start with the Big Five'))}${any ? btn('profile', u('Увесь профіль', 'Full profile'), 'sec') : ''}</div>
+    ${storageOk ? '' : `<p class="small">${u('Браузер не дає зберігати дані: якщо закрити сторінку, відповіді зникнуть. Збережіть PDF або резервну копію.', 'This browser blocks storage: answers will vanish when you close the page. Save a PDF or a backup.')}</p>`}
+  </div><div>${portrait(bf)}<p class="cap">${bf ? u('Довша пелюстка — вищий бал порівняно з іншими людьми', 'A longer petal is a higher score relative to other people') : u('Приклад. Після тесту тут буде ваш власний портрет із 30 граней', 'An example. After the test your own 30-facet portrait appears here')}</p></div></div></section>
+  <section class="band stackv big"><h2>${u('Тести', 'Tests')}</h2><div class="tests">${ORDER.map(id => {
+    const m = M[id], n = T[id].items.length, c = S.cur[id], k = c ? Object.keys(c.a).length : 0, d = last(id);
+    return `<article><h3>${L(m.name)}</h3><p>${L(m.about)}</p><div class="meta"><span>${nQ(n)}</span><span>${nMin(m.min)}</span><span>${u('наукова база', 'evidence')}: ${stars(m.evidence)}</span></div>
+    ${k ? `<div class="prog" role="progressbar" aria-valuenow="${k}" aria-valuemax="${n}" aria-label="${L(m.name)}"><i style="width:${100 * k / n}%"></i></div>` : ''}
+    <div class="row">${d ? btn('result-' + id, u('Мій результат', 'My result')) : ''}${k ? btn('test-' + id, u(`Продовжити: ${k} з ${n}`, `Continue: ${k} of ${n}`), d ? 'sec' : '') : d ? btn('test-' + id, u('Пройти ще раз', 'Take again'), 'txt') : btn('test-' + id, u('Почати', 'Start'), id === 'bigfive' ? '' : 'sec')}</div></article>`;
+  }).join('')}</div></section>
+  <section class="band soft stackv big"><h2>${u('Наскільки цьому можна вірити', 'How far you can trust this')}</h2><div class="facts">
+    <div><b>.82–.90</b><p>${u('надійність п\'яти головних рис (1.0 — ідеально). Окремі грані менш точні: .66–.88, тож дивіться на діапазон, а не на одну цифру.', 'reliability of the five main traits (1.0 is perfect). Single facets are less exact, .66–.88, so read the range, not one number.')}</p></div>
+    <div><b>320 128</b><p>${u('людей, з якими порівнюється Велика п\'ятірка. Це переважно молоді онлайн-добровольці зі США. Українських норм для цих тестів немає.', 'people the Big Five is compared with. They are mostly young US online volunteers. No Ukrainian norms exist for these tests.')}</p></div>
+    <div><b>${u('Не діагноз', 'No diagnosis')}</b><p>${u('Це самозвіт: тест бачить лише те, що ви про себе кажете. Він не замінює психолога й не годиться для рішень про роботу чи лікування.', 'This is self-report: the test sees only what you say about yourself. It does not replace a psychologist and is no basis for hiring or treatment.')}</p></div>
+  </div><div>${btn('science', u('Звідки тести, норми й чого тут немає', 'Sources, norms and what is missing'), 'txt')}</div></section>`;
+}
+
+// ---------- taking a test ----------
+let shownAt = 0, started = null, lock = false;
+function intro(id) {
+  const m = M[id], t = T[id], c = S.cur[id], k = c ? Object.keys(c.a).length : 0;
+  return `<section class="band deep stackv"><h1>${L(m.name)}</h1><p>${L(m.sub)}</p></section><section class="band"><div class="two"><div class="stackv big"><p>${L(m.about)}</p><div class="stackv"><h3>${u('Як відповідати', 'How to answer')}</h3><p>${L(m.how)}</p></div>
+  ${hasGroups(id) ? groupPicker() : ''}
+  <div class="row"><button class="btn" id="go" type="button">${k ? u(`Продовжити: ${k} з ${t.items.length}`, `Continue: ${k} of ${t.items.length}`) : u('Почати', 'Start')}</button>${k ? `<button class="btn txt" id="fresh" type="button">${u('Почати спочатку', 'Start over')}</button>` : ''}</div></div>
+  <div class="note stackv"><p><b>${nQ(t.items.length)}, ${nMin(m.min)}.</b> ${u('Можна зупинитися будь-коли: відповіді збережуться в цьому браузері.', 'You can stop at any time: your answers stay in this browser.')}</p><p><b>${u('Джерело', 'Source')}.</b> ${L(m.src)}.</p><p><b>${u('З ким порівнюємо', 'Comparison sample')}.</b> ${L(m.norm)}.</p><p><b>${u('Переклад', 'Translation')}.</b> ${L(m.tr)}</p></div></div></section>`;
+}
+function runner(id) {
+  const t = T[id], c = S.cur[id], i = c.i, it = t.items[i], n = t.items.length, val = c.a[it.id], q = L(it), k = Object.keys(c.a).length;
+  shownAt = Date.now(); lock = false;
+  return `<section class="run"><div class="row small mut" style="justify-content:space-between"><span>${L(M[id].name)}</span><span aria-live="polite">${i + 1} ${u('з', 'of')} ${n}</span></div>
+  <div class="prog" role="progressbar" aria-valuenow="${k}" aria-valuemax="${n}" aria-label="${u('Пройдено', 'Done')}"><i style="width:${100 * k / n}%"></i></div>
+  <p class="mut">${L(M[id].prompt)}</p><h2 class="q ${q.length > 95 ? 'long' : ''}" id="q" tabindex="-1" style="outline:none">${esc(q)}${/[.!?»]$/.test(q) ? '' : '.'}</h2>
+  <div class="opts" role="group" aria-labelledby="q">${t.scale[S.lang].map((o, j) => `<button type="button" data-v="${t.min + j}" aria-pressed="${val === t.min + j}"><kbd>${j + 1}</kbd>${o}</button>`).join('')}</div>
+  <div class="row" style="justify-content:space-between"><button class="btn txt" id="back" type="button" ${i ? '' : 'disabled'}>${u('Назад', 'Back')}</button>${val != null && i < n - 1 ? `<button class="btn txt" id="next" type="button">${u('Далі', 'Next')}</button>` : ''}<a class="btn txt" href="#tests">${u('Зберегти й вийти', 'Save and exit')}</a></div></section>`;
+}
+function answer(id, v) {
+  if (lock) return; lock = true;
+  const t = T[id], c = S.cur[id], it = t.items[c.i], ms = Date.now() - shownAt;
+  c.a[it.id] = v; if (ms < 60000) c.t[it.id] = ms;
+  const b = app.querySelector(`[data-v="${v}"]`); app.querySelectorAll('.opts button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const nextFree = t.items.findIndex(x => c.a[x.id] == null);
+  if (nextFree < 0) {
+    S.done[id] = (S.done[id] || []).concat({ a: c.a, ms: Object.values(c.t), at: Date.now() }).slice(-8); delete S.cur[id]; started = null; save();
+    return setTimeout(() => (location.hash = 'result-' + id), 160);
+  }
+  c.i = c.i < t.items.length - 1 ? c.i + 1 : nextFree; save();
+  setTimeout(() => { draw(false); const q = $('#q'); q && q.focus({ preventScroll: true }); }, 140);
+}
+
+// ---------- results ----------
+function qualityBox(id, run) {
+  const q = EN.quality(T[id], run.a, run.ms), F = {
+    longstring: u(`багато однакових відповідей поспіль (${q.longstring})`, `many identical answers in a row (${q.longstring})`),
+    monotone: u('майже всюди та сама відповідь', 'nearly the same answer everywhere'),
+    inconsistent: u(`суперечливі відповіді на протилежні за змістом пункти (${q.inconsistent} із ${q.pairs} пар)`, `contradictory answers to opposite items (${q.inconsistent} of ${q.pairs} pairs)`),
+    evenodd: u('дві половини тесту дають різну картину', 'the two halves of the test disagree'), fast: u('дуже швидкі відповіді', 'very fast answers') };
+  if (!q.flags.length) return `<div class="note"><p><b>${u('Відповіді послідовні.', 'Your answers are consistent.')}</b> ${q.pairs ? u(`Суперечливих пар: ${q.inconsistent} із ${q.pairs}. `, `Contradictory pairs: ${q.inconsistent} of ${q.pairs}. `) : ''}${u('Ознак поспіху чи однотипних відповідей немає, результату можна довіряти в межах похибки.', 'No signs of rushing or patterned answers, so the result is as trustworthy as its error range.')}</p></div>`;
+  return `<div class="note warn"><p><b>${u('Ставтеся до цього результату обережно.', 'Treat this result with caution.')}</b> ${u('Ми помітили', 'We noticed')}: ${q.flags.map(f => F[f]).join('; ')}. ${u('Якщо ви поспішали чи втомилися, краще пройти ще раз.', 'If you were tired or in a hurry, it is better to retake it.')}</p></div>`;
+}
+const head = (id, run, title, sub) => `<section class="band deep stackv"><p class="mut">${L(M[id].name)}, ${date(run.at)}</p><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</section>`;
+const sentence = s => u(`Вище, ніж у ${P(s.pct)} зі 100 людей (з похибкою — від ${P(s.lo)} до ${P(s.hi)}).`, `Higher than ${P(s.pct)} of 100 people (with error, between ${P(s.lo)} and ${P(s.hi)}).`);
+function actions(id) {
+  return `<section class="band soft stackv noprint"><h2>${u('Зберегти або повторити', 'Save or repeat')}</h2><div class="row"><button class="btn" id="pdf" type="button">${u('Завантажити PDF', 'Download PDF')}</button><button class="btn sec" id="copy" type="button">${u('Скопіювати текстом', 'Copy as text')}</button>${btn('test-' + id, u('Пройти ще раз', 'Take again'), 'sec')}${btn('profile', u('Увесь профіль', 'Full profile'), 'txt')}<button class="btn txt" id="del" type="button">${u('Видалити результат', 'Delete result')}</button></div><p class="small mut" id="msg" role="status"></p>
+  <p class="small mut">${u('Порівняння', 'Comparison')}: ${L(M[id].norm)}. ${id === 'pvq' ? '' : u('Українських норм немає, тож відсотки показують місце серед цієї вибірки, а не серед українців. ', 'There are no Ukrainian norms: percentages place you within this sample, not among Ukrainians. ')}${L(M[id].tr)}</p></section>`;
+}
+// Work and love sections, shared by the Big Five page and the PDF
+const LF = PL.life, LA = PL.lifeAttach;
+const traitTag = x => `${dn(x.d).name}${x.weak ? u(', слабкий нахил', ', slight lean') : ''}`;
+const lifeList = (tr, k) => tr.map(x => `<li>${[].concat(LF[x.d][x.key][k]).map(t => cap(L(t))).join('. ')}. <span class="tag"><i style="background:var(--${x.d})"></i>${traitTag(x)}: ${P(x.s.pct)}</span></li>`).join('');
+const cap = t => t[0].toUpperCase() + t.slice(1);
+function loveExtra() {
+  const e = scoreOf('ecr', last('ecr')), a = e && DV.attach(e), pv = last('pvq');
+  const vals = pv && Object.entries(T.pvq.scoreExtra(pv.a).values).sort((x, y) => y[1].centred - x[1].centred).slice(0, 2).map(x => L(PL.valueText[x[0]][0]).toLowerCase());
+  return { a, t: a && LA[a.key], vals };
+}
+function workLove(r) {
+  const tr = DV.lifeTraits(r), x = loveExtra(), F = PL.lifeFacts;
+  const at = i => x.t ? `<li>${cap(L(x.t[i]))}. <span class="tag"><i style="background:var(--mut)"></i>${u('Стиль прив\'язаності', 'Attachment style')}: ${L(PL.attachStyles[x.a.key].n).toLowerCase()}${x.a.near ? u(', нечітко', ', unclear') : ''}</span></li>` : '';
+  return `<section class="band" id="work"><div class="stackv big"><h2>${u('Ви в роботі', 'You at work')}</h2><div class="two life"><div class="stackv"><h3>${u('Ваші плюси', 'Your strengths')}</h3><ul>${lifeList(tr, 'wp')}</ul></div><div class="stackv"><h3>${u('Мінуси й складнощі', 'Downsides and difficulties')}</h3><ul>${lifeList(tr, 'wm')}</ul></div></div>
+    <div class="stackv life"><h3>${u('Де вам буде легше', 'Where it will be easier')}</h3><ul>${lifeList(tr, 'wf')}</ul></div><p class="small mut">${L(F.work)}</p></div></section>
+  <section class="band soft" id="love"><div class="stackv big"><h2>${u('Ви в коханні', 'You in love')}</h2><div class="two life"><div class="stackv"><h3>${u('Що може бути легко', 'What may come easily')}</h3><ul>${lifeList(tr, 'lp')}${at(0)}</ul></div><div class="stackv"><h3>${u('Де можуть бути складнощі', 'Where it may be hard')}</h3><ul>${lifeList(tr, 'lm')}${at(1)}</ul></div></div>
+    <div class="two life"><div class="stackv"><h3>${u('Хто може підійти саме вам', 'Who may suit you')}</h3><ul>${lifeList(tr, 'lf')}${at(2)}</ul>${x.vals ? `<p>${u(`Ваші головні цінності — ${x.vals.join(' і ')}. Варто рано поговорити, чи важливі вони для вас обох.`, `Your top values are ${x.vals.join(' and ')}. It is worth talking early about whether they matter to you both.`)}</p>` : ''}${x.t ? '' : `<p class="noprint">${u('Щоб ця частина стала точнішою, пройдіть', 'To make this part more precise, take')} <a href="#test-ecr">${u('тест на стиль прив\'язаності', 'the attachment style test')}</a>.</p>`}</div>
+    <div class="stackv"><h3>${u('Хто підходить майже кожному', 'Who suits almost everyone')}</h3><p>${u('Добра, надійна й емоційно стійка людина. Саме ці якості партнера в дослідженнях найпомітніше пов\'язані із задоволенням стосунками.', 'Someone kind, reliable and emotionally steady. These are the partner qualities most clearly linked to relationship satisfaction in studies.')}</p><p>${L(F.love)}</p><p>${L(F.love2)}</p></div></div><p class="small mut">${L(F.own)}</p></div></section>`;
+}
+const RES = {
+  bigfive(r, run, old) {
+    const dist = Object.keys(T.bigfive.scales).map(c => ({ c, s: r[c] })).sort((a, b) => Math.abs(b.s.z) - Math.abs(a.s.z)).slice(0, 5);
+    const ty = DV.types16(r), sty = DV.style(r);
+    return `<section class="band deep"><div class="hero"><div class="stackv big"><p class="mut">${L(M.bigfive.name)}, ${date(run.at)}</p><h1>${u('Ваш портрет характеру', 'Your portrait')}</h1><div>${DOM.map(d => bar(r[d], dn(d).name, { c: `var(--${d})`, old: old && old[d] })).join('')}</div>${legend(old)}</div><div>${portrait(r)}<p class="cap">${u('30 граней. Довша пелюстка — вищий бал порівняно з іншими; пунктир — середина', '30 facets. A longer petal is a higher score; the dashed ring is the midpoint')}</p></div></div></section>
+    <nav class="jump noprint" aria-label="${u('Розділи результату', 'Result sections')}">${[['traits', u('Риси', 'Traits')], ['work', u('Робота', 'Work')], ['love', u('Кохання', 'Love')], ['types', u('16 типів', '16 types')]].map(([k, t]) => `<button type="button" data-jump="${k}">${t}</button>`).join('')}</nav>
+    <section class="band"><div class="two"><div class="stackv"><h2>${u('Що вас найбільше вирізняє', 'What sets you apart most')}</h2><ul>${dist.map(({ c, s }) => `<li><b>${fn(c)[0]}</b>, ${P(s.pct)}: ${s.z >= 0 ? fn(c)[1] : fn(c)[2]}</li>`).join('')}</ul></div><div class="stackv">${qualityBox('bigfive', run)}<div class="noprint">${groupPicker()}</div></div></div></section>
+    <section class="band" id="traits" style="padding-top:0">${DOM.map(d => { const t = dn(d), s = r[d], hi = s.band === 'high', lo = s.band === 'low'; return `<article class="dom" style="--c:var(--${d})"><div class="stackv"><i class="bar"></i><h2>${t.name}</h2><p class="mut">${t.what}</p><div class="num"><b>${P(s.pct)}</b><span>${level(s)}</span></div><p>${hi ? t.high : lo ? t.low : t.mid}</p><p class="small mut">${sentence(s)}</p></div>
+      <details class="fac" ${matchMedia('(max-width:820px)').matches ? '' : 'open'}><summary>${u('6 граней цієї риси', '6 facets of this trait')}</summary><div class="facl">${[1, 2, 3, 4, 5, 6].map(i => { const f = d + i, x = r[f]; return bar(x, fn(f)[0], { c: `var(--${d})`, old: old && old[f], d: x.band === 'high' ? fn(f)[1] : x.band === 'low' ? fn(f)[2] : u('як у більшості людей', 'much like most people') }); }).join('')}</div></details>
+      <div class="pm">${hi || lo ? `<div><h4>${u('На що можна спертися', 'What works for you')}</h4><ul>${(hi ? t.plusHigh : t.plusLow).map(x => `<li>${x}</li>`).join('')}</ul></div><div><h4>${u('За чим варто стежити', 'What to watch')}</h4><ul>${(hi ? t.minusHigh : t.minusLow).map(x => `<li>${x}</li>`).join('')}</ul></div>` : `<div><h4>${u('Ви посередині', 'You are in the middle')}</h4><p>${u('Сильного нахилу немає, тож у різних ситуаціях ви можете поводитися по-різному. Дивіться на окремі грані: у них часто видно більше.', 'There is no strong lean, so you may act differently in different situations. Look at single facets: they often say more.')}</p></div>`}</div></article>`; }).join('')}
+      <p class="small mut">${u('Сильні сторони й ризики — це середні тенденції з досліджень, а не передбачення саме про вас.', 'Strengths and risks are average tendencies from research, not predictions about you personally.')}</p></section>
+    ${workLove(r)}
+    <section class="band" id="types"><div class="two"><div class="stackv"><h2>${u('16 типів, якщо дуже хочеться чотири літери', 'The 16 types, if you want four letters')}</h2><div class="code">${ty.code}</div><p>${u(`Імовірність, що всі чотири літери правильні, — приблизно ${Math.round(ty.all * 100)}%, і це лише з огляду на похибку тесту.`, `The chance that all four letters are right is about ${Math.round(ty.all * 100)}%, and that counts test error only.`)}</p>
+      <p class="small mut">${u('Це не MBTI®: офіційний тест — торгова марка й платний. Ми виводимо літери з ваших рис за зв\'язками, які знайшли МакКрей і Коста (1989). Більшість людей стоїть близько до середини, тому літера легко змінюється при повторному проходженні, а шкала — ні. Довіряйте шкалам.', 'This is not the MBTI®, which is a paid trademarked test. We derive the letters from your traits using the links found by McCrae and Costa (1989). Most people sit near the middle, so a letter flips easily on a retake while the scale barely moves. Trust the scales.')}</p></div>
+      <div>${ty.axes.map(a => `<div class="axis"><div class="ends"><span class="${a.high ? '' : 'on'}">${a.lo} ${a[S.lang][0]}</span><span class="${a.high ? 'on' : ''}" style="text-align:right">${a[S.lang][1]} ${a.hi}</span></div><div class="scale" style="--c:var(--${a.d});padding:4px 0">${`<div class="trk"><i class="mid"></i><i class="ci" style="left:${r[a.d].lo}%;width:${r[a.d].hi - r[a.d].lo}%"></i><i class="dot" style="left:${a.pct}%"></i></div>`}</div><p class="small mut">${a.ds[S.lang][a.high ? 1 : 0]}; ${a.clear === 2 ? u('літера чітка', 'clear letter') : a.clear === 1 ? u('помірний нахил', 'moderate lean') : u('майже посередині, літера може бути будь-якою', 'near the middle, could be either letter')}${a.d === 'A' ? u('. Ця вісь пов\'язана з рисою найслабше (r = .44)', '. This axis has the weakest link to its trait (r = .44)') : ''}</p></div>`).join('')}</div></div></section>
+    <section class="band"><div class="two"><div class="stackv"><h2>${u('Поведінковий стиль, як у DISC', 'Behaviour style, DISC-like')}</h2><p>${u(`Найближчий до вас стиль — «${sty[0].uk[0]}»: ${sty[0].uk[1]}.`, `Your closest style is ${sty[0].en[0]}: you ${sty[0].en[1]}.`)}</p><div class="note"><p><b>${u('Популярне, наукова база слабка.', 'Popular, weak evidence.')}</b> ${u('DISC — комерційна система без сильних незалежних перевірок. Тут не він, а наше грубе наближення: середнє трьох ваших граней Великої п\'ятірки на кожен стиль. Сприймайте як підказку для розмови.', 'DISC is a commercial system without strong independent validation. This is not DISC but our rough approximation: the average of three of your Big Five facets per style. Treat it as a conversation starter.')}</p></div></div><div>${sty.map(s => `<div class="scale" style="--c:var(--O)"><span class="nm">${s[S.lang][0]}</span><span class="v">${P(s.pct)}</span><div class="trk"><i class="mid"></i><i class="dot" style="left:${s.pct}%"></i></div><span class="d">${s[S.lang][1]}</span></div>`).join('')}</div></div></section>`;
+  },
+  hh(r, run, old) { const s = r.H, t = ST.H; return head('hh', run, `${L(t.n)}: ${level(s)}`, sentence(s)) + `<section class="band"><div class="two"><div class="stackv big"><p>${L(s.band === 'high' ? t.hi : s.band === 'low' ? t.lo : t.mid)}</p>${qualityBox('hh', run)}</div><div>${bar(s, u('Загалом', 'Overall'), { old: old && old.H })}${['Sinc', 'Fair', 'Gree', 'Mode'].map(c => bar(r[c], L(ST[c].n), { old: old && old[c], d: r[c].band === 'mid' ? u('як у більшості людей', 'much like most people') : L(r[c].band === 'high' ? ST[c].hi : ST[c].lo) })).join('')}${legend(old)}</div></div></section>`; },
+  teq(r, run, old) { const s = r.EMP, t = ST.EMP; return head('teq', run, `${L(t.n)}: ${level(s)}`, sentence(s)) + `<section class="band"><div class="two"><div class="stackv big"><p>${L(s.band === 'high' ? t.hi : s.band === 'low' ? t.lo : t.mid)}</p>${qualityBox('teq', run)}</div><div>${bar(s, L(t.n), { old: old && old.EMP })}${legend(old)}<p class="small mut" style="margin-top:14px">${u(`Сирий бал ${s.raw} із 64; у вибірці студентів середнє 44,5.`, `Raw score ${s.raw} of 64; the student sample averaged 44.5.`)}</p></div></div></section>`; },
+  sd3(r, run, old) { const cs = ['MACH', 'NARC', 'PSYC'], top = cs.filter(c => r[c].band === 'high'); return head('sd3', run, top.length ? u('Помітніше за інше: ', 'Stands out: ') + top.map(c => L(ST[c].n).toLowerCase()).join(', ') : u('Жодна з трьох рис не виділяється', 'None of the three traits stands out'), u('Високий бал тут означає «більше, ніж у більшості людей», а не розлад.', 'A high score here means "more than most people", not a disorder.')) + `<section class="band"><div class="two"><div class="stackv big"><p>${top.length ? u('Ці риси мають і корисний бік: уміння торгуватися, впевненість, холодна голова в кризі. Ціна — довіра людей поруч. Гляньте, де у вашому житті вони допомагають, а де псують стосунки.', 'These traits have a useful side: bargaining skill, confidence, a cool head in a crisis. The price is the trust of people around you. See where they help you and where they hurt your relationships.') : u('Ви не схильні ні до холодних маніпуляцій, ні до самозамилування, ні до безжальності більше, ніж звичайна людина. Зворотний бік низьких балів: нечесну гру з боку інших ви можете помічати запізно.', 'You are no more prone to cold manipulation, self-admiration or callousness than an average person. The flip side of low scores: you may notice foul play by others too late.')}</p>${qualityBox('sd3', run)}<div class="noprint">${groupPicker()}</div></div><div>${cs.map(c => bar(r[c], L(ST[c].n), { old: old && old[c], d: r[c].band === 'mid' ? u('як у більшості людей', 'much like most people') : L(r[c].band === 'high' ? ST[c].hi : ST[c].lo) })).join('')}${legend(old)}</div></div></section>`; },
+  ecr(r, run, old) {
+    const q = DV.attach(r), st = PL.attachStyles[q.key], X = p => 40 + p * 3.8, Y = p => 420 - p * 3.8, A = r.ANX, V = r.AVO;
+    const nm = (k, x, y) => `<text x="${x}" y="${y}" text-anchor="middle" ${k === q.key ? '' : 'style="font-weight:500;fill:var(--mut)"'}>${L(PL.attachStyles[k].n)}</text>`;
+    return head('ecr', run, (q.near ? u('Ближче до стилю: ', 'Leaning: ') : u('Стиль: ', 'Style: ')) + L(st.n).toLowerCase(), q.near ? u('Принаймні одна з осей у межах похибки від середини, тож чіткого типу немає. Це нормально: більшість людей між стилями.', 'At least one axis is within error of the middle, so there is no clear type. That is normal: most people are between styles.') : '') + `<section class="band"><div class="two"><svg class="map" viewBox="0 0 460 460" role="img" aria-label="${u('Карта прив\'язаності', 'Attachment map')}: ${u('тривога', 'anxiety')} ${P(A.pct)}, ${u('уникання', 'avoidance')} ${P(V.pct)}"><rect x="40" y="40" width="380" height="380" rx="6" fill="var(--soft)"/><path d="M230 40V420M40 230H420" stroke="var(--mut)" stroke-width="2"/>${nm('sec', 135, 398)}${nm('pre', 325, 398)}${nm('dis', 135, 68)}${nm('fea', 325, 68)}
+      <rect x="${X(A.lo)}" y="${Y(V.hi)}" width="${X(A.hi) - X(A.lo)}" height="${Y(V.lo) - Y(V.hi)}" rx="14" fill="var(--O)" opacity=".28"/><circle cx="${X(A.pct)}" cy="${Y(V.pct)}" r="11" fill="var(--O)" stroke="var(--bg)" stroke-width="3"/><text class="ax" x="230" y="446" text-anchor="middle">${u('тривога в стосунках: більше праворуч', 'relationship anxiety: more to the right')}</text><text class="ax" transform="translate(24 230) rotate(-90)" text-anchor="middle">${u('уникання близькості: більше вгорі', 'avoidance of closeness: more at the top')}</text></svg>
+      <div class="stackv big"><div class="stackv"><p>${L(st.t)}</p><p><b>${u('Легко', 'Easy')}:</b> ${L(LA[q.key][0])}.</p><p><b>${u('Складно', 'Hard')}:</b> ${L(LA[q.key][1])}.</p><p><b>${u('Хто може підійти', 'Who may suit you')}:</b> ${L(LA[q.key][2])}.</p></div><div>${['ANX', 'AVO'].map(c => bar(r[c], L(ST[c].n), { old: old && old[c], d: r[c].band === 'mid' ? u('як у більшості людей', 'much like most people') : L(r[c].band === 'high' ? ST[c].hi : ST[c].lo) })).join('')}${legend(old)}</div>${qualityBox('ecr', run)}<div class="noprint">${groupPicker()}</div><p class="small mut">${u('Автори тесту наголошують: насправді «типів» немає, є дві шкали. Назви квадрантів — лише зручний ярлик.', 'The authors stress that there are no real "types", only two scales. Quadrant names are just a handy label.')}</p></div></div></section>`;
+  },
+  pvq(r, run) {
+    const x = T.pvq.scoreExtra(run.a), v = Object.entries(x.values).sort((a, b) => b[1].centred - a[1].centred), max = Math.max(1, ...v.map(e => Math.abs(e[1].centred)));
+    const row = (n, d, c) => `<div class="vbar"><div><b>${n}</b>${d ? `<br><span class="small mut">${d}</span>` : ''}</div><div class="plot" role="img" data-tip="${esc(n)}: ${c > 0 ? '+' : ''}${c.toFixed(1)}" aria-label="${c.toFixed(1)}"><i class="${c >= 0 ? 'p' : 'n'}" style="width:${48 * Math.abs(c) / max}%"></i></div></div>`;
+    const hi = Object.entries(x.higher).sort((a, b) => b[1] - a[1]);
+    return head('pvq', run, u('Найважливіше для вас: ', 'What matters most: ') + v.slice(0, 2).map(e => L(PL.valueText[e[0]][0]).toLowerCase()).join(u(' і ', ' and ')), u('Праворуч від середини — цінності, важливіші за ваш власний середній рівень, ліворуч — менш важливі.', 'Right of the centre are values above your own average, left are those below it.')) + `<section class="band"><div class="two"><div>${v.map(([c, s]) => row(L(PL.valueText[c][0]), L(PL.valueText[c][1]), s.centred)).join('')}</div><div class="stackv big"><div class="stackv"><h3>${u('Чотири великі напрями', 'Four broad directions')}</h3><div>${hi.map(([c, s]) => row(L(PL.higherText[c]), '', s)).join('')}</div><p>${u(`Сильніше тягне «${L(PL.higherText[hi[0][0]]).toLowerCase()}», слабше — «${L(PL.higherText[hi[3][0]]).toLowerCase()}». Протилежні напрями зазвичай конкурують: більше одного — менше іншого.`, `${L(PL.higherText[hi[0][0]])} pulls you most and ${L(PL.higherText[hi[3][0]]).toLowerCase()} least. Opposite directions usually compete: more of one means less of the other.`)}</p></div>${qualityBox('pvq', run)}<p class="small mut">${u('На кожну цінність припадає лише 2–3 пункти, тому сусідні місця в списку можуть мінятися. Дивіться на верх і низ.', 'Each value has only 2–3 items, so neighbours in the list can swap places. Look at the top and the bottom.')}</p></div></div></section>`;
+  },
+};
+const result = id => { const run = last(id); return run ? RES[id](scoreOf(id, run), run, scoreOf(id, prev(id))) + actions(id) : intro(id); };
+
+// ---------- profile ----------
+function linkRows(R) {
+  const get = ([id, c]) => R[id] && R[id][c], name = ([id, c]) => (id === 'bigfive' ? (c.length > 1 ? fn(c)[0] : dn(c).name) : L(ST[c].n));
+  return PL.links.filter(l => get(l.a) && get(l.b)).map(l => {
+    const a = get(l.a), b = get(l.b), sgn = l.r ? Math.sign(l.r) : l.dir, d = Math.abs(l.r || .5);
+    const strong = Math.abs(a.z) > .52 && Math.abs(b.z) > .52, same = Math.sign(a.z) === Math.sign(b.z);
+    const verdict = !strong ? u('Принаймні один із ваших балів близький до середини, тож зв\'язок тут не показовий.', 'At least one of your scores is near the middle, so the link says little here.') : (same === sgn > 0) ? u('У вас так і є.', 'That holds for you.') : u('У вас інакше, ніж зазвичай', 'You differ from the usual pattern') + (d < .3 ? u('; за такого слабкого зв\'язку це звична річ.', '; with such a weak link that is common.') : u(' — цікаво поміркувати чому.', ', which is worth a thought.'));
+    return `<div class="link"><h3>${name(l.a)} ${P(a.pct)}, ${name(l.b).toLowerCase()} ${P(b.pct)}</h3><p>${L(l.t)} ${verdict}</p><p class="small mut">${l.r ? 'r = ' + String(l.r.toFixed(2)).replace('0.', '.').replace('-', '−') + '. ' : ''}${L(l.src)}</p></div>`;
+  }).join('');
+}
+function profile() {
+  const R = cache(), left = ORDER.filter(id => !R[id]), links = linkRows(R), blk = [];
+  if (R.hh) blk.push(['hh', bar(R.hh.H, L(ST.H.n))]);
+  if (R.ecr) blk.push(['ecr', `<p>${L(PL.attachStyles[DV.attach(R.ecr).key].n)}${DV.attach(R.ecr).near ? u(', близько до середини', ', near the middle') : ''}</p>` + ['ANX', 'AVO'].map(c => bar(R.ecr[c], L(ST[c].n))).join('')]);
+  if (R.teq) blk.push(['teq', bar(R.teq.EMP, L(ST.EMP.n))]);
+  if (R.sd3) blk.push(['sd3', ['MACH', 'NARC', 'PSYC'].map(c => bar(R.sd3[c], L(ST[c].n))).join('')]);
+  if (R.pvq) { const v = Object.entries(T.pvq.scoreExtra(last('pvq').a).values).sort((a, b) => b[1].centred - a[1].centred); blk.push(['pvq', `<p>${u('Угорі', 'Top')}: ${v.slice(0, 3).map(e => L(PL.valueText[e[0]][0]).toLowerCase()).join(', ')}.</p><p>${u('Унизу', 'Bottom')}: ${v.slice(-3).map(e => L(PL.valueText[e[0]][0]).toLowerCase()).join(', ')}.</p>`]); }
+  return `<section class="band deep">${R.bigfive ? `<div class="hero"><div class="stackv big"><h1>${u('Мій профіль', 'My profile')}</h1><div>${DOM.map(d => bar(R.bigfive[d], dn(d).name, { c: `var(--${d})` })).join('')}</div>${legend()}<div>${btn('result-bigfive', u('Усі 30 граней', 'All 30 facets'))}</div></div><div>${portrait(R.bigfive)}</div></div>` : `<div class="stackv big"><h1>${u('Мій профіль', 'My profile')}</h1><p>${u('Тут зберуться результати всіх тестів і зв\'язки між ними. Почніть із Великої п\'ятірки: на ній тримається решта.', 'All your results and the links between them gather here. Start with the Big Five: the rest builds on it.')}</p><div>${btn('test-bigfive', u('До Великої п\'ятірки', 'Go to the Big Five'))}</div></div>`}</section>
+  ${blk.length ? `<section class="band"><div class="tests">${blk.map(([id, h]) => `<article><h3><a href="#result-${id}">${L(M[id].name)}</a></h3>${h}</article>`).join('')}</div></section>` : ''}
+  ${links ? `<section class="band soft"><div class="stackv"><h2>${u('Як ваші результати пов\'язані', 'How your results connect')}</h2><p>${u('r показує силу зв\'язку в дослідженнях: 0 — жодного, 1 — повний збіг. Навіть r = .4 лишає багато місця для винятків.', 'r is the strength of the link in studies: 0 is none, 1 is a perfect match. Even r = .4 leaves plenty of room for exceptions.')}</p>${links}</div></section>` : ''}
+  <section class="band noprint"><div class="two"><div class="stackv"><h2>${u('Зберегти профіль', 'Save your profile')}</h2>${left.length < ORDER.length ? `<div class="row"><button class="btn" id="pdfall" type="button">${u('Увесь профіль у PDF', 'Full profile as PDF')}</button></div>` : ''}<p>${u('Результати живуть лише в цьому браузері. Щоб перенести їх на інший пристрій, скопіюйте резервну копію й вставте її там.', 'Results live only in this browser. To move them to another device, copy the backup and paste it there.')}</p><div class="row"><button class="btn sec" id="bkcopy" type="button">${u('Скопіювати резервну копію', 'Copy backup')}</button></div><p class="small mut" id="msg" role="status"></p></div>
+  <div class="stackv"><label for="bk"><b>${u('Відновити з копії', 'Restore from backup')}</b></label><textarea id="bk" spellcheck="false" placeholder="{&quot;v&quot;:1,…}"></textarea><div class="row"><button class="btn sec" id="bkload" type="button">${u('Відновити', 'Restore')}</button><button class="btn txt" id="wipe" type="button">${u('Стерти всі дані', 'Erase all data')}</button></div></div></div>
+  ${left.length ? `<div class="stackv" style="margin-top:40px"><h3>${u('Ще не пройдено', 'Not taken yet')}</h3><div class="row">${left.map(id => btn('test-' + id, L(M[id].name), 'sec')).join('')}</div></div>` : ''}</section>`;
+}
+
+// ---------- science ----------
+function science() {
+  const Q = [
+    [u('Офіційний MBTI і тест 16Personalities', 'The official MBTI and 16Personalities'), u('MBTI® — платна торгова марка, а 16Personalities — власність іншої компанії, тож ні їхніх запитань, ні описів тут немає. Літери ми показуємо як похідне від Великої п\'ятірки, з імовірністю помилки. Головна вада типів: вони ділять людей навпіл там, де насправді плавна шкала, тому дві майже однакові людини отримують різні літери.', 'MBTI® is a paid trademark and 16Personalities belongs to another company, so none of their questions or descriptions appear here. We show the letters as a by-product of the Big Five, with the chance of error. The main flaw of types is cutting people in half where there is a smooth scale, so two nearly identical people get different letters.')],
+    ['DISC', u('Комерційні версії платні, а сильних незалежних досліджень про те, що чотири стилі працюють краще за звичайні риси, ми не знайшли. Замість нього — приблизний поведінковий стиль із ваших граней, з позначкою, що це наближення.', 'Commercial versions are paid, and we found no strong independent research showing the four styles beat ordinary traits. Instead you get an approximate behaviour style from your facets, labelled as an approximation.')],
+    [u('Еннеаграма', 'Enneagram'), u('Систематичний огляд 104 вибірок (Hook та ін., 2021) дійшов висновку, що докази надійності й валідності суперечливі: аналіз зазвичай знаходить менше ніж дев\'ять факторів. Добре перевіреного вільного тесту немає, тому ми її не додали.', 'A systematic review of 104 samples (Hook et al., 2021) found mixed evidence of reliability and validity; analyses usually find fewer than nine factors. There is no well-tested free instrument, so we left it out.')],
+    [u('Повний HEXACO-60/100', 'The full HEXACO-60/100'), u('Він захищений авторським правом і доступний дослідникам. Ми взяли відкритий аналог (IPIP-HEXACO) лише для чесності-скромності: решту п\'ять рис уже вимірює Велика п\'ятірка.', 'It is copyrighted and offered to researchers. We use the public-domain counterpart (IPIP-HEXACO) for Honesty–Humility only, since the Big Five already covers the other traits.')],
+    [u('IQ, професійні й клінічні тести', 'IQ, vocational and clinical tests'), u('Чесні тести інтелекту вимагають контрольованих умов, а клінічні опитувальники — фахівця, який пояснить результат.', 'Honest intelligence tests need controlled conditions, and clinical questionnaires need a professional to explain the result.')],
+  ];
+  const F = [
+    [u('Що означає число від 1 до 99', 'What the 1–99 number means'), u('Це перцентиль: скільки зі ста людей у вибірці набрали менше за вас. 50 — рівно посередині. Це не «відсоток риси» й не оцінка: 20 не гірше за 80. Рахуємо за середнім і розкидом вибірки, припускаючи дзвоноподібний розподіл, тому біля країв число приблизне.', 'It is a percentile: how many of a hundred people in the sample scored below you. 50 is exactly the middle. It is not a "percentage of the trait" or a grade: 20 is no worse than 80. We compute it from the sample\'s mean and spread assuming a bell curve, so it is approximate near the ends.')],
+    [u('Звідки береться діапазон похибки', 'Where the error range comes from'), u('Якби ви проходили тест багато разів, бал трохи стрибав би. Діапазон рахується з надійності шкали (альфа Кронбаха): бал ± 1,645 × стандартна похибка вимірювання. Приблизно у 90% випадків справжній рівень лежить у ньому.', 'If you took the test many times, your score would wobble. The range uses the scale\'s reliability (Cronbach\'s alpha): score ± 1.645 × standard error of measurement. In about 90% of cases the true level lies within it.')],
+    [u('Чому норми зі США і що це змінює', 'Why US norms, and what that changes'), u('Опублікованих українських норм для цих версій тестів ми не знайшли. Вибірка Великої п\'ятірки — молоді люди, які самі прийшли на сайт дослідника, тож вона не представляє навіть США. Для українця чи старшої людини відсоток може зсунутися. Форма профілю (що вище, що нижче) надійніша за точне число.', 'We found no published Ukrainian norms for these versions. The Big Five sample is young people who came to a researcher\'s website, so it does not even represent the US. For a Ukrainian or an older person the percentage may shift. The shape of your profile (what is higher, what is lower) is more reliable than the exact number.')],
+    [u('Як ми перевіряємо ваші відповіді', 'How we check your answers'), u('Дивимося на довгі серії однакових відповідей, на суперечності між протилежними за змістом пунктами, на збіг двох половин тесту (індекс Джонсона) і на швидкість. Пороги для попереджень підібрали ми самі на змодельованих відповідях. Попередження не означає, що ви обманювали.', 'We look at long runs of identical answers, contradictions between opposite items, agreement between the two halves of the test (Johnson\'s index) and speed. We chose the warning thresholds ourselves on simulated answers. A warning does not mean you lied.')],
+    [u('Чи можна «обіграти» тест', 'Can the test be fooled?'), u('Так, легко: це самозвіт. Якщо відповідати так, як хочеться виглядати, вийде портрет бажаного себе. Корисна вправа — попросити близьку людину відповісти за вас і порівняти.', 'Yes, easily: it is self-report. Answer the way you want to look and you get a portrait of the wished-for you. A useful exercise is to ask someone close to answer about you and compare.')],
+    [u('Що відбувається з моїми даними', 'What happens to my data'), u('Відповіді лишаються в пам\'яті браузера, сайт їх нікуди не надсилає. З інтернету завантажуються тільки шрифти, а коли ви просите PDF — бібліотека для його створення; сам файл збирається на вашому пристрої.', 'Answers stay in the browser\'s storage and the site sends them nowhere. Only fonts are loaded from the internet and, when you ask for a PDF, the library that builds it; the file itself is made on your device.')],
+  ];
+  const al = { bigfive: '.82–.90; ' + u('грані', 'facets') + ' .66–.88', hh: '.88; ' + u('грані', 'facets') + ' .69–.80', ecr: u('близько .90 і вище', 'about .90 or higher'), teq: '.85', sd3: '.73–.75', pvq: u('низька для окремих цінностей (2–3 пункти)', 'low for single values (2–3 items)') };
+  return `<section class="band deep stackv"><h1>${u('Звідки ці тести і де їхні межі', 'Where these tests come from and where they stop')}</h1><p>${u('Ми брали лише шкали, які опубліковані в наукових журналах, перевірені на людях і дозволені для вільного некомерційного вжитку.', 'We used only scales published in scientific journals, tested on people and free for non-commercial use.')}</p></section>
+  <section class="band stackv"><h2>${u('Що всередині', 'What is inside')}</h2><div class="scroll"><table class="stk"><thead><tr><th>${u('Тест', 'Test')}</th><th>${u('Інструмент і ліцензія', 'Instrument and licence')}</th><th>${u('Надійність', 'Reliability')}</th><th>${u('З ким порівнюємо', 'Comparison sample')}</th></tr></thead><tbody>${ORDER.map(id => `<tr><td>${L(M[id].name)}</td><td>${L(M[id].src)}</td><td><span class="onlyphone">${u('Надійність', 'Reliability')}: </span>${al[id]}</td><td>${L(M[id].norm)}</td></tr>`).join('')}</tbody></table></div><p class="small mut">${u('Надійність — альфа Кронбаха від 0 до 1. Українські тексти пунктів неофіційні; англійські — оригінальні (у «Цінностях» — у гендерно-нейтральній формі). «Наукова база» на картках тестів — наша власна оцінка.', 'Reliability is Cronbach\'s alpha, 0 to 1. The Ukrainian item texts are unofficial; the English ones are the originals (gender-neutral in Values). The "evidence" label on test cards is our own judgement.')}</p></section>
+  <section class="band soft"><div class="two"><h2>${u('Чого тут немає і чому', 'What is missing and why')}</h2><div>${Q.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}</div></div></section>
+  <section class="band"><div class="two"><h2>${u('Як читати результати', 'How to read results')}</h2><div>${F.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}</div></div></section>
+  <section class="band soft stackv"><h2>${u('Джерела', 'Sources')}</h2><ul class="small">${PL.sources.map(([t, h]) => `<li style="max-width:90ch">${h ? `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul><p class="small mut">${u('Якщо вам зараз важко, тест не допоможе так, як жива людина. Зверніться до сімейного лікаря чи психолога; список безоплатних гарячих ліній є на сайті державної програми', 'If you are struggling, a test cannot help the way a person can. Contact your doctor or a psychologist; a list of free Ukrainian helplines is on the national programme site')} <a href="https://howareu.com/hot-lines" target="_blank" rel="noopener">${u('«Ти як?»', 'How are u?')}</a>. ${u('Якщо є загроза життю, телефонуйте 103 або 112.', 'If a life is at risk in Ukraine, call 103 or 112.')}</p></section>`;
+}
+
+// ---------- export ----------
+function report(ids) {
+  const R = cache(), blocks = [], hex = PL.pdf.HEX, b = (s, name, color, bold) => ({ name, pct: Math.max(1, Math.min(99, s.pct)), lo: s.lo, hi: s.hi, color, bold, label: P(s.pct) + (s.lo != null ? ` (${P(s.lo)}–${P(s.hi)})` : '') });
+  for (const id of ids) { const r = R[id], run = last(id); if (!r) continue;
+    blocks.push({ h: `${L(M[id].name)}, ${date(run.at)}` });
+    const q = EN.quality(T[id], run.a, run.ms); if (q.flags.length) blocks.push({ p: u('Увага: перевірка відповідей знайшла ознаки поспіху або суперечностей.', 'Note: the answer check found signs of rushing or contradictions.') });
+    if (id === 'bigfive') { DOM.forEach(d => { const s = r[d], t = dn(d); blocks.push({ bars: [b(s, t.name, hex[d], true), ...[1, 2, 3, 4, 5, 6].map(i => b(r[d + i], fn(d + i)[0], hex[d]))] }, { p: s.band === 'high' ? t.high : s.band === 'low' ? t.low : t.mid }); }); const tr = DV.lifeTraits(r), ex = loveExtra(), ls = (k, i) => tr.map(x => `${dn(x.d).name} ${P(x.s.pct)}: ${[].concat(LF[x.d][x.key][k]).map(L).join('; ')}`).concat(i != null && ex.t ? [`${u('Прив\'язаність', 'Attachment')}: ${L(ex.t[i])}`] : []);
+      blocks.push({ h: u('Робота: плюси', 'Work: strengths') }, { list: ls('wp') }, { h: u('Робота: мінуси й складнощі', 'Work: downsides') }, { list: ls('wm') }, { h: u('Робота: де буде легше', 'Work: where it is easier') }, { list: ls('wf') }, { p: L(PL.lifeFacts.work) }, { h: u('Кохання: що може бути легко', 'Love: what may come easily') }, { list: ls('lp', 0) }, { h: u('Кохання: де можуть бути складнощі', 'Love: where it may be hard') }, { list: ls('lm', 1) }, { h: u('Кохання: хто може підійти', 'Love: who may suit you') }, { list: ls('lf', 2) }, { p: L(PL.lifeFacts.love) + ' ' + L(PL.lifeFacts.love2) }, { p: L(PL.lifeFacts.own) });
+      const ty = DV.types16(r); blocks.push({ p: u(`16 типів (похідне, не MBTI®): ${ty.code}. Імовірність, що всі літери правильні: близько ${Math.round(ty.all * 100)}%.`, `16 types (derived, not the MBTI®): ${ty.code}. Chance all letters are right: about ${Math.round(ty.all * 100)}%.`) }); }
+    else if (id === 'pvq') { const v = Object.entries(T.pvq.scoreExtra(run.a).values).sort((x, y) => y[1].centred - x[1].centred); blocks.push({ list: v.map(([c, s]) => `${L(PL.valueText[c][0])}: ${s.centred > 0 ? '+' : ''}${s.centred.toFixed(1)}`) }, { p: u('Плюс — важливіше за ваш середній рівень, мінус — менш важливо.', 'Plus is above your own average, minus is below.') }); }
+    else { blocks.push({ bars: Object.keys(r).sort((x, y) => (y === 'H') - (x === 'H')).map(c => b(r[c], L(ST[c].n), '#007d62', c === 'H')) }); if (id === 'ecr') { const a = DV.attach(r); blocks.push({ p: `${L(PL.attachStyles[a.key].n)}${a.near ? u(' (близько до середини)', ' (near the middle)') : ''}. ${L(PL.attachStyles[a.key].t)}` }); } }
+    blocks.push({ p: u('Порівняння: ', 'Comparison: ') + L(M[id].norm) + '.' });
+  }
+  blocks.push({ p: u('Число — перцентиль (скільки зі 100 людей вибірки мають нижчий бал), у дужках — діапазон похибки 90%. Українських норм немає. Це самозвіт, а не діагноз.', 'The number is a percentile (how many of 100 people in the sample score lower); the 90% error range is in brackets. There are no Ukrainian norms. This is self-report, not a diagnosis.') });
+  return { title: u('Портрет характеру', 'Character portrait'), sub: date(Date.now()), blocks };
+}
+const asText = r => [r.title, r.sub, ''].concat(r.blocks.flatMap(b => [b.h ? '\n' + b.h : '', b.p || '', ...(b.list || []), ...(b.bars || []).map(x => `${x.name}: ${x.label}`)].filter(Boolean))).join('\n');
+const say = t => { const m = $('#msg'); if (m) m.textContent = t; };
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); say(ok); } catch (e) { const a = $('#bk'); if (a) { a.value = t; a.select(); say(u('Текст у полі: скопіюйте його вручну.', 'The text is in the box: copy it by hand.')); } else say(u('Браузер не дозволив копіювання.', 'The browser refused to copy.')); } }
+async function pdf(ids, b) { b.disabled = true; say(u('Готую PDF…', 'Preparing the PDF…')); try { await PL.pdf.save(report(ids), 'portrait-' + (ids.length > 1 ? 'profile' : ids[0]) + '.pdf'); say(u('PDF готовий.', 'The PDF is ready.')); } catch (e) { say(u('PDF не зберігся. Спробуйте ще раз або скопіюйте результат текстом.', 'The PDF was not saved. Try again or copy the result as text.')); } b.disabled = false; }
+const twice = (b, t, fn) => { if (b.dataset.sure) fn(); else { b.dataset.sure = 1; b.textContent = t; } };
+
+// ---------- routing and events ----------
+const route = () => { const h = location.hash.slice(1) || 'tests', m = h.match(/^(test|result)-(\w+)$/); return m && T[m[2]] ? { v: m[1], id: m[2] } : { v: ['profile', 'science'].includes(h) ? h : 'tests' }; };
+function draw(top = true) {
+  const r = route(); document.documentElement.lang = S.lang; tip.style.display = 'none';
+  $('#logo').textContent = u('Портрет характеру', 'Character portrait'); $('#lang').textContent = S.lang === 'en' ? 'UA' : 'EN'; $('#lang').setAttribute('aria-label', u('Switch to English', 'Перейти на українську'));
+  $('#nav').innerHTML = [['tests', u('Тести', 'Tests')], ['profile', u('Профіль', 'Profile')], ['science', u('Наука', 'Science')]].map(([k, t]) => `<a href="#${k}" ${r.v === k ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+  if (r.v !== 'test') started = null;
+  document.body.classList.toggle('running', r.v === 'test' && started === r.id && !!S.cur[r.id]);
+  app.innerHTML = r.v === 'test' ? (started === r.id && S.cur[r.id] ? runner(r.id) : intro(r.id)) : r.v === 'result' ? result(r.id) : r.v === 'profile' ? profile() : r.v === 'science' ? science() : home();
+  if (top) scrollTo(0, 0);
+}
+addEventListener('hashchange', () => draw());
+$('#lang').onclick = () => { S.lang = S.lang === 'en' ? 'uk' : 'en'; save(); draw(false); };
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const r = route(), id = r.id;
+  if (b.dataset.v != null) return answer(id, +b.dataset.v);
+  if (b.dataset.jump) return $('#' + b.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const c = S.cur[id];
+  switch (b.id) {
+    case 'fresh': delete S.cur[id]; // falls through
+    case 'go': if (!S.cur[id]) S.cur[id] = { a: {}, t: {}, i: 0 }; else { const n = T[id].items.findIndex(x => S.cur[id].a[x.id] == null); if (n >= 0) S.cur[id].i = n; } started = id; save(); draw(); break;
+    case 'back': c.i = Math.max(0, c.i - 1); save(); draw(false); break;
+    case 'next': c.i++; save(); draw(false); break;
+    case 'pdf': pdf([id], b); break;
+    case 'pdfall': pdf(ORDER, b); break;
+    case 'copy': copy(asText(report([id])), u('Скопійовано.', 'Copied.')); break;
+    case 'del': twice(b, u('Точно видалити?', 'Really delete?'), () => { S.done[id].pop(); if (!S.done[id].length) delete S.done[id]; save(); location.hash = 'tests'; }); break;
+    case 'bkcopy': copy(JSON.stringify(S), u('Резервну копію скопійовано.', 'Backup copied.')); break;
+    case 'bkload': try { const d = JSON.parse($('#bk').value); if (!valid(d)) throw 0; merge(d); save(); draw(); } catch (x) { say(u('Це не схоже на резервну копію з цього сайту.', 'This does not look like a backup from this site.')); } break;
+    case 'wipe': twice(b, u('Точно стерти все?', 'Really erase everything?'), () => { S.cur = {}; S.done = {}; save(); draw(); }); break;
+  }
+});
+// A backup is accepted only if every answer is a number inside that test's range
+function valid(d) {
+  if (!d || d.v !== 1 || typeof d.cur !== 'object' || typeof d.done !== 'object' || !d.cur || !d.done || !['uk', 'en'].includes(d.lang) || !['all', 'm', 'f'].includes(d.group)) return false;
+  const okA = (id, a, full) => T[id] && a && Object.values(a).every(v => Number.isInteger(v) && v >= T[id].min && v <= T[id].max) && (!full || T[id].items.every(i => a[i.id] != null));
+  return Object.entries(d.done).every(([id, l]) => Array.isArray(l) && l.length && l.every(x => okA(id, x.a, true) && Number.isFinite(x.at) && Array.isArray(x.ms))) && Object.entries(d.cur).every(([id, c]) => c && okA(id, c.a) && c.t && Number.isInteger(c.i) && c.i >= 0 && c.i < T[id].items.length);
+}
+app.addEventListener('change', e => { if (e.target.name === 'grp') { S.group = e.target.value; save(); draw(false); const g = $('#grp-' + S.group); g && g.focus({ preventScroll: true }); } });
+addEventListener('keydown', e => { if (route().v !== 'test' || !started || e.ctrlKey || e.metaKey || e.altKey) return; const t = T[started], n = +e.key; if (n >= 1 && n <= t.max - t.min + 1) answer(started, t.min + n - 1); else if (e.key === 'ArrowLeft') { const b = $('#back'); b && !b.disabled && b.click(); } });
+const showTip = (el, x, y) => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, x + 14)) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px'; };
+app.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); el ? showTip(el, e.clientX, e.clientY) : (tip.style.display = 'none'); });
+addEventListener('scroll', () => (tip.style.display = 'none'), { passive: true });
+app.addEventListener('pointerleave', () => (tip.style.display = 'none'));
+app.addEventListener('focusin', e => { const el = e.target.closest('.pet'); if (el) { const b = el.getBoundingClientRect(); showTip(el, b.x + b.width / 2, b.y); } });
+
+// In the published page the PDF button needs the downloads capability; hide it when this viewer has none
+if (self.claude && self.claude.use) self.claude.use('downloads').then(d => document.documentElement.classList.toggle('nopdf', !d), () => {});
+
+// Hosted copy only: works offline and can be added to the home screen
+if (!self.claude && location.protocol === 'https:' && 'serviceWorker' in navigator && $('link[rel=manifest]')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Keep an unfinished run across live updates of the published page even if storage is blocked
+const hot = self.claude && self.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ S, started }));
+const boot = d => { if (d && d.S && !storageOk) merge(d.S); if (d && d.started && S.cur[d.started]) started = d.started; draw(); };
+hot && hot.ready ? hot.ready(boot) : boot(hot && hot.data);
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "name": "Портрет характеру",
+ "short_name": "Портрет",
+ "description": "Шість наукових тестів особистості українською: Велика п'ятірка, прив'язаність, емпатія, цінності та інші. Безкоштовно, без реєстрації, відповіді лишаються у вашому браузері.",
+ "lang": "uk",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b2f33",
+ "theme_color": "#0b2f33",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
