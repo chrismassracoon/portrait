@@ -1,5 +1,5 @@
 // Offline copy of the page. The page itself: network first, saved copy if there is no connection. Fonts and the PDF library: saved copy first.
-const V = 'portrait-7a59916498', LIB = 'portrait-lib';
+const V = 'portrait-092bffe2cc', LIB = 'portrait-lib';
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'icon-192.png', 'manifest.webmanifest'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('portrait-') && x !== V && x !== LIB).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
