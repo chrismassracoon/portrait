@@ -8,18 +8,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#071f22);--ink:light-dark(#0d2426,#eaf4f2);--mut:light-dark(#4d6466,#a3bdbb);--line:light-dark(#d3dedd,#23474a);
---soft:light-dark(#eaf3f1,#0f3337);--track:light-dark(#d9e6e4,#1c4347);--deep:#0b2f33;--deep2:#134349;--on:#f3faf8;--acc:#ff8163;--accink:#2a0c04;
---N:light-dark(#5a62e0,#7d86f5);--E:#e8601c;--O:light-dark(#007d62,#159070);--A:light-dark(#e9639f,#e86fa8);--C:light-dark(#9a7200,#b08a14)}
+--bg:#ffffff;--ink:#0d2426;--mut:#4d6466;--line:#d3dedd;
+--soft:#eaf3f1;--track:#d9e6e4;--deep:#0b2f33;--deep2:#134349;--on:#f3faf8;--acc:#ff8163;--accink:#2a0c04;
+--N:#5a62e0;--E:#e8601c;--O:#007d62;--A:#e9639f;--C:#9a7200;--warn:#ffe3da;--p2:#5a62e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071f22;--ink:#eaf4f2;--mut:#a3bdbb;--line:#23474a;--soft:#0f3337;--track:#1c4347;--N:#7d86f5;--O:#159070;--A:#e86fa8;--C:#b08a14;--warn:#4a2418;--p2:#8d95f8}}
+:root[data-theme=dark]{--bg:#071f22;--ink:#eaf4f2;--mut:#a3bdbb;--line:#23474a;--soft:#0f3337;--track:#1c4347;--N:#7d86f5;--O:#159070;--A:#e86fa8;--C:#b08a14;--warn:#4a2418;--p2:#8d95f8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Onest,"Segoe UI",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(23px,3.2vw,34px)}h3{font-size:19px;line-height:1.25}
 p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 ul{margin:0;padding-left:1.15em}li{margin:5px 0;max-width:62ch}
-.band{padding-block:clamp(30px,5vw,64px)}
+.band{padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(30px,5vw,64px)}
 .band,header.top{padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:max(16px,calc((100vw - 1180px)/2))}
 .deep{background:var(--deep);color:var(--on);--mut:#a9c8c5;--line:#2a5a5f;--track:#245156;--soft:#134349;--ink:#f3faf8;--bg:#0b2f33;--N:#7d86f5;--O:#159070;--A:#e86fa8;--C:#b08a14}
 .soft{background:var(--soft)}
@@ -38,7 +40,7 @@ header.top nav a[aria-current]{text-decoration:underline;text-decoration-thickne
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(20px,3vw,40px)}
 .hero p.lead{font-size:clamp(17px,1.9vw,20px);color:#d5e8e5;max-width:44ch}
 .portrait{width:100%;max-width:560px;margin:auto;display:block}
 .portrait text{font:600 25px Onest,sans-serif;fill:var(--on)}
@@ -55,7 +57,7 @@ header.top nav a[aria-current]{text-decoration:underline;text-decoration-thickne
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .facts b{display:block;font:600 clamp(28px,4vw,44px)/1.1 Unbounded,sans-serif;margin-bottom:8px}
 
-.run{min-height:calc(100dvh - 58px);display:grid;align-content:start;gap:22px;max-width:760px;margin:auto;padding:22px 16px 40px}
+.run{min-height:calc(100vh - 170px);min-height:calc(100dvh - 58px);display:grid;align-content:start;gap:22px;max-width:760px;margin:auto;padding:22px 16px 40px}
 .run .q{font:500 clamp(22px,3.6vw,31px)/1.3 Onest,sans-serif;min-height:4.1em;display:flex;align-items:center;max-width:none;text-wrap:balance}
 .run .q.long{font-size:clamp(19px,2.8vw,24px);min-height:6.6em}
 .opts{display:grid;gap:9px}
@@ -66,13 +68,13 @@ header.top nav a[aria-current]{text-decoration:underline;text-decoration-thickne
 
 fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;margin-bottom:8px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:11px;box-shadow:inset 0 0 0 1.5px var(--mut);cursor:pointer}
-.seg input{position:absolute;opacity:0}.seg label:has(:checked){background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.seg input{position:absolute;opacity:0}.seg label.on{background:var(--ink);color:var(--bg)}.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 
 .scale{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0}
 .scale .nm{font-weight:600}.scale .v{font-weight:700;font-variant-numeric:tabular-nums}
 .scale .d{grid-column:1/-1;font-size:15px;color:var(--mut);max-width:none}
 .trk{grid-column:1/-1;position:relative;height:22px;margin:0 8px}
-.trk::before{content:"";position:absolute;inset:8px -8px;background:var(--track);border-radius:3px}
+.trk::before{content:"";position:absolute;top:8px;right:-8px;bottom:8px;left:-8px;background:var(--track);border-radius:3px}
 .trk .mid{position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--mut)}
 .trk .ci{position:absolute;top:8px;height:6px;background:var(--c);opacity:.5;border-radius:3px}
 .trk .dot{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg)}
@@ -91,7 +93,7 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;margin-bot
 .code{font:600 clamp(48px,9vw,92px)/1 Unbounded,sans-serif;letter-spacing:.02em}
 .axis{padding:12px 0;border-top:1px solid var(--line)}.axis .ends{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}.axis .ends .on{font-weight:700}.axis .ends span:not(.on){color:var(--mut)}
 .note{background:var(--soft);border-radius:14px;padding:16px 20px;font-size:16px}.note p+p{margin-top:8px}.deep .note{background:var(--deep2)}
-.note.warn{background:light-dark(#ffe3da,#4a2418)}
+.note.warn{background:var(--warn)}
 .map{width:100%;max-width:470px;display:block}.map text{font:600 15px Onest,sans-serif;fill:var(--ink)}.map .ax{font-weight:500;fill:var(--mut);font-size:14px}
 .vbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 16px;padding:10px 0;align-items:center}
 .vbar .plot{position:relative;height:18px;background:linear-gradient(var(--mut),var(--mut)) center/2px 100% no-repeat}
@@ -103,9 +105,9 @@ textarea{width:100%;min-height:96px;font:16px/1.4 ui-monospace,Consolas,monospac
 footer{font-size:14.5px;color:var(--mut)}
 @media(max-width:820px){.hero,.two,.dom,.tests{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr);gap:22px}.hero .portrait{max-width:430px}}
 @media(max-width:600px){body{font-size:16.5px}header.top nav a,header.top button{padding:0 7px;font-size:14px}header.top .logo{font-size:13px;max-width:92px}.pm{grid-template-columns:minmax(0,1fr)}.run{gap:14px;padding-top:14px}.run .q{min-height:5.2em}.run .q.long{min-height:9em}.run .kbd,.opts kbd{display:none}
-table{font-size:14.5px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stk td{border:0;padding:3px 0}.stk td:first-child{font-weight:600}}
+table{font-size:14.5px}.stk thead{display:none}.stk tr{display:grid;padding-top:10px;padding-bottom:10px;border-top:1px solid var(--line)}.stk td{border:0;padding:3px 0}.stk td:first-child{font-weight:600}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{header.top,.noprint{display:none!important}.band{padding-block:14px}.deep{background:#fff;color:#000;--ink:#000;--bg:#fff;--on:#000;--mut:#444;--track:#ddd;--soft:#eee}.dom,.scale,.axis,.link{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{header.top,.noprint{display:none!important}.band{padding-top:14px;padding-bottom:14px}.deep{background:#fff;color:#000;--ink:#000;--bg:#fff;--on:#000;--mut:#444;--track:#ddd;--soft:#eee}.dom,.scale,.axis,.link{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .life ul{display:grid;gap:16px}.tag{display:inline-flex;align-items:center;gap:7px;color:var(--mut);font-size:14.5px;white-space:nowrap}.tag i{width:10px;height:10px;border-radius:50%;flex:none}
 .soft .note:not(.warn){background:var(--bg)}
 @media(min-width:821px){.onlyphone{display:none}}
@@ -118,7 +120,7 @@ button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:tra
 .band,header.top{padding-left:max(16px,env(safe-area-inset-left),calc((100vw - 1180px)/2));padding-right:max(16px,env(safe-area-inset-right),calc((100vw - 1180px)/2))}
 header.top{padding-top:env(safe-area-inset-top)}
 @media(max-width:600px){.running header.top{display:none}
-.run{display:flex;flex-direction:column;gap:10px;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom))}
+.run{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 112px);min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(8px + env(safe-area-inset-bottom))}
 .run .q,.run .q.long{flex:1;min-height:0;padding:10px 0}.opts{gap:7px}.opts button{min-height:46px;padding:8px 16px;font-size:16.5px}
 .row .btn:not(.txt){flex:1 1 auto}.life ul{padding-left:1em}.legend{font-size:14px}}
 @media(max-width:600px) and (max-height:700px){.opts button{min-height:44px;padding:6px 14px;font-size:16px}.opts{gap:6px}.run{gap:7px}}
@@ -129,7 +131,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 @media(hover:hover){.jump button:hover{background:#0b2f33}}
 @media(max-width:600px){.jump button{flex:1 1 auto;padding:0 6px;font-size:15px}}
 
-:root{--p1:#e8601c;--p2:light-dark(#5a62e0,#8d95f8)}.deep{--p2:#8d95f8}
+:root{--p1:#e8601c}.deep{--p2:#8d95f8}
 .duo i.p1,.duo i.p2{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--p1);margin:0 6px 0 12px;flex:none}.duo i.p2{background:var(--p2);border-radius:2px;transform:rotate(45deg) scale(.85)}.legend.duo i{margin-left:0}
 .trk .dot.dia{border-radius:3px;transform:rotate(45deg) scale(.82)}
 .inp{width:100%;min-height:48px;font:500 17px/1.2 Onest,sans-serif;border-radius:10px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);padding:10px 14px}
@@ -149,6 +151,17 @@ header.top{padding-top:env(safe-area-inset-top)}
 </header>
 <main id="app"><div class="band deep"><h1>Портрет характеру</h1></div></main>
 <div id="tip" role="status"></div>
+<script>
+// Plain old JavaScript on purpose: if the site cannot start in this browser, say so instead of showing an empty page
+window.onerror = function (msg, src, line) {
+  if (window.plabReady) return;
+  var a = document.getElementById('app'), d = document.createElement('div'), v = /OS (\d+[_\d]*) like Mac/.exec(navigator.userAgent);
+  d.className = 'band'; d.setAttribute('style', 'background:#fff;color:#0d2426');
+  d.innerHTML = '<h2>Сайт не запустився в цьому браузері</h2><p style="margin-top:12px">Оновіть браузер або систему чи відкрийте посилання на іншому пристрої. Your browser is too old for this site.</p><p style="margin-top:12px;font-size:14px"></p>';
+  d.lastChild.textContent = msg + ' (' + line + ')' + (v ? ', iOS ' + v[1].replace(/_/g, '.') : '');
+  if (a && !document.getElementById('nostart')) { d.id = 'nostart'; a.appendChild(d); }
+};
+</script>
 <script>
 // PersonalityLab scoring engine. Works in the browser and in Node (tests/).
 // Pure functions only: no DOM, no storage.
@@ -1622,7 +1635,7 @@ if(typeof module!=='undefined')module.exports=globalThis.PL.ipip120;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-{
+(function () {
 // ---------- state (localStorage only) ----------
 const KEY = 'plab.v1', $ = (s, r = document) => r.querySelector(s), app = $('#app'), tip = $('#tip');
 const { tests: T, testOrder: ORDER, meta: M, engine: EN, derived: DV, bigfiveText: BF, scaleText: ST } = PL;
@@ -1680,9 +1693,9 @@ const rawBar = (v, name, d) => { const t = `${name}: ${num(v)} ${u('з 5', 'of 5
 const twoBar = (name, a, b, la, lb, na, nb, d) => { const t = `${name}. ${na}: ${la}, ${nb}: ${lb}`; return `<div class="scale" data-tip="${esc(t)}"><span class="nm">${esc(name)}</span><span class="v duo"><i class="p1"></i>${la}<i class="p2"></i>${lb}</span><div class="trk" role="img" aria-label="${esc(t)}"><i class="mid"></i><i class="ci" style="--c:var(--mut);left:${Math.min(a, b)}%;width:${Math.abs(a - b)}%"></i><i class="dot" style="--c:var(--p1);left:${a}%"></i><i class="dot dia" style="--c:var(--p2);left:${b}%"></i></div>${d ? `<span class="d">${d}</span>` : ''}</div>`; };
 const twoLegend = (na, nb) => `<div class="legend duo"><span><i class="p1"></i>${esc(na)}</span><span><i class="p2"></i>${esc(nb)}</span></div>`;
 const legend = old => `<div class="legend"><span><i style="width:16px;height:16px;border-radius:50%"></i>${u('ваш результат', 'your score')}</span><span><i style="width:34px;height:6px;border-radius:3px;opacity:.5"></i>${u('діапазон похибки (90%)', 'error range (90%)')}</span><span><i style="width:2px;height:18px"></i>${u('половина людей нижче, половина вище', 'half of people below, half above')}</span>${old ? `<span><i style="width:14px;height:14px;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--mut)"></i>${u('минулого разу', 'last time')}</span>` : ''}</div>`;
-const groupPicker = () => `<fieldset><legend>${u('З ким порівнювати ваші бали', 'Whom to compare your scores with')}</legend><div class="seg">${[['all', u('З усіма', 'Everyone')], ['f', u('З жінками', 'Women')], ['m', u('З чоловіками', 'Men')]].map(([v, t]) => `<label><input type="radio" name="grp" id="grp-${v}" value="${v}" ${S.group === v ? 'checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
+const groupPicker = () => `<fieldset><legend>${u('З ким порівнювати ваші бали', 'Whom to compare your scores with')}</legend><div class="seg">${[['all', u('З усіма', 'Everyone')], ['f', u('З жінками', 'Women')], ['m', u('З чоловіками', 'Men')]].map(([v, t]) => `<label class="${S.group === v ? 'on' : ''}"><input type="radio" name="grp" id="grp-${v}" value="${v}" ${S.group === v ? 'checked' : ''}>${t}</label>`).join('')}</div></fieldset>`;
 // Ukrainian answers and statements change with the speaker's gender; English ones do not
-const sexPicker = () => S.lang === 'en' ? '' : `<fieldset><legend>Ваша стать</legend><div class="seg">${[['m', 'Чоловік'], ['f', 'Жінка'], ['x', 'Не вказувати']].map(([v, t]) => `<label><input type="radio" name="sex" id="sex-${v}" value="${v}" ${(S.sex || 'x') === v ? 'checked' : ''}>${t}</label>`).join('')}</div><p class="small mut" style="margin-top:8px">Лише щоб запитання звучали природно: ${EN.sexed('«дуже згоден(-на)»', S.sex)}. На бали не впливає й нікуди не надсилається.</p></fieldset>`;
+const sexPicker = () => S.lang === 'en' ? '' : `<fieldset><legend>Ваша стать</legend><div class="seg">${[['m', 'Чоловік'], ['f', 'Жінка'], ['x', 'Не вказувати']].map(([v, t]) => `<label class="${(S.sex || 'x') === v ? 'on' : ''}"><input type="radio" name="sex" id="sex-${v}" value="${v}" ${(S.sex || 'x') === v ? 'checked' : ''}>${t}</label>`).join('')}</div><p class="small mut" style="margin-top:8px">Лише щоб запитання звучали природно: ${EN.sexed('«дуже згоден(-на)»', S.sex)}. На бали не впливає й нікуди не надсилається.</p></fieldset>`;
 const sx = t => (S.lang === 'en' ? t : EN.sexed(t, S.sex));
 const hasGroups = id => !!(T[id].norms && T[id].norms.m);
 const stars = n => u(['', '', '', 'помірна', 'добра', 'дуже добра'][n], ['', '', '', 'fair', 'good', 'very good'][n]);
@@ -1978,7 +1991,7 @@ async function pdf(ids, b) { b.disabled = true; say(u('Готую PDF…', 'Prep
 const twice = (b, t, fn) => { if (b.dataset.sure) fn(); else { b.dataset.sure = 1; b.textContent = t; } };
 
 // ---------- routing and events ----------
-const route = () => { const h = location.hash.slice(1) || 'tests', m = h.match(/^(test|result)-(\w+)$/), k = h.match(/^(rate|seen|pair|look|duo)-([\w-]+)$/); if (k) return { v: k[1], id: k[2] }; return m && Object.hasOwn(T, m[2]) && (m[2] !== 'rate' || (m[1] === 'test' && S.rateFor)) ? { v: m[1], id: m[2] } : { v: ['profile', 'science', 'together', 'sent'].includes(h) ? h : 'tests' }; };
+const route = () => { const h = location.hash.slice(1) || 'tests', m = h.match(/^(test|result)-(\w+)$/), k = h.match(/^(rate|seen|pair|look|duo)-([\w-]+)$/); if (k) return { v: k[1], id: k[2] }; return m && Object.prototype.hasOwnProperty.call(T, m[2]) && (m[2] !== 'rate' || (m[1] === 'test' && S.rateFor)) ? { v: m[1], id: m[2] } : { v: ['profile', 'science', 'together', 'sent'].includes(h) ? h : 'tests' }; };
 function draw(top = true) {
   const r = route(); document.documentElement.lang = S.lang; tip.style.display = 'none';
   $('#logo').textContent = u('Портрет характеру', 'Character portrait'); $('#lang').textContent = S.lang === 'en' ? 'UA' : 'EN'; $('#lang').setAttribute('aria-label', u('Switch to English', 'Перейти на українську'));
@@ -2044,7 +2057,8 @@ if (!self.claude && location.protocol === 'https:' && 'serviceWorker' in navigat
 const hot = self.claude && self.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ S, started }));
 const boot = d => { if (d && d.S && !storageOk) merge(d.S); if (d && d.started && S.cur[d.started]) started = d.started; draw(); };
 hot && hot.ready ? hot.ready(boot) : boot(hot && hot.data);
-}
+window.plabReady = true;
+})();
 
 </script>
 </body>
